@@ -8,13 +8,24 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<section class="section-padding" style="background: #1C2B1E; position: relative; overflow: hidden;">
+<section style="background: #1C2B1E; position: relative; overflow: hidden; min-height: 480px;">
+  <!-- View image -->
+  <img
+    src="/images/gallery/ausblick-von-der-ferienwohnung-oachkatzl-volders-2_1777738623435.webp"
+    alt="Ausblick vom Appartement Oachkatzl"
+    class="absolute inset-0 w-full h-full object-cover"
+    style="opacity: 0.35;"
+    loading="lazy"
+  />
+  <!-- Gradient overlay — denser at centre so text stays readable -->
+  <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(28,43,30,0.88), rgba(28,43,30,0.55));"></div>
+
   <!-- Decorative mountain silhouette -->
   <svg class="absolute bottom-0 left-0 right-0 w-full opacity-10" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="height: 50%;">
     <path d="M0,200 L0,120 L240,40 L480,100 L720,20 L960,90 L1200,30 L1440,70 L1440,200 Z" fill="white" />
   </svg>
 
-  <div class="max-w-4xl mx-auto text-center relative z-10">
+  <div class="section-padding max-w-4xl mx-auto text-center relative z-10">
     <div class="fade-in">
       <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-4" data-i18n="section.availability">
         {t(locale, 'section.availability')}
