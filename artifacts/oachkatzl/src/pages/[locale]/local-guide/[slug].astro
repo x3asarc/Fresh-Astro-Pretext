@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 const { entry, locale } = Astro.props as { entry: Parameters<typeof localizedEntry>[0] & { data: Record<string, unknown> }; locale: Locale };
 const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
 const insiderTip: string = ((entry.data as any)[`insiderTip_${locale}`] || entry.data.insiderTip) as string;
-const { Content } = await (entry as any).render();
+const { Content, headings } = await (entry as any).render();
 
 const schema = {
   '@context': 'https://schema.org',
@@ -94,7 +94,7 @@ const showEvents = entry.data.showEvents as boolean | undefined;
   <div class="section-padding bg-offwhite">
     <div class="max-w-6xl mx-auto lg:flex lg:gap-12 lg:items-start">
       <aside class="hidden lg:block lg:w-52 xl:w-60 flex-shrink-0 lg:sticky lg:top-24">
-        <LocalGuideSidebar currentSlug={entry.slug} locale={locale} />
+        <LocalGuideSidebar currentSlug={entry.slug} locale={locale} headings={headings} />
       </aside>
       <div class="flex-1 min-w-0">
 

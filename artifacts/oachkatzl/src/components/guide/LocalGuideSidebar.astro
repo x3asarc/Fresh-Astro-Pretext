@@ -4,9 +4,12 @@ import { getCollection } from 'astro:content';
 interface Props {
   currentSlug: string;
   locale?: string;
+  headings?: Array<{ depth: number; slug: string; text: string }>;
 }
 
-const { currentSlug, locale = 'de' } = Astro.props;
+const { currentSlug, locale = 'de', headings = [] } = Astro.props;
+
+const tocHeadings = headings.filter(h => h.depth === 2);
 
 const allEntries = await getCollection('localGuide');
 
@@ -45,7 +48,7 @@ const standaloneEntries = allEntries
 const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 ---
 
-<nav class="font-sans text-sm select-none">
+<nav class="font-sans text-sm select-none" id="guide-sidebar-nav">
   <!-- Back to index -->
   <a
     href={guideBase}
@@ -142,4 +145,86 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       </div>
     </div>
   )}
+
+  <!-- On this page TOC (scroll spy) -->
+  {tocHeadings.length > 0 && (
+    <div class="mt-5 pt-5 border-t border-stone/20" id="toc-section">
+      <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
+        Auf dieser Seite
+      </p>
+      <div class="space-y-0.5">
+        {tocHeadings.map((h, i) => (
+          <a
+            href={`#${h.slug}`}
+            data-toc-link={h.slug}
+            class:list={[
+              'block px-2.5 py-1.5 rounded-md transition-all duration-150 text-[11px] leading-snug',
+              i === 0
+                ? 'text-forest font-semibold bg-forest/8'
+                : 'text-forest/50 hover:text-forest hover:bg-forest/5',
+            ]}
+          >
+            {h.text}
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
 </nav>
+
+<script>
+  // Scroll spy — highlight sidebar TOC link matching visible section
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  if (tocLinks.length === 0) {
+    // nothing to do
+  } else {
+    const headingEls = Array.from(
+      document.querySelectorAll<HTMLElement>('article h2[id]')
+    );
+
+    let currentActiveId = headingEls[0]?.id ?? '';
+
+    function activate(id: string) {
+      if (id === currentActiveId) return;
+      currentActiveId = id;
+      tocLinks.forEach(link => {
+        const slug = link.getAttribute('data-toc-link') ?? '';
+        if (slug === id) {
+          link.classList.add('text-forest', 'font-semibold', 'bg-forest/8');
+          link.classList.remove('text-forest/50');
+        } else {
+          link.classList.remove('text-forest', 'font-semibold', 'bg-forest/8');
+          link.classList.add('text-forest/50');
+        }
+      });
+    }
+
+    // Pick the last heading whose top edge is at or above the threshold
+    function getActiveId(): string {
+      const threshold = 160; // px from viewport top (below sticky nav)
+      let active = headingEls[0]?.id ?? '';
+      for (const h of headingEls) {
+        if (h.getBoundingClientRect().top <= threshold) {
+          active = h.id;
+        }
+      }
+      return active;
+    }
+
+    // Throttle via rAF
+    let rafPending = false;
+    function onScroll() {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(() => {
+          activate(getActiveId());
+          rafPending = false;
+        });
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Run once on load to set initial state
+    activate(getActiveId());
+  }
+</script>

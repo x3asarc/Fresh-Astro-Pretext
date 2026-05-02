@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content, headings } = await entry.render();
 const locale = 'de';
 
 const catLabel = entry.data.category === 'village' ? 'Ort' :
@@ -89,7 +89,7 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
   <div class="section-padding bg-offwhite">
     <div class="max-w-6xl mx-auto lg:flex lg:gap-12 lg:items-start">
       <aside class="hidden lg:block lg:w-52 xl:w-60 flex-shrink-0 lg:sticky lg:top-24">
-        <LocalGuideSidebar currentSlug={entry.slug} locale={locale} />
+        <LocalGuideSidebar currentSlug={entry.slug} locale={locale} headings={headings} />
       </aside>
       <div class="flex-1 min-w-0">
 
