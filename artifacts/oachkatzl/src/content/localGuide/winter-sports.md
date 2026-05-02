@@ -7,7 +7,7 @@ coordinates:
   lng: 11.3906
 distanceFromApartment: "variiert"
 urlPath: "/local-guide/activities/winter-sports/"
-image: "/images/guide/winter-sports.webp"
+image: "/images/guide/winter-sports.jpg"
 title_en: "Winter Sports in the Inn Valley Region"
 description_en: "Ski resorts, winter hiking and ice skating — the area around Appartement Oachkatzl offers diverse winter activities within a short drive"
 title_fr: "Sports d'Hiver dans la Région Inntal"
