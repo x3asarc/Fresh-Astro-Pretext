@@ -15,7 +15,6 @@ const faqs = [
   { q: 'faq.pets.q', a: 'faq.pets.a' },
 ];
 
-// FAQ schema.org
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -35,8 +34,10 @@ const schema = {
 <section id="faq" class="section-padding bg-offwhite">
   <div class="max-w-3xl mx-auto">
     <div class="text-center mb-12 fade-in">
-      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">FAQ</p>
-      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3" data-i18n="section.faq">
+        {t(locale, 'section.faq')}
+      </p>
+      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;" data-i18n="faq.title">
         {t(locale, 'faq.title')}
       </h2>
       <div class="mt-4 w-12 h-0.5 bg-gold mx-auto"></div>
@@ -46,7 +47,7 @@ const schema = {
       {faqs.map((faq, i) => (
         <details class="group rounded-xl border border-stone/20 overflow-hidden" open={i === 0}>
           <summary class="flex items-center justify-between cursor-pointer px-6 py-5 font-sans font-medium text-forest hover:bg-stone/5 transition-colors list-none">
-            <span>{t(locale, faq.q)}</span>
+            <span data-i18n={faq.q}>{t(locale, faq.q)}</span>
             <svg
               class="flex-shrink-0 text-stone transition-transform duration-200 group-open:rotate-180"
               xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +63,7 @@ const schema = {
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </summary>
-          <div class="px-6 pb-5 pt-1 font-sans text-forest/70 text-sm leading-relaxed border-t border-stone/10">
+          <div class="px-6 pb-5 pt-1 font-sans text-forest/70 text-sm leading-relaxed border-t border-stone/10" data-i18n={faq.a}>
             {t(locale, faq.a)}
           </div>
         </details>

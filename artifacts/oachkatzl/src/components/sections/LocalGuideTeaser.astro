@@ -10,24 +10,35 @@ const { locale } = Astro.props;
 
 const allEntries = await getCollection('localGuide');
 const featured = allEntries.filter(e => e.data.featured).slice(0, 3);
+
+const categoryLabel: Record<string, string> = {
+  village: 'guide.categories.village',
+  attraction: 'guide.categories.attraction',
+  activity: 'guide.categories.activity',
+  dining: 'guide.categories.dining',
+  transportation: 'guide.categories.transportation',
+};
 ---
 
 <section class="section-padding" style="background: #EDE9E3;">
   <div class="max-w-7xl mx-auto">
     <div class="flex items-end justify-between mb-12 fade-in">
       <div>
-        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">Entdecken</p>
-        <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3" data-i18n="nav.guide">
+          {t(locale, 'nav.guide')}
+        </p>
+        <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;" data-i18n="guide.title">
           {t(locale, 'guide.title')}
         </h2>
-        <p class="text-stone font-sans text-sm mt-3">{t(locale, 'guide.subtitle')}</p>
+        <p class="text-stone font-sans text-sm mt-3" data-i18n="guide.subtitle">{t(locale, 'guide.subtitle')}</p>
         <div class="mt-4 w-12 h-0.5 bg-gold"></div>
       </div>
       <a
         href={localePath(locale, '/local-guide/')}
         class="hidden sm:inline-flex items-center gap-2 text-stone hover:text-forest font-sans text-sm font-medium transition-colors border-b border-stone/40 hover:border-forest pb-0.5"
+        data-astro-prefetch
       >
-        {t(locale, 'guide.cta')}
+        <span data-i18n="guide.cta">{t(locale, 'guide.cta')}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -35,28 +46,28 @@ const featured = allEntries.filter(e => e.data.featured).slice(0, 3);
     <div class="grid md:grid-cols-3 gap-6">
       {featured.map((entry, i) => {
         const path = entry.data.urlPath || `/local-guide/${entry.slug}/`;
+        const catKey = categoryLabel[entry.data.category] || 'guide.categories.attraction';
         return (
           <a
             href={localePath(locale, path)}
             class="group block rounded-xl overflow-hidden fade-in"
             style={`background: white; border: 1px solid rgba(168,144,112,0.15); animation-delay: ${i * 0.1}s`}
+            data-astro-prefetch
           >
-            <!-- Image placeholder with color -->
             <div
               class="h-48 relative overflow-hidden"
               style="background: linear-gradient(135deg, #1C2B1E, #3D5A42);"
             >
               <div class="absolute inset-0 flex items-end p-5">
                 <span class="text-white/60 font-sans text-xs uppercase tracking-widest">
-                  {entry.data.distanceFromApartment} entfernt
+                  {entry.data.distanceFromApartment}
                 </span>
               </div>
             </div>
 
             <div class="p-6">
-              <span class="inline-block text-xs font-sans font-medium text-stone uppercase tracking-wider mb-2">
-                {entry.data.category === 'village' ? 'Ort' :
-                 entry.data.category === 'attraction' ? 'Sehenswürdigkeit' : 'Aktivität'}
+              <span class="inline-block text-xs font-sans font-medium text-stone uppercase tracking-wider mb-2" data-i18n={catKey}>
+                {t(locale, catKey)}
               </span>
               <h3 class="font-serif text-forest text-xl font-light mb-3 group-hover:text-stone transition-colors">
                 {entry.data.title}
@@ -65,7 +76,7 @@ const featured = allEntries.filter(e => e.data.featured).slice(0, 3);
                 {entry.data.description}
               </p>
               <div class="mt-4 flex items-center gap-1 text-stone group-hover:gap-2 transition-all text-sm font-sans font-medium">
-                Mehr erfahren
+                <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </div>
             </div>
@@ -78,8 +89,9 @@ const featured = allEntries.filter(e => e.data.featured).slice(0, 3);
       <a
         href={localePath(locale, '/local-guide/')}
         class="inline-flex items-center gap-2 px-8 py-4 border border-forest/30 rounded-full font-sans text-sm font-medium text-forest hover:bg-forest hover:text-offwhite transition-all duration-200"
+        data-astro-prefetch
       >
-        {t(locale, 'guide.cta')}
+        <span data-i18n="guide.cta">{t(locale, 'guide.cta')}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>

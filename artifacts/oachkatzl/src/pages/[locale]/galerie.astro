@@ -16,28 +16,23 @@ export function getStaticPaths() {
 }
 
 const { locale } = Astro.params as { locale: Locale };
-
-const gallerySlugs: Record<string, string> = { en: 'gallery', fr: 'galerie', cs: 'galerie', it: 'galleria' };
-const titles: Record<string, string> = {
-  en: 'Gallery — All Photos of Appartement Oachkatzl',
-  fr: 'Galerie — Toutes les photos de l\'Appartement Oachkatzl',
-  cs: 'Galerie — Všechny fotografie Appartement Oachkatzl',
-  it: 'Galleria — Tutte le foto dell\'Appartement Oachkatzl',
-};
 ---
 
 <BaseLayout
-  title={titles[locale]}
+  title={`${t(locale, 'gallery.all_photos')} — Appartement Oachkatzl`}
   description={t(locale, 'gallery.subtitle')}
   locale={locale}
-  canonicalPath={`/${gallerySlugs[locale]}`}
+  canonicalPath="/galerie"
 >
   <div class="pt-28 pb-8 px-6" style="background: #1C2B1E;">
     <div class="max-w-7xl mx-auto">
       <Breadcrumbs locale={locale} items={[{ label: t(locale, 'nav.gallery') }]} />
-      <h1 class="font-serif text-white mt-2" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">
-        {t(locale, 'gallery.title')}
+      <h1 class="font-serif text-white mt-2" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;" data-i18n="gallery.all_photos">
+        {t(locale, 'gallery.all_photos')}
       </h1>
+      <p class="text-white/50 font-sans text-sm mt-2" data-i18n="gallery.no_filters">
+        {t(locale, 'gallery.no_filters')}
+      </p>
     </div>
   </div>
   <GallerySection locale={locale} preview={false} />

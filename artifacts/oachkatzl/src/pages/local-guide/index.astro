@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../components/sections/BookingCTA.astro';
 import { getCollection } from 'astro:content';
-import { localePath } from '../../lib/i18n';
+import { localePath, t } from '../../lib/i18n';
 
 const locale = 'de';
 
@@ -18,8 +18,8 @@ const transportation = allEntries.filter(e => e.data.category === 'transportatio
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TravelGuide',
-  name: 'Lokaler Guide — Appartement Oachkatzl',
-  description: 'Insider-Empfehlungen für die Region Hall-Wattens, Tirol. Dörfer, Sehenswürdigkeiten, Wanderwege und lokale Tipps direkt von Ihren Gastgebern.',
+  name: t(locale, 'guide.title') + ' — Appartement Oachkatzl',
+  description: t(locale, 'guide.subtitle'),
   url: 'https://oachkatzl.com/local-guide/',
   author: {
     '@type': 'Organization',
@@ -28,16 +28,16 @@ const schema = {
 };
 
 type Category = {
-  label: string;
+  labelKey: string;
   entries: typeof allEntries;
 };
 
 const categories: Category[] = [
-  { label: 'Dörfer & Orte', entries: villages },
-  { label: 'Sehenswürdigkeiten', entries: attractions },
-  { label: 'Aktivitäten', entries: activities },
-  { label: 'Essen & Trinken', entries: dining },
-  { label: 'Anreise & Transport', entries: transportation },
+  { labelKey: 'guide.categories.village', entries: villages },
+  { labelKey: 'guide.categories.attraction', entries: attractions },
+  { labelKey: 'guide.categories.activity', entries: activities },
+  { labelKey: 'guide.categories.dining', entries: dining },
+  { labelKey: 'guide.categories.transportation', entries: transportation },
 ];
 ---
 
@@ -53,38 +53,40 @@ const categories: Category[] = [
     <div class="max-w-7xl mx-auto">
       <Breadcrumbs
         locale={locale}
-        items={[{ label: 'Lokaler Guide' }]}
+        items={[{ label: t(locale, 'breadcrumb.guide') }]}
       />
-      <h1 class="font-serif text-white mt-4" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.1;">
-        Lokaler Guide
+      <h1 class="font-serif text-white mt-4" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.1;" data-i18n="guide.title">
+        {t(locale, 'guide.title')}
       </h1>
-      <p class="text-white/60 font-sans text-base mt-4 max-w-2xl">
-        Ihre Gastgeber teilen ihre Lieblingsplätze — authentische Insider-Tipps für die Region Hall-Wattens im Tiroler Inntal.
+      <p class="text-white/60 font-sans text-base mt-4 max-w-2xl" data-i18n="guide.subtitle">
+        {t(locale, 'guide.subtitle')}
       </p>
     </div>
   </div>
 
-  <!-- AEO Introduction -->
+  <!-- Region intro (AEO) -->
   <section class="section-padding bg-offwhite">
     <div class="max-w-7xl mx-auto">
       <div class="max-w-3xl mb-16">
-        <p class="font-sans text-stone text-xs tracking-[0.3em] uppercase mb-3">Überblick</p>
-        <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300;">
-          Die Region Hall-Wattens im Inntal
-        </h2>
-        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-4">
-          Appartement Oachkatzl liegt im Herzen des Tiroler Inntals, zwischen Innsbruck und Schwaz. Die Region Hall-Wattens verbindet mittelalterliche Stadtkultur, kristallklare Bergseen und alpine Wandergebiete mit kurzen Fahrdistanzen — alles von Grossvolderberg aus in wenigen Minuten erreichbar.
+        <p class="font-sans text-stone text-xs tracking-[0.3em] uppercase mb-3" data-i18n="guide.overview">
+          {t(locale, 'guide.overview')}
         </p>
-        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]">
-          Swarovski Kristallwelten (8 Min.), Hall in Tirol Altstadt (12 Min.), Innsbruck (25 Min.) — dieser Guide zeigt Ihnen, was die Region wirklich auszeichnet, abseits der Reiseführer-Klischees.
+        <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300;" data-i18n="guide.region.title">
+          {t(locale, 'guide.region.title')}
+        </h2>
+        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-4" data-i18n="guide.region.desc1">
+          {t(locale, 'guide.region.desc1')}
+        </p>
+        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]" data-i18n="guide.region.desc2">
+          {t(locale, 'guide.region.desc2')}
         </p>
       </div>
 
       <!-- Category sections -->
       {categories.map((cat) => cat.entries.length > 0 && (
         <div class="mb-16">
-          <h2 class="font-serif text-forest text-2xl font-light mb-8 pb-4 border-b border-stone/20">
-            {cat.label}
+          <h2 class="font-serif text-forest text-2xl font-light mb-8 pb-4 border-b border-stone/20" data-i18n={cat.labelKey}>
+            {t(locale, cat.labelKey)}
           </h2>
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cat.entries.map((entry) => {
@@ -94,6 +96,7 @@ const categories: Category[] = [
                   href={localePath(locale, path)}
                   class="group block p-6 rounded-xl border border-stone/15 hover:border-stone/40 transition-all duration-200 hover:shadow-md"
                   style="background: white;"
+                  data-astro-prefetch
                 >
                   <div class="flex items-start justify-between gap-3 mb-3">
                     <h3 class="font-serif text-forest text-xl font-light group-hover:text-stone transition-colors">
@@ -107,7 +110,7 @@ const categories: Category[] = [
                     {entry.data.description}
                   </p>
                   <span class="inline-flex items-center gap-1 text-stone text-xs font-sans font-medium group-hover:gap-2 transition-all">
-                    Mehr lesen
+                    <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </span>
                 </a>

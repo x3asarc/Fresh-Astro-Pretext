@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GallerySection from '../components/sections/GallerySection.astro';
 import BookingCTA from '../components/sections/BookingCTA.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { t } from '../lib/i18n';
 
 const locale = 'de';
 ---
@@ -13,17 +14,18 @@ const locale = 'de';
   locale={locale}
   canonicalPath="/galerie"
 >
-  <!-- Hero bar -->
   <div class="pt-28 pb-8 px-6" style="background: #1C2B1E;">
     <div class="max-w-7xl mx-auto">
       <Breadcrumbs
         locale={locale}
-        items={[{ label: 'Galerie' }]}
+        items={[{ label: t(locale, 'nav.gallery') }]}
       />
-      <h1 class="font-serif text-white mt-2" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">
-        Alle Fotos
+      <h1 class="font-serif text-white mt-2" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;" data-i18n="gallery.all_photos">
+        {t(locale, 'gallery.all_photos')}
       </h1>
-      <p class="text-white/50 font-sans text-sm mt-2">Keine Stockfotos. Keine Filter. Echte Bilder.</p>
+      <p class="text-white/50 font-sans text-sm mt-2" data-i18n="gallery.no_filters">
+        {t(locale, 'gallery.no_filters')}
+      </p>
     </div>
   </div>
 

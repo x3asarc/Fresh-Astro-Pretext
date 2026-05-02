@@ -30,11 +30,11 @@ const pillars = [
   <div class="max-w-7xl mx-auto">
     <!-- Section header -->
     <div class="mb-16 fade-in">
-      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3" data-i18n="experience.title">
         {t(locale, 'experience.title')}
       </p>
-      <h2 class="font-serif text-forest" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15;">
-        Was Sie hier erwartet
+      <h2 class="font-serif text-forest" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15;" data-i18n="experience.what_awaits">
+        {t(locale, 'experience.what_awaits')}
       </h2>
       <div class="mt-4 w-12 h-0.5 bg-gold"></div>
     </div>
@@ -44,10 +44,10 @@ const pillars = [
       {pillars.map((pillar, i) => (
         <div class="fade-in" style={`animation-delay: ${i * 0.12}s`}>
           <div class="text-stone mb-5" set:html={pillar.icon} />
-          <h3 class="font-serif text-forest text-2xl font-light mb-4">
+          <h3 class="font-serif text-forest text-2xl font-light mb-4" data-i18n={pillar.titleKey}>
             {t(locale, pillar.titleKey)}
           </h3>
-          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]">
+          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]" data-i18n={pillar.textKey}>
             {t(locale, pillar.textKey)}
           </p>
         </div>
@@ -58,19 +58,19 @@ const pillars = [
     <div class="mt-16 pt-10 border-t border-stone/20 grid grid-cols-2 sm:grid-cols-4 gap-6 fade-in">
       <div class="text-center">
         <p class="font-serif text-forest text-4xl font-light">54</p>
-        <p class="font-sans text-stone text-sm mt-1">m² Wohnfläche</p>
+        <p class="font-sans text-stone text-sm mt-1" data-i18n="stats.sqm">{t(locale, 'stats.sqm')}</p>
       </div>
       <div class="text-center">
         <p class="font-serif text-forest text-4xl font-light">4</p>
-        <p class="font-sans text-stone text-sm mt-1">Gäste max.</p>
+        <p class="font-sans text-stone text-sm mt-1" data-i18n="stats.guests_max">{t(locale, 'stats.guests_max')}</p>
       </div>
       <div class="text-center">
         <p class="font-serif text-forest text-4xl font-light">9.7</p>
-        <p class="font-sans text-stone text-sm mt-1">Bewertung</p>
+        <p class="font-sans text-stone text-sm mt-1" data-i18n="stats.rating">{t(locale, 'stats.rating')}</p>
       </div>
       <div class="text-center">
         <p class="font-serif text-forest text-4xl font-light">35</p>
-        <p class="font-sans text-stone text-sm mt-1">Bewertungen</p>
+        <p class="font-sans text-stone text-sm mt-1" data-i18n="stats.reviews_count">{t(locale, 'stats.reviews_count')}</p>
       </div>
     </div>
   </div>

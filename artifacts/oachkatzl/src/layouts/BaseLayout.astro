@@ -5,6 +5,11 @@ import Footer from '../components/Footer.astro';
 import MetaTags from '../components/seo/MetaTags.astro';
 import type { Locale } from '../lib/i18n';
 import { LOCALES, BASE_URL } from '../lib/i18n';
+import de from '../i18n/de.json';
+import en from '../i18n/en.json';
+import fr from '../i18n/fr.json';
+import cs from '../i18n/cs.json';
+import it from '../i18n/it.json';
 
 interface Props {
   title: string;
@@ -33,10 +38,12 @@ const otherLocaleHrefs = LOCALES.map(l => ({
   hreflang: l.hreflang,
   href: l.code === 'de' ? `${BASE_URL}${canonicalPath}` : `${BASE_URL}/${l.code}${canonicalPath}`,
 }));
+
+const allTranslations = { de, en, fr, cs, it };
 ---
 
 <!DOCTYPE html>
-<html lang={locale === 'de' ? 'de-AT' : locale} class="scroll-smooth">
+<html lang={locale === 'de' ? 'de-AT' : locale} class="scroll-smooth" data-locale={locale}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,6 +71,9 @@ const otherLocaleHrefs = LOCALES.map(l => ({
   )}
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- All translations embedded for client-side language switching -->
+  <script type="application/json" id="i18n-data" set:html={JSON.stringify(allTranslations)} />
 </head>
 <body class="bg-offwhite text-forest antialiased">
   <StickyHeader locale={locale} currentPath={canonicalPath} />
@@ -75,7 +85,7 @@ const otherLocaleHrefs = LOCALES.map(l => ({
   <Footer locale={locale} />
 
   <script>
-    // Scroll-triggered fade-in
+    // ── Scroll-triggered fade-in ──────────────────────────────────────────────
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(el => {
         if (el.isIntersecting) {
@@ -84,23 +94,88 @@ const otherLocaleHrefs = LOCALES.map(l => ({
         }
       });
     }, { threshold: 0.12 });
-
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-    // Header scroll effect
+    // ── Header scroll effect ──────────────────────────────────────────────────
     const header = document.getElementById('main-header');
     if (header) {
-      let lastScroll = 0;
       window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        if (y > 60) {
-          header.classList.add('header-scrolled');
-        } else {
-          header.classList.remove('header-scrolled');
-        }
-        lastScroll = y;
+        header.classList.toggle('header-scrolled', window.scrollY > 60);
       }, { passive: true });
     }
+
+    // ── Client-side language switcher ─────────────────────────────────────────
+    (function () {
+      const raw = document.getElementById('i18n-data');
+      if (!raw) return;
+      const TRANSLATIONS: Record<string, Record<string, string>> = JSON.parse(raw.textContent || '{}');
+
+      function parseLocale(lang: string): string {
+        const code = lang.split('-')[0];
+        return ['de', 'en', 'fr', 'cs', 'it'].includes(code) ? code : 'de';
+      }
+
+      let currentLocale = parseLocale(document.documentElement.lang);
+
+      function applyLocale(code: string) {
+        if (!TRANSLATIONS[code]) return;
+        currentLocale = code;
+
+        // Update all text-content nodes
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = (el as HTMLElement).dataset.i18n!;
+          el.textContent = TRANSLATIONS[code][key] ?? TRANSLATIONS['de'][key] ?? key;
+        });
+
+        // Update input/textarea placeholders
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const key = (el as HTMLElement).dataset.i18nPh!;
+          (el as HTMLInputElement).placeholder = TRANSLATIONS[code][key] ?? TRANSLATIONS['de'][key] ?? '';
+        });
+
+        // Update html[lang]
+        const langMap: Record<string, string> = { de: 'de-AT', en: 'en-US', fr: 'fr-FR', cs: 'cs-CZ', it: 'it-IT' };
+        document.documentElement.lang = langMap[code] || code;
+        document.documentElement.dataset.locale = code;
+
+        // Update locale button active states (desktop)
+        document.querySelectorAll('[data-locale-btn]').forEach(btn => {
+          const c = (btn as HTMLElement).dataset.localeBtn!;
+          const active = c === code;
+          btn.classList.toggle('bg-white/70', active);
+          btn.classList.toggle('text-forest', active);
+          btn.classList.toggle('text-forest/70', !active);
+        });
+
+        // Update locale button active states (mobile)
+        document.querySelectorAll('[data-locale-btn-mob]').forEach(btn => {
+          const c = (btn as HTMLElement).dataset.localeBtnMob!;
+          const active = c === code;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-forest', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('text-white/60', !active);
+        });
+
+        // Update URL without navigation
+        const curr = window.location.pathname;
+        const stripped = curr.replace(/^\/(en|fr|cs|it)(\/|$)/, '/').replace(/\/+/g, '/') || '/';
+        const newPath = code === 'de' ? stripped : `/${code}${stripped === '/' ? '' : stripped}`;
+        if (newPath !== curr) history.pushState({ locale: code }, '', newPath);
+
+        // Save preference
+        localStorage.setItem('oachkatzl-locale', code);
+      }
+
+      (window as any).switchLocale = applyLocale;
+
+      // Sync localStorage with URL locale on load
+      const urlMatch = window.location.pathname.match(/^\/(en|fr|cs|it)(\/|$)/);
+      const urlLocale = urlMatch ? urlMatch[1] : 'de';
+      if (urlLocale !== currentLocale) {
+        applyLocale(urlLocale);
+      }
+    })();
   </script>
 </body>
 </html>

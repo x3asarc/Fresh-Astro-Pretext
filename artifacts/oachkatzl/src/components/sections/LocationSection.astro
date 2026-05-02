@@ -16,31 +16,33 @@ const LNG = 11.567892227518806;
     <div class="grid lg:grid-cols-2 gap-12 items-center">
       <!-- Text -->
       <div class="fade-in">
-        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">Lage</p>
-        <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3" data-i18n="section.location">
+          {t(locale, 'section.location')}
+        </p>
+        <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;" data-i18n="location.title">
           {t(locale, 'location.title')}
         </h2>
         <div class="w-12 h-0.5 bg-gold mb-8"></div>
 
         <div class="flex items-start gap-3 mb-6">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A89070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-0.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <p class="font-sans text-forest/80 text-sm leading-relaxed">
+          <p class="font-sans text-forest/80 text-sm leading-relaxed" data-i18n="location.address">
             {t(locale, 'location.address')}
           </p>
         </div>
 
-        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-8">
+        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-8" data-i18n="location.description">
           {t(locale, 'location.description')}
         </p>
 
         <!-- Distances -->
         <div class="space-y-3">
           {[
-            { place: 'Innsbruck', dist: '25 km / 25 Min.' },
-            { place: 'Swarovski Kristallwelten', dist: '7 km / 8 Min.' },
-            { place: 'Hall in Tirol Altstadt', dist: '10 km / 12 Min.' },
-            { place: 'Innsbruck Airport', dist: '22 km / 22 Min.' },
-            { place: 'München Airport', dist: '155 km / 1:30 Std.' },
+            { place: 'Innsbruck', dist: '25 km / 25 min.' },
+            { place: 'Swarovski Crystal Worlds', dist: '7 km / 8 min.' },
+            { place: 'Hall in Tirol', dist: '10 km / 12 min.' },
+            { place: 'Innsbruck Airport', dist: '22 km / 22 min.' },
+            { place: 'Munich Airport', dist: '155 km / 1:30 h' },
           ].map(d => (
             <div class="flex items-center justify-between py-2 border-b border-stone/15">
               <span class="font-sans text-forest/80 text-sm">{d.place}</span>
@@ -54,7 +56,7 @@ const LNG = 11.567892227518806;
       <div class="fade-in">
         <div id="map" class="rounded-xl overflow-hidden shadow-lg" style="height: 420px;"></div>
         <p class="text-center text-stone/60 font-sans text-xs mt-3">
-          47.2748° N, 11.5679° E · Grossvolderberg, Tirol, Österreich
+          47.2748° N, 11.5679° E · Grossvolderberg, Tirol, Austria
         </p>
       </div>
     </div>
@@ -66,7 +68,6 @@ const LNG = 11.567892227518806;
 <script>
   import L from 'leaflet';
 
-  // Fix Leaflet default icon paths
   delete (L.Icon.Default.prototype as any)._getIconUrl;
   L.Icon.Default.mergeOptions({
     iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',

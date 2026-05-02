@@ -10,56 +10,56 @@ const { locale, preview = true } = Astro.props;
 
 const allImages = [
   // Exterior & Views
-  { src: '/images/gallery/Eingangsbereich_1777738636577.webp', alt: 'Eingangsbereich mit Sitzecke', category: 'exterior' },
-  { src: '/images/gallery/Blick_vom_Haus_1777738623440.webp', alt: 'Blick vom Haus ins Inntal', category: 'exterior' },
-  { src: '/images/gallery/ausblick-5_1777738623434.webp', alt: 'Ausblick in die Tiroler Alpen', category: 'exterior' },
-  { src: '/images/gallery/ausblick-von-der-ferienwohnung-oachkatzl-volders-2_1777738623435.webp', alt: 'Alpenpanorama von der Ferienwohnung', category: 'exterior' },
-  { src: '/images/gallery/Blick_auf_wiese_1777738623440.webp', alt: 'Blick auf die Almwiese', category: 'exterior' },
-  { src: '/images/gallery/Blumenblick_1777738623441.webp', alt: 'Blumenpracht am Eingang', category: 'exterior' },
-  { src: '/images/gallery/Steile_Auffahrt_1777738651376.webp', alt: 'Zufahrt zur Ferienwohnung', category: 'exterior' },
+  { src: '/images/gallery/Eingangsbereich_1777738636577.webp', alt: 'Entrance area with seating', category: 'exterior' },
+  { src: '/images/gallery/Blick_vom_Haus_1777738623440.webp', alt: 'View from the house into the Inn Valley', category: 'exterior' },
+  { src: '/images/gallery/ausblick-5_1777738623434.webp', alt: 'Panoramic view of the Tyrolean Alps', category: 'exterior' },
+  { src: '/images/gallery/ausblick-von-der-ferienwohnung-oachkatzl-volders-2_1777738623435.webp', alt: 'Alpine panorama from the apartment', category: 'exterior' },
+  { src: '/images/gallery/Blick_auf_wiese_1777738623440.webp', alt: 'View of the alpine meadow', category: 'exterior' },
+  { src: '/images/gallery/Blumenblick_1777738623441.webp', alt: 'Flowers at the entrance', category: 'exterior' },
+  { src: '/images/gallery/Steile_Auffahrt_1777738651376.webp', alt: 'Driveway to the apartment', category: 'exterior' },
   // Terrace & Balcony
-  { src: '/images/gallery/terrasse-16_1777738651377.webp', alt: 'Sonnenterrasse mit Bergblick', category: 'terrace' },
-  { src: '/images/gallery/Balkon_1777738623438.webp', alt: 'Balkon mit Alpenpanorama', category: 'terrace' },
-  { src: '/images/gallery/grillplatz-4_1777738636579.webp', alt: 'Grillplatz mit Bergblick', category: 'terrace' },
-  { src: '/images/gallery/grillplatz-5_1777738636580.webp', alt: 'Gemütlicher Grillplatz im Grünen', category: 'terrace' },
-  { src: '/images/gallery/Eingang_mit_grillplatz_1777738623443.webp', alt: 'Eingang mit Grillbereich', category: 'terrace' },
+  { src: '/images/gallery/terrasse-16_1777738651377.webp', alt: 'Sun terrace with mountain view', category: 'terrace' },
+  { src: '/images/gallery/Balkon_1777738623438.webp', alt: 'Balcony with mountain view', category: 'terrace' },
+  { src: '/images/gallery/grillplatz-4_1777738636579.webp', alt: 'BBQ area with mountain view', category: 'terrace' },
+  { src: '/images/gallery/grillplatz-5_1777738636580.webp', alt: 'Cosy BBQ spot in the garden', category: 'terrace' },
+  { src: '/images/gallery/Eingang_mit_grillplatz_1777738623443.webp', alt: 'Entrance with BBQ area', category: 'terrace' },
   // Living Room
-  { src: '/images/gallery/Kamin_Sitzecke_1777738636581.webp', alt: 'Kaminofen & gemütliche Sitzecke', category: 'living' },
-  { src: '/images/gallery/Sitzecke_1777738651375.webp', alt: 'Ledercouchgarnitur mit Kaminblick', category: 'living' },
-  { src: '/images/gallery/wohnraum-ferienwohnung-oachkatzl-2_1777738651378.webp', alt: 'Wohnküche im Tiroler Stil', category: 'living' },
+  { src: '/images/gallery/Kamin_Sitzecke_1777738636581.webp', alt: 'Wood stove and cosy seating area', category: 'living' },
+  { src: '/images/gallery/Sitzecke_1777738651375.webp', alt: 'Leather sofa set with fireplace view', category: 'living' },
+  { src: '/images/gallery/wohnraum-ferienwohnung-oachkatzl-2_1777738651378.webp', alt: 'Open-plan living area in Tyrolean style', category: 'living' },
   // Kitchen
-  { src: '/images/gallery/kueche-in-der-ferienwohnung-oachkatzl-2_1777738636585.webp', alt: 'Vollausgestattete Küche', category: 'kitchen' },
-  { src: '/images/gallery/Kueche_1_1777738636581.webp', alt: 'Küche mit Ceranfeld & Backofen', category: 'kitchen' },
-  { src: '/images/gallery/Kueche_2_1777738636582.webp', alt: 'Küche mit Zirbenholztür', category: 'kitchen' },
-  { src: '/images/gallery/kueche-44_1777738636584.webp', alt: 'Backofen & Geschirrspüler', category: 'kitchen' },
-  { src: '/images/gallery/kueche-42_1777738636583.webp', alt: 'Geschirr & Porzellan', category: 'kitchen' },
-  { src: '/images/gallery/kueche-43_1777738636584.webp', alt: 'Küchenutensilien am Fensterbrett', category: 'kitchen' },
-  { src: '/images/gallery/Kafeemachine_1777738636580.webp', alt: 'Nespresso-Kapselmaschine', category: 'kitchen' },
+  { src: '/images/gallery/kueche-in-der-ferienwohnung-oachkatzl-2_1777738636585.webp', alt: 'Fully equipped kitchen', category: 'kitchen' },
+  { src: '/images/gallery/Kueche_1_1777738636581.webp', alt: 'Kitchen with ceramic hob and oven', category: 'kitchen' },
+  { src: '/images/gallery/Kueche_2_1777738636582.webp', alt: 'Kitchen with Swiss stone pine door', category: 'kitchen' },
+  { src: '/images/gallery/kueche-44_1777738636584.webp', alt: 'Oven and dishwasher', category: 'kitchen' },
+  { src: '/images/gallery/kueche-42_1777738636583.webp', alt: 'Crockery and porcelain', category: 'kitchen' },
+  { src: '/images/gallery/kueche-43_1777738636584.webp', alt: 'Kitchen utensils on windowsill', category: 'kitchen' },
+  { src: '/images/gallery/Kafeemachine_1777738636580.webp', alt: 'Nespresso capsule machine', category: 'kitchen' },
   // Bedrooms
-  { src: '/images/gallery/schlafzimmer-eltern-9_1777738651370.webp', alt: 'Elternschlafzimmer mit Zirbenholz-Bett', category: 'bedroom' },
-  { src: '/images/gallery/schlafzimmer-urlaub-in-der-ferienwohnung-oachkatzl-2_1777738651374.webp', alt: 'Doppelbett mit Hirschdecke', category: 'bedroom' },
-  { src: '/images/gallery/schlafzimmer-eltern-8_1777738636588.webp', alt: 'Elternschlafzimmer mit Hirschbild', category: 'bedroom' },
-  { src: '/images/gallery/schlafzimmer-eltern-11_1777738651372.webp', alt: 'Kleiderschrank Elternschlafzimmer', category: 'bedroom' },
-  { src: '/images/gallery/schlafzimmer-eltern-10_1777738651371.webp', alt: 'Einbauschrank aus Holz', category: 'bedroom' },
-  { src: '/images/gallery/schlafzimmer-kinder-4_1777738651372.webp', alt: 'Kinderzimmer mit Etagenbett', category: 'bedroom' },
-  { src: '/images/gallery/schlafzimmer-kinder-5_1777738651373.webp', alt: 'Oberes Bett im Etagenbett', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-9_1777738651370.webp', alt: 'Main bedroom with Swiss stone pine bed', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-urlaub-in-der-ferienwohnung-oachkatzl-2_1777738651374.webp', alt: 'Double bed with deer blanket', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-8_1777738636588.webp', alt: 'Main bedroom with alpine artwork', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-11_1777738651372.webp', alt: 'Wardrobe in main bedroom', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-10_1777738651371.webp', alt: 'Built-in wooden wardrobe', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-kinder-4_1777738651372.webp', alt: 'Second bedroom with bunk beds', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-kinder-5_1777738651373.webp', alt: 'Upper bunk bed', category: 'bedroom' },
   // Bathroom
-  { src: '/images/gallery/Badezimmer_1777738623436.webp', alt: 'Badezimmer mit Dusche', category: 'bathroom' },
-  { src: '/images/gallery/Badezimmer_2_1777738623435.webp', alt: 'Badezimmer Gesamtansicht', category: 'bathroom' },
-  { src: '/images/gallery/badezimmer-in-der-ferienwohnung-oachkatzl-2_1777738623437.webp', alt: 'Modernes Bad', category: 'bathroom' },
-  { src: '/images/gallery/badezimmer-in-der-ferienwohnung-oachkatzl-volders-2_1777738623437.webp', alt: 'Badezimmer Detail', category: 'bathroom' },
+  { src: '/images/gallery/Badezimmer_1777738623436.webp', alt: 'Bathroom with shower', category: 'bathroom' },
+  { src: '/images/gallery/Badezimmer_2_1777738623435.webp', alt: 'Full bathroom view', category: 'bathroom' },
+  { src: '/images/gallery/badezimmer-in-der-ferienwohnung-oachkatzl-2_1777738623437.webp', alt: 'Modern bathroom', category: 'bathroom' },
+  { src: '/images/gallery/badezimmer-in-der-ferienwohnung-oachkatzl-volders-2_1777738623437.webp', alt: 'Bathroom detail', category: 'bathroom' },
   // Hallway & Details
-  { src: '/images/gallery/gang-4_1777738636578.webp', alt: 'Flur zur Küche', category: 'details' },
-  { src: '/images/gallery/gang-5_1777738636579.webp', alt: 'Flurblick mit Zirbentüren', category: 'details' },
-  { src: '/images/gallery/Eingagnsbereich_2_1777738623442.webp', alt: 'Eingangsbereich der Wohnung', category: 'details' },
-  { src: '/images/gallery/Eingagnsbereich_sitzbank_1777738623442.webp', alt: 'Sitzbank am Eingang', category: 'details' },
-  { src: '/images/gallery/Eingang_1777738623443.webp', alt: 'Eingang Ferienwohnung Oachkatzl', category: 'details' },
-  { src: '/images/gallery/kueche-45_1777738636585.webp', alt: 'Keramik-Details', category: 'details' },
-  { src: '/images/gallery/Besteck_1_1777738623438.webp', alt: 'Besteck & Küchenzubehör', category: 'details' },
-  { src: '/images/gallery/Besteck_1777738623439.webp', alt: 'Vollständiges Besteckset', category: 'details' },
-  { src: '/images/gallery/Besteck_2_1777738623439.webp', alt: 'Messer & Utensilien', category: 'details' },
+  { src: '/images/gallery/gang-4_1777738636578.webp', alt: 'Hallway to kitchen', category: 'details' },
+  { src: '/images/gallery/gang-5_1777738636579.webp', alt: 'Hallway with Swiss stone pine doors', category: 'details' },
+  { src: '/images/gallery/Eingagnsbereich_2_1777738623442.webp', alt: 'Apartment entrance area', category: 'details' },
+  { src: '/images/gallery/Eingagnsbereich_sitzbank_1777738623442.webp', alt: 'Bench at the entrance', category: 'details' },
+  { src: '/images/gallery/Eingang_1777738623443.webp', alt: 'Entrance to Appartement Oachkatzl', category: 'details' },
+  { src: '/images/gallery/kueche-45_1777738636585.webp', alt: 'Ceramic details', category: 'details' },
+  { src: '/images/gallery/Besteck_1_1777738623438.webp', alt: 'Cutlery and kitchen accessories', category: 'details' },
+  { src: '/images/gallery/Besteck_1777738623439.webp', alt: 'Complete cutlery set', category: 'details' },
+  { src: '/images/gallery/Besteck_2_1777738623439.webp', alt: 'Knives and utensils', category: 'details' },
   // Floor Plan
-  { src: '/images/gallery/oachkatzl-apartement-ubersichtsplan-2_1777738636586.webp', alt: 'Grundriss der Ferienwohnung', category: 'floorplan' },
+  { src: '/images/gallery/oachkatzl-apartement-ubersichtsplan-2_1777738636586.webp', alt: 'Apartment floor plan', category: 'floorplan' },
 ];
 
 const displayCount = preview ? 9 : allImages.length;
@@ -71,8 +71,10 @@ const totalImages = allImages.length;
   <div class="max-w-7xl mx-auto">
     <div class="flex items-end justify-between mb-10 fade-in">
       <div>
-        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">Galerie</p>
-        <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3" data-i18n="section.gallery">
+          {t(locale, 'section.gallery')}
+        </p>
+        <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;" data-i18n="gallery.title">
           {t(locale, 'gallery.title')}
         </h2>
         <div class="mt-4 w-12 h-0.5 bg-gold"></div>
@@ -81,14 +83,17 @@ const totalImages = allImages.length;
         <a
           href={localePath(locale, '/galerie')}
           class="hidden sm:inline-flex items-center gap-2 text-stone hover:text-forest font-sans text-sm font-medium transition-colors border-b border-stone/40 hover:border-forest pb-0.5"
+          data-astro-prefetch
         >
-          {t(locale, 'gallery.cta')}
+          <span data-i18n="gallery.cta">{t(locale, 'gallery.cta')}</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       )}
     </div>
 
-    <p class="text-stone/70 font-sans text-sm mb-8 fade-in">{t(locale, 'gallery.subtitle')}</p>
+    <p class="text-stone/70 font-sans text-sm mb-8 fade-in" data-i18n="gallery.subtitle">
+      {t(locale, 'gallery.subtitle')}
+    </p>
 
     <!-- Masonry grid -->
     <div class="masonry fade-in">
@@ -115,8 +120,9 @@ const totalImages = allImages.length;
         <a
           href={localePath(locale, '/galerie')}
           class="inline-flex items-center gap-2 px-8 py-4 border border-forest/30 rounded-full font-sans text-sm font-medium text-forest hover:bg-forest hover:text-offwhite transition-all duration-200"
+          data-astro-prefetch
         >
-          {t(locale, 'gallery.cta')} ({totalImages} Fotos)
+          <span data-i18n="gallery.cta">{t(locale, 'gallery.cta')}</span> ({totalImages})
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -125,19 +131,19 @@ const totalImages = allImages.length;
 </section>
 
 <!-- Lightbox -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvorschau">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
   <div class="relative w-full h-full flex items-center justify-center p-4">
     <button
       onclick="closeLightbox()"
       class="absolute top-4 right-4 text-white/70 hover:text-white z-10 p-2"
-      aria-label="Schließen"
+      aria-label="Close"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <button
       onclick="prevImage()"
       class="absolute left-4 text-white/70 hover:text-white p-2"
-      aria-label="Vorheriges Bild"
+      aria-label="Previous image"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
     </button>
@@ -146,7 +152,7 @@ const totalImages = allImages.length;
     <button
       onclick="nextImage()"
       class="absolute right-4 text-white/70 hover:text-white p-2"
-      aria-label="Nächstes Bild"
+      aria-label="Next image"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </button>
@@ -156,7 +162,6 @@ const totalImages = allImages.length;
 
 <script define:vars={{ images, allImages, preview }}>
   let currentIndex = 0;
-  // In preview mode the lightbox shows from the full list
   const galleryImages = preview ? allImages : images;
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');

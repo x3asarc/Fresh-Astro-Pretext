@@ -11,11 +11,15 @@ const { locale } = Astro.props;
 <section id="kontakt" class="section-padding" style="background: #F0EDE8;">
   <div class="max-w-2xl mx-auto">
     <div class="text-center mb-10 fade-in">
-      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">Kontakt</p>
-      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3" data-i18n="section.contact">
+        {t(locale, 'section.contact')}
+      </p>
+      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;" data-i18n="contact.title">
         {t(locale, 'contact.title')}
       </h2>
-      <p class="text-stone font-sans text-sm mt-3">{t(locale, 'contact.subtitle')}</p>
+      <p class="text-stone font-sans text-sm mt-3" data-i18n="contact.subtitle">
+        {t(locale, 'contact.subtitle')}
+      </p>
       <div class="mt-4 w-12 h-0.5 bg-gold mx-auto"></div>
     </div>
 
@@ -25,7 +29,6 @@ const { locale } = Astro.props;
       method="POST"
       class="space-y-4 fade-in"
     >
-      <!-- FormSubmit config -->
       <input type="hidden" name="_subject" value="Neue Anfrage — Appartement Oachkatzl" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_template" value="table" />
@@ -34,7 +37,7 @@ const { locale } = Astro.props;
 
       <div class="grid sm:grid-cols-2 gap-4">
         <div>
-          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5" data-i18n="contact.name">
             {t(locale, 'contact.name')}
           </label>
           <input
@@ -46,7 +49,7 @@ const { locale } = Astro.props;
           />
         </div>
         <div>
-          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5" data-i18n="contact.email">
             {t(locale, 'contact.email')}
           </label>
           <input
@@ -54,14 +57,14 @@ const { locale } = Astro.props;
             name="email"
             required
             class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest placeholder-stone/50 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
-            placeholder="max@beispiel.de"
+            placeholder="name@example.com"
           />
         </div>
       </div>
 
       <div class="grid sm:grid-cols-3 gap-4">
         <div>
-          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5" data-i18n="contact.arrival">
             {t(locale, 'contact.arrival')}
           </label>
           <input
@@ -71,7 +74,7 @@ const { locale } = Astro.props;
           />
         </div>
         <div>
-          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5" data-i18n="contact.departure">
             {t(locale, 'contact.departure')}
           </label>
           <input
@@ -81,7 +84,7 @@ const { locale } = Astro.props;
           />
         </div>
         <div>
-          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5" data-i18n="contact.guests">
             {t(locale, 'contact.guests')}
           </label>
           <select
@@ -97,7 +100,7 @@ const { locale } = Astro.props;
       </div>
 
       <div>
-        <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+        <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5" data-i18n="contact.message">
           {t(locale, 'contact.message')}
         </label>
         <textarea
@@ -105,7 +108,7 @@ const { locale } = Astro.props;
           rows="4"
           required
           class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest placeholder-stone/50 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors resize-none"
-          placeholder="Ihre Nachricht…"
+          placeholder="…"
         ></textarea>
       </div>
 
@@ -113,18 +116,16 @@ const { locale } = Astro.props;
         type="submit"
         class="w-full py-4 px-8 rounded-full bg-forest text-offwhite font-sans font-semibold text-base hover:bg-forest/90 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
       >
-        {t(locale, 'contact.send')}
+        <span data-i18n="contact.send">{t(locale, 'contact.send')}</span>
       </button>
     </form>
 
-    <!-- Success message shown after redirect back -->
-    <div id="form-sent" class="hidden text-center py-4 px-6 rounded-xl bg-gold/10 border border-gold/20 text-forest font-sans text-sm mt-4">
+    <div id="form-sent" class="hidden text-center py-4 px-6 rounded-xl bg-gold/10 border border-gold/20 text-forest font-sans text-sm mt-4" data-i18n="contact.success">
       {t(locale, 'contact.success')}
     </div>
 
-    <!-- Direct contact fallback -->
     <p class="text-center text-stone/60 font-sans text-xs mt-8">
-      Oder direkt per E-Mail:
+      <span data-i18n="contact.direct_email">{t(locale, 'contact.direct_email')}</span>
       <a href="mailto:oachkatzl-volders@gmx.at" class="text-stone hover:text-forest transition-colors underline underline-offset-2 ml-1">
         oachkatzl-volders@gmx.at
       </a>
@@ -133,12 +134,11 @@ const { locale } = Astro.props;
 </section>
 
 <script>
-  // Show success message if redirected back with ?sent=1
   if (window.location.search.includes('sent=1')) {
     const msg = document.getElementById('form-sent');
     if (msg) {
       msg.classList.remove('hidden');
-      window.scrollTo({ top: document.getElementById('kontakt')?.offsetTop ?? 0, behavior: 'smooth' });
+      window.scrollTo({ top: (document.getElementById('kontakt') as HTMLElement)?.offsetTop ?? 0, behavior: 'smooth' });
     }
   }
 </script>

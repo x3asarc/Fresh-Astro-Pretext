@@ -25,7 +25,7 @@ const navLinks = [
   <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
 
     <!-- Logo / Brand -->
-    <a href={localePath(locale, '/')} class="flex-shrink-0 text-white drop-shadow-sm group">
+    <a href={localePath(locale, '/')} class="flex-shrink-0 text-white drop-shadow-sm group" data-astro-prefetch>
       <span class="font-serif text-lg font-semibold tracking-wide group-hover:opacity-80 transition-opacity">
         Oachkatzl
       </span>
@@ -47,8 +47,9 @@ const navLinks = [
             <a
               href={href}
               class={`glass-link ${isActive ? 'active' : ''}`}
+              data-astro-prefetch={link.path.startsWith('#') ? undefined : ''}
             >
-              {t(locale, link.key)}
+              <span data-i18n={link.key}>{t(locale, link.key)}</span>
             </a>
           );
         })}
@@ -58,24 +59,27 @@ const navLinks = [
           rel="noopener noreferrer"
           class="ml-1 px-5 py-2 rounded-full bg-gold/90 text-forest text-sm font-semibold hover:bg-gold transition-colors"
         >
-          {t(locale, 'nav.book')}
+          <span data-i18n="nav.book">{t(locale, 'nav.book')}</span>
         </a>
       </div>
 
-      <!-- Language pill -->
+      <!-- Language pill — buttons trigger client-side swap, no page reload -->
       <div class="glass-pill flex items-center p-1.5 gap-0.5">
         {LOCALES.map(l => (
-          <a
-            href={l.code === 'de' ? currentPath : `/${l.code}${currentPath}`}
-            class={`text-xs font-sans font-medium px-2.5 py-1 rounded-full transition-colors ${
+          <button
+            type="button"
+            onclick={`switchLocale('${l.code}')`}
+            data-locale-btn={l.code}
+            lang={l.hreflang}
+            class={`text-xs font-sans font-medium px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
               l.code === locale
                 ? 'bg-white/70 text-forest'
                 : 'text-forest/70 hover:text-forest hover:bg-white/40'
             }`}
-            lang={l.hreflang}
+            aria-label={`Switch to ${l.label}`}
           >
             {l.label}
-          </a>
+          </button>
         ))}
       </div>
     </nav>
@@ -88,7 +92,7 @@ const navLinks = [
         rel="noopener noreferrer"
         class="px-4 py-2 rounded-full bg-gold/90 text-forest text-sm font-semibold"
       >
-        {t(locale, 'nav.book')}
+        <span data-i18n="nav.book">{t(locale, 'nav.book')}</span>
       </a>
       <button
         id="mobile-menu-btn"
@@ -131,8 +135,9 @@ const navLinks = [
           <a
             href={href}
             class="text-white font-serif text-3xl font-light py-3 border-b border-white/10 hover:text-gold transition-colors"
+            data-astro-prefetch={link.path.startsWith('#') ? undefined : ''}
           >
-            {t(locale, link.key)}
+            <span data-i18n={link.key}>{t(locale, link.key)}</span>
           </a>
         );
       })}
@@ -142,23 +147,25 @@ const navLinks = [
         rel="noopener noreferrer"
         class="mt-4 text-center py-4 rounded-full bg-gold text-forest font-semibold text-lg"
       >
-        {t(locale, 'nav.book')}
+        <span data-i18n="nav.book">{t(locale, 'nav.book')}</span>
       </a>
     </nav>
 
-    <!-- Language switcher in mobile -->
+    <!-- Language switcher in mobile — also no-reload -->
     <div class="flex gap-3 justify-center mt-8 pb-4">
       {LOCALES.map(l => (
-        <a
-          href={l.code === 'de' ? currentPath : `/${l.code}${currentPath}`}
-          class={`text-sm font-sans px-3 py-1.5 rounded-full ${
+        <button
+          type="button"
+          onclick={`switchLocale('${l.code}'); document.getElementById('mobile-menu')?.classList.add('hidden'); document.body.style.overflow='';`}
+          data-locale-btn-mob={l.code}
+          class={`text-sm font-sans px-3 py-1.5 rounded-full cursor-pointer ${
             l.code === locale
               ? 'bg-white text-forest font-semibold'
               : 'text-white/60 hover:text-white'
           }`}
         >
           {l.label}
-        </a>
+        </button>
       ))}
     </div>
   </div>
@@ -182,12 +189,10 @@ const navLinks = [
   btn?.addEventListener('click', openMenu);
   closeBtn?.addEventListener('click', closeMenu);
 
-  // Close on nav link click
   menu?.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', closeMenu);
   });
 
-  // Escape key
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMenu();
   });
