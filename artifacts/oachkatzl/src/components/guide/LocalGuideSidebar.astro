@@ -52,6 +52,33 @@ const standaloneEntries = allEntries
 const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 ---
 
+<!-- ── Mobile: sticky horizontal pill strip ─────────────────────────── -->
+{tocHeadings.length > 0 && (
+  <div
+    class="lg:hidden sticky z-30"
+    style="top: 64px; background: rgba(247,244,239,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184,168,144,0.18);"
+  >
+    <div
+      id="mobile-guide-pills"
+      class="flex gap-2 overflow-x-auto px-4 py-2.5"
+      style="scrollbar-width: none; -ms-overflow-style: none;"
+    >
+      {tocHeadings.map((h, i) => (
+        <a
+          href={`#${h.slug}`}
+          data-mobile-toc={h.slug}
+          data-active={i === 0 ? '' : undefined}
+          class="mobile-pill flex-shrink-0 px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all whitespace-nowrap"
+        >
+          {h.text}
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+<!-- ── Desktop: sidebar tree (hidden on mobile) ──────────────────────── -->
+<div class="hidden lg:block">
 <nav class="font-sans text-sm select-none" id="guide-sidebar-nav">
   <!-- Back to index — hidden when we ARE the index -->
   {!isIndex && (
@@ -196,8 +223,10 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     </div>
   )}
 </nav>
+</div>
 
 <style is:global>
+  /* Desktop TOC links */
   .toc-link {
     color: rgba(45, 74, 62, 0.45);
     transition: color 120ms, background-color 120ms, font-weight 120ms;
@@ -211,47 +240,86 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     font-weight: 600;
     background-color: rgba(45, 74, 62, 0.09);
   }
+
+  /* Mobile pill strip */
+  .mobile-pill {
+    color: rgba(45, 74, 62, 0.55);
+    background: transparent;
+    border: 1px solid transparent;
+  }
+  .mobile-pill:hover {
+    color: #2D4A3E;
+    background: rgba(45, 74, 62, 0.07);
+  }
+  .mobile-pill[data-active] {
+    color: #2D4A3E;
+    font-weight: 600;
+    background: rgba(45, 74, 62, 0.1);
+    border-color: rgba(45, 74, 62, 0.2);
+  }
+  #mobile-guide-pills::-webkit-scrollbar { display: none; }
 </style>
 
 <script>
   // Deferred by Astro bundling — full DOM is ready when this runs
-  const links = document.querySelectorAll('[data-toc-link]');
+  const headings = Array.from(document.querySelectorAll('article h2[id]')) as HTMLElement[];
 
-  if (links.length > 0) {
-    const headings = Array.from(document.querySelectorAll('article h2[id]')) as HTMLElement[];
+  function getActiveId(): string {
+    const threshold = 160;
+    let active = headings[0]?.id ?? '';
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= threshold) active = h.id;
+    }
+    return active;
+  }
 
-    function getActiveId(): string {
-      const threshold = 160;
-      let active = headings[0]?.id ?? '';
-      for (const h of headings) {
-        if (h.getBoundingClientRect().top <= threshold) {
-          active = h.id;
+  // Desktop sidebar TOC
+  const desktopLinks = document.querySelectorAll('[data-toc-link]');
+  function activateDesktop(id: string) {
+    desktopLinks.forEach(link => {
+      link.getAttribute('data-toc-link') === id
+        ? link.setAttribute('data-active', '')
+        : link.removeAttribute('data-active');
+    });
+  }
+
+  // Mobile pill strip
+  const mobileLinks = document.querySelectorAll('[data-mobile-toc]');
+  const pillStrip = document.getElementById('mobile-guide-pills');
+  function activateMobile(id: string) {
+    mobileLinks.forEach(link => {
+      if (link.getAttribute('data-mobile-toc') === id) {
+        link.setAttribute('data-active', '');
+        if (pillStrip) {
+          const el = link as HTMLElement;
+          const sr = pillStrip.getBoundingClientRect();
+          const pr = el.getBoundingClientRect();
+          if (pr.left < sr.left + 12 || pr.right > sr.right - 12) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          }
         }
+      } else {
+        link.removeAttribute('data-active');
       }
-      return active;
-    }
+    });
+  }
 
-    function activate(id: string) {
-      links.forEach(link => {
-        if (link.getAttribute('data-toc-link') === id) {
-          link.setAttribute('data-active', '');
-        } else {
-          link.removeAttribute('data-active');
-        }
-      });
-    }
-
+  if (headings.length > 0 && (desktopLinks.length > 0 || mobileLinks.length > 0)) {
     let pending = false;
     window.addEventListener('scroll', () => {
       if (!pending) {
         pending = true;
         requestAnimationFrame(() => {
-          activate(getActiveId());
+          const id = getActiveId();
+          if (desktopLinks.length > 0) activateDesktop(id);
+          if (mobileLinks.length > 0) activateMobile(id);
           pending = false;
         });
       }
     }, { passive: true });
 
-    activate(getActiveId());
+    const initial = getActiveId();
+    if (desktopLinks.length > 0) activateDesktop(initial);
+    if (mobileLinks.length > 0) activateMobile(initial);
   }
 </script>
