@@ -35,7 +35,7 @@ export default defineConfig({
   },
   vite: {
     server: {
-      allowedHosts: 'all',
+      allowedHosts: ['.replit.dev', '.janeway.replit.dev', '.repl.co', 'localhost'],
     },
   },
 });
