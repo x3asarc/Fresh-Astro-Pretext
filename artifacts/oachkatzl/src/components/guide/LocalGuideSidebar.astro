@@ -41,6 +41,9 @@ const activeParentSlug =
   currentEntry?.data.parentSlug ??
   (currentEntry?.data.category === 'village' ? currentSlug : undefined);
 
+// True when we're on the village page itself (not a child page)
+const currentIsVillage = currentEntry?.data.category === 'village';
+
 const standaloneEntries = allEntries
   .filter(e => e.data.category !== 'village' && !e.data.parentSlug)
   .sort((a, b) => a.data.title.localeCompare(b.data.title, 'de'));
@@ -68,6 +71,12 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       const isActiveParent = village.slug === activeParentSlug;
       const url = entryUrl(village.slug, village.data.category);
 
+      // On the village page itself: show TOC headings in the tree (if any)
+      // On a child page: show sibling children in the tree
+      const showTocInTree = isCurrentPage && tocHeadings.length > 0;
+      const showChildrenInTree = isActiveParent && !showTocInTree && children.length > 0;
+      const isExpanded = showTocInTree || showChildrenInTree;
+
       return (
         <div>
           <a
@@ -79,9 +88,9 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
                 : 'text-forest/65 hover:text-forest hover:bg-forest/5',
             ]}
           >
-            {children.length > 0 ? (
+            {children.length > 0 || tocHeadings.length > 0 ? (
               <svg
-                class:list={['flex-shrink-0 transition-transform duration-150', isActiveParent ? 'rotate-90' : '']}
+                class:list={['flex-shrink-0 transition-transform duration-150', isExpanded ? 'rotate-90' : '']}
                 xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
               >
@@ -93,7 +102,24 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
             {village.data.title}
           </a>
 
-          {isActiveParent && children.length > 0 && (
+          {/* Village page: TOC headings become the in-tree navigation */}
+          {showTocInTree && (
+            <div class="ml-4 mt-0.5 pl-2.5 border-l border-stone/25 pb-1 space-y-0.5">
+              {tocHeadings.map((h, i) => (
+                <a
+                  href={`#${h.slug}`}
+                  data-toc-link={h.slug}
+                  data-active={i === 0 ? '' : undefined}
+                  class="toc-link block px-2.5 py-1.5 rounded-md text-[11px] leading-snug"
+                >
+                  {h.text}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* Child page: show sibling entries */}
+          {showChildrenInTree && (
             <div class="ml-4 mt-0.5 pl-2.5 border-l border-stone/25 pb-1 space-y-0.5">
               {children.map(child => {
                 const childUrl = entryUrl(child.slug, child.data.category);
@@ -146,13 +172,13 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     </div>
   )}
 
-  <!-- On this page TOC (scroll spy) -->
-  {tocHeadings.length > 0 && (
+  <!-- "Auf dieser Seite" TOC: only on child pages (village pages integrate TOC into the tree above) -->
+  {tocHeadings.length > 0 && !currentIsVillage && (
     <div class="mt-5 pt-5 border-t border-stone/20">
       <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
         Auf dieser Seite
       </p>
-      <div class="space-y-0.5" id="toc-links">
+      <div class="space-y-0.5">
         {tocHeadings.map((h, i) => (
           <a
             href={`#${h.slug}`}
@@ -193,7 +219,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 
     function getActiveId(): string {
       const threshold = 160;
-      let active = (headings[0] as HTMLElement)?.id ?? '';
+      let active = headings[0]?.id ?? '';
       for (const h of headings) {
         if (h.getBoundingClientRect().top <= threshold) {
           active = h.id;
@@ -223,7 +249,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       }
     }, { passive: true });
 
-    // Run once immediately — DOM is fully ready
     activate(getActiveId());
   }
 </script>
