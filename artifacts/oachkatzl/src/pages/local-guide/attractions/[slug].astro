@@ -19,6 +19,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await entry.render();
 const locale = 'de';
+const allEntries = await getCollection('localGuide');
+const parentEntry = entry.data.parentSlug ? allEntries.find((e: any) => e.slug === entry.data.parentSlug) : null;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -63,7 +65,7 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
         locale={locale}
         items={[
           { label: 'Lokaler Guide', path: '/local-guide/' },
-          { label: 'Sehenswürdigkeiten' },
+          ...(parentEntry ? [{ label: parentEntry.data.title, path: `/local-guide/${entry.data.parentSlug}/` }] : []),
           { label: entry.data.title },
         ]}
       />

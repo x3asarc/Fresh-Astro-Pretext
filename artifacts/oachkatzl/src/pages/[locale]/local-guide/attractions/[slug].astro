@@ -24,6 +24,8 @@ const { entry, locale } = Astro.props as { entry: any; locale: Locale };
 const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
 const insiderTip: string = (entry.data as any)[`insiderTip_${locale}`] || entry.data.insiderTip;
 const { Content, headings } = await entry.render();
+const allEntries = await getCollection('localGuide');
+const parentEntry = entry.data.parentSlug ? allEntries.find((e: any) => e.slug === entry.data.parentSlug) : null;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -67,8 +69,8 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
       <Breadcrumbs
         locale={locale}
         items={[
-          { label: t(locale, 'breadcrumb.guide'), path: '/local-guide/' },
-          { label: t(locale, 'guide.categories.attraction') },
+          { label: t(locale, 'guide.title'), path: '/local-guide/' },
+          ...(parentEntry ? [{ label: parentEntry.data.title, path: `/local-guide/${entry.data.parentSlug}/` }] : []),
           { label: title },
         ]}
       />

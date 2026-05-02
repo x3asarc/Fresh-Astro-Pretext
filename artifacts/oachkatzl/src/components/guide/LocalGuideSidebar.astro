@@ -184,46 +184,46 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   }
 </style>
 
-<script is:inline>
-  (function () {
-    var links = document.querySelectorAll('[data-toc-link]');
-    if (!links.length) return;
+<script>
+  // Deferred by Astro bundling — full DOM is ready when this runs
+  const links = document.querySelectorAll('[data-toc-link]');
 
-    var headings = Array.from(document.querySelectorAll('article h2[id]'));
-    if (!headings.length) return;
+  if (links.length > 0) {
+    const headings = Array.from(document.querySelectorAll('article h2[id]')) as HTMLElement[];
 
-    function getActiveId() {
-      var threshold = 160;
-      var active = headings[0].id;
-      for (var i = 0; i < headings.length; i++) {
-        if (headings[i].getBoundingClientRect().top <= threshold) {
-          active = headings[i].id;
+    function getActiveId(): string {
+      const threshold = 160;
+      let active = (headings[0] as HTMLElement)?.id ?? '';
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= threshold) {
+          active = h.id;
         }
       }
       return active;
     }
 
-    function activate(id) {
-      for (var i = 0; i < links.length; i++) {
-        if (links[i].getAttribute('data-toc-link') === id) {
-          links[i].setAttribute('data-active', '');
+    function activate(id: string) {
+      links.forEach(link => {
+        if (link.getAttribute('data-toc-link') === id) {
+          link.setAttribute('data-active', '');
         } else {
-          links[i].removeAttribute('data-active');
+          link.removeAttribute('data-active');
         }
-      }
+      });
     }
 
-    var pending = false;
-    window.addEventListener('scroll', function () {
+    let pending = false;
+    window.addEventListener('scroll', () => {
       if (!pending) {
         pending = true;
-        requestAnimationFrame(function () {
+        requestAnimationFrame(() => {
           activate(getActiveId());
           pending = false;
         });
       }
     }, { passive: true });
 
+    // Run once immediately — DOM is fully ready
     activate(getActiveId());
-  })();
+  }
 </script>
