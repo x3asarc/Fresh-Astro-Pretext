@@ -1,0 +1,236 @@
+---
+import type { Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const labels: Record<string, Record<string, string>> = {
+  de: {
+    pretext: 'Verfügbarkeit',
+    title: 'Freie Termine',
+    subtitle: 'Echtzeit-Verfügbarkeit aus Booking.com',
+    available: 'Verfügbar',
+    booked: 'Belegt',
+    today: 'Heute',
+    loading: 'Verfügbarkeit wird geladen…',
+    error: 'Daten konnten nicht geladen werden.',
+    book: 'Auf Booking.com buchen',
+    months: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+    days: ['Mo','Di','Mi','Do','Fr','Sa','So'],
+  },
+  en: {
+    pretext: 'Availability',
+    title: 'Available Dates',
+    subtitle: 'Live availability from Booking.com',
+    available: 'Available',
+    booked: 'Booked',
+    today: 'Today',
+    loading: 'Loading availability…',
+    error: 'Could not load availability.',
+    book: 'Book on Booking.com',
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    days: ['Mo','Tu','We','Th','Fr','Sa','Su'],
+  },
+  fr: {
+    pretext: 'Disponibilité',
+    title: 'Dates Disponibles',
+    subtitle: 'Disponibilité en direct via Booking.com',
+    available: 'Disponible',
+    booked: 'Réservé',
+    today: "Aujourd'hui",
+    loading: 'Chargement…',
+    error: 'Impossible de charger les disponibilités.',
+    book: 'Réserver sur Booking.com',
+    months: ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
+    days: ['Lu','Ma','Me','Je','Ve','Sa','Di'],
+  },
+  it: {
+    pretext: 'Disponibilità',
+    title: 'Date Disponibili',
+    subtitle: 'Disponibilità in tempo reale da Booking.com',
+    available: 'Disponibile',
+    booked: 'Prenotato',
+    today: 'Oggi',
+    loading: 'Caricamento…',
+    error: 'Impossibile caricare la disponibilità.',
+    book: 'Prenota su Booking.com',
+    months: ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],
+    days: ['Lu','Ma','Me','Gi','Ve','Sa','Do'],
+  },
+  cs: {
+    pretext: 'Dostupnost',
+    title: 'Volné termíny',
+    subtitle: 'Aktuální dostupnost z Booking.com',
+    available: 'Volno',
+    booked: 'Obsazeno',
+    today: 'Dnes',
+    loading: 'Načítání…',
+    error: 'Nepodařilo se načíst dostupnost.',
+    book: 'Rezervovat na Booking.com',
+    months: ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'],
+    days: ['Po','Út','St','Čt','Pá','So','Ne'],
+  },
+};
+
+const lbl = labels[locale] ?? labels['de'];
+---
+
+<section id="verfugbarkeit" class="section-padding bg-offwhite">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-10 fade-in">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">{lbl.pretext}</p>
+      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        {lbl.title}
+      </h2>
+      <p class="text-stone font-sans text-sm mt-3">{lbl.subtitle}</p>
+      <div class="mt-4 w-12 h-0.5 bg-gold mx-auto"></div>
+    </div>
+
+    <!-- Loading state -->
+    <div id="avail-loading" class="text-center py-12 fade-in">
+      <div class="inline-block w-8 h-8 border-2 border-stone/30 border-t-gold rounded-full animate-spin mb-4"></div>
+      <p class="font-sans text-stone text-sm">{lbl.loading}</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="avail-error" class="hidden text-center py-8 fade-in">
+      <p class="font-sans text-stone/60 text-sm">{lbl.error}</p>
+    </div>
+
+    <!-- Calendar grid -->
+    <div id="avail-calendar" class="hidden fade-in">
+      <div id="cal-months" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Legend -->
+      <div class="mt-8 flex items-center justify-center gap-6 flex-wrap">
+        <span class="flex items-center gap-2 font-sans text-xs text-forest/70">
+          <span class="w-4 h-4 rounded bg-white border border-stone/20 inline-block"></span>
+          {lbl.available}
+        </span>
+        <span class="flex items-center gap-2 font-sans text-xs text-forest/70">
+          <span class="w-4 h-4 rounded inline-block" style="background:#C8B8A8;"></span>
+          {lbl.booked}
+        </span>
+        <span class="flex items-center gap-2 font-sans text-xs text-forest/70">
+          <span class="w-4 h-4 rounded inline-block border-2" style="border-color:#8B6E4E;"></span>
+          {lbl.today}
+        </span>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-8 text-center">
+        <a
+          href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-forest text-offwhite font-sans font-semibold text-sm hover:bg-forest/90 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          {lbl.book}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ lbl }}>
+  const MONTHS = lbl.months;
+  const DAYS   = lbl.days; // Mon-first
+
+  function isoToDate(s) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function isBooked(date, periods) {
+    const t = date.getTime();
+    return periods.some(p => {
+      const s = isoToDate(p.start).getTime();
+      const e = isoToDate(p.end).getTime();
+      return t >= s && t < e;
+    });
+  }
+
+  function renderMonth(year, month, bookedPeriods, todayStr) {
+    const today = isoToDate(todayStr);
+    const firstDay = new Date(year, month, 1);
+    // day of week Mon=0 … Sun=6
+    let startDow = (firstDay.getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    let html = `<div class="bg-white rounded-2xl p-5 shadow-sm border border-stone/10">`;
+    html += `<p class="font-serif text-forest text-center mb-4" style="font-size:1.05rem;font-weight:400;">${MONTHS[month]} ${year}</p>`;
+    html += `<div class="grid grid-cols-7 gap-0.5 mb-1">`;
+
+    for (const d of DAYS) {
+      html += `<div class="font-sans text-center text-stone/50 text-[0.65rem] pb-1">${d}</div>`;
+    }
+
+    html += `</div><div class="grid grid-cols-7 gap-0.5">`;
+
+    // Empty cells before month starts
+    for (let i = 0; i < startDow; i++) {
+      html += `<div></div>`;
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const past = date < today && dateStr !== todayStr;
+      const isToday = dateStr === todayStr;
+      const booked = isBooked(date, bookedPeriods);
+
+      let cls = 'aspect-square flex items-center justify-center rounded font-sans text-xs transition-colors ';
+      let style = '';
+
+      if (past) {
+        cls += 'text-stone/25';
+      } else if (booked) {
+        style = 'background:#C8B8A8;color:#6B5744;';
+        cls += 'cursor-default';
+      } else if (isToday) {
+        style = 'border:2px solid #8B6E4E;color:#1C2B1E;font-weight:600;';
+      } else {
+        cls += 'text-forest hover:bg-gold/20 cursor-default';
+      }
+
+      html += `<div class="${cls}" style="${style}">${day}</div>`;
+    }
+
+    html += `</div></div>`;
+    return html;
+  }
+
+  async function init() {
+    const loadingEl = document.getElementById('avail-loading');
+    const errorEl   = document.getElementById('avail-error');
+    const calEl     = document.getElementById('avail-calendar');
+    const monthsEl  = document.getElementById('cal-months');
+
+    try {
+      const res = await fetch('/api/availability');
+      if (!res.ok) throw new Error('bad response');
+      const { bookedPeriods } = await res.json();
+
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+      let html = '';
+      for (let i = 0; i < 3; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        html += renderMonth(d.getFullYear(), d.getMonth(), bookedPeriods, todayStr);
+      }
+      monthsEl.innerHTML = html;
+
+      loadingEl.classList.add('hidden');
+      calEl.classList.remove('hidden');
+    } catch {
+      loadingEl.classList.add('hidden');
+      errorEl.classList.remove('hidden');
+    }
+  }
+
+  init();
+</script>
