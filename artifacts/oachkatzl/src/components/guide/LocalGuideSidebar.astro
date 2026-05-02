@@ -291,31 +291,54 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     // Keep pills bottom-aligned so they grow upward (Mac Dock style)
     pillStrip.style.alignItems = 'flex-end';
 
-    // ── Dock magnification ──────────────────────────────────────────────────
-    const RADIUS    = 96;  // px — influence zone width
-    const pillEls   = Array.from(pillStrip.querySelectorAll('[data-mobile-toc]')) as HTMLElement[];
+    // ── Dock magnification: pills spread apart like macOS Dock ────────────────
+    // Pretext.js philosophy: measure natural widths ONCE (single DOM read at init),
+    // then every animation frame is pure arithmetic — zero DOM reads during animation.
+    const RADIUS  = 100; // px influence zone (strip-local coords)
+    const GAP     = 8;   // gap-2 = 0.5rem = 8px
+    const pillEls = Array.from(pillStrip.querySelectorAll('[data-mobile-toc]')) as HTMLElement[];
 
-    // Compute pill centres using offsetLeft (layout position, unaffected by transforms)
-    function getPillCentreX(pill: HTMLElement): number {
-      const stripLeft = pillStrip!.getBoundingClientRect().left;
-      return stripLeft - pillStrip!.scrollLeft + pill.offsetLeft + pill.offsetWidth / 2;
-    }
+    // Measure natural geometry ONCE, before any transforms
+    const naturalWidths  = pillEls.map(p => p.offsetWidth);
+    const naturalLefts   = pillEls.map(p => p.offsetLeft);
+    const naturalCenters = pillEls.map((_, i) => naturalLefts[i] + naturalWidths[i] / 2);
+
+    // Cache strip viewport-left at each touchstart — never mid-frame
+    let stripBoundLeft = 0;
+    pillStrip.addEventListener('touchstart', () => {
+      stripBoundLeft = pillStrip!.getBoundingClientRect().left;
+    }, { passive: true });
 
     function applyMag(touchX: number) {
-      pillEls.forEach(pill => {
-        const centre = getPillCentreX(pill);
-        const dist   = Math.abs(touchX - centre);
-        const t      = Math.max(0, 1 - dist / RADIUS);
-        const scale  = 1 + (MAX_SCALE - 1) * t * t; // quadratic falloff
+      // Convert screen X → strip-local X (accounts for horizontal scroll)
+      const localX = touchX - stripBoundLeft + pillStrip!.scrollLeft;
+
+      // 1. Quadratic scale falloff per pill (pure arithmetic)
+      const scales = naturalCenters.map(center => {
+        const t = Math.max(0, 1 - Math.abs(localX - center) / RADIUS);
+        return 1 + (MAX_SCALE - 1) * t * t;
+      });
+
+      // 2. Recompute magnified layout left-to-right:
+      //    each pill placed immediately after its scaled predecessor — neighbours spread apart
+      const magLeft: number[] = [naturalLefts[0]];
+      for (let i = 1; i < pillEls.length; i++) {
+        magLeft[i] = magLeft[i - 1] + naturalWidths[i - 1] * scales[i - 1] + GAP;
+      }
+
+      // 3. Apply translateX (spreading) + uniform scale (growing) — no DOM reads
+      pillEls.forEach((pill, i) => {
+        const magCenter = magLeft[i] + (naturalWidths[i] * scales[i]) / 2;
+        const dx = magCenter - naturalCenters[i];
         pill.style.transition = 'transform 60ms linear';
-        pill.style.transform  = `scale(${scale})`;
+        pill.style.transform  = `translateX(${dx.toFixed(2)}px) scale(${scales[i].toFixed(4)})`;
       });
     }
 
     function resetMag() {
       pillEls.forEach(pill => {
         pill.style.transition = 'transform 320ms cubic-bezier(0.25,0.46,0.45,0.94)';
-        pill.style.transform  = 'scale(1)';
+        pill.style.transform  = 'translateX(0) scale(1)';
       });
     }
 
