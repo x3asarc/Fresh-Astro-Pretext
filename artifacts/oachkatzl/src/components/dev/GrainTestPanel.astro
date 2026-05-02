@@ -177,6 +177,18 @@
     z-index: 99997;
   }
 
+  /* ── When any grain is active: lift the photo, kill the green overlay ─ */
+  html[data-grain] .guide-hero-img {
+    opacity: 0.82 !important;
+    transition: opacity 0.35s ease;
+  }
+
+  html[data-grain] .guide-hero-overlay {
+    opacity: 0 !important;
+    background: none !important;
+    transition: opacity 0.35s ease;
+  }
+
   /* ── State 1: Animated CSS Noise (fractalNoise, body::before) ──────── */
   html[data-grain="1"]::before {
     content: "";
