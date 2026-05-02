@@ -42,6 +42,20 @@ const schema = {
 
 const externalLinks = entry.data.externalLinks as { label: string; url: string; description?: string }[] | undefined;
 const showEvents = entry.data.showEvents as boolean | undefined;
+
+const catOrderLocal: Record<string, number> = { attraction: 0, activity: 1, dining: 2 };
+const catLabels: Record<string, Record<string, string>> = {
+  de: { attraction: 'Sehenswürdigkeit', activity: 'Aktivität', dining: 'Kulinarik' },
+  en: { attraction: 'Attraction', activity: 'Activity', dining: 'Dining' },
+  fr: { attraction: 'Attraction', activity: 'Activité', dining: 'Gastronomie' },
+  cs: { attraction: 'Atrakce', activity: 'Aktivita', dining: 'Stravování' },
+  it: { attraction: 'Attrazione', activity: 'Attività', dining: 'Gastronomia' },
+};
+const childEntries = (entry.data as any).category === 'village'
+  ? (await getCollection('localGuide'))
+      .filter((e: any) => e.data.parentSlug === (entry as any).slug)
+      .sort((a: any, b: any) => (catOrderLocal[a.data.category] ?? 9) - (catOrderLocal[b.data.category] ?? 9))
+  : [];
 ---
 
 <BaseLayout
@@ -190,6 +204,52 @@ const showEvents = entry.data.showEvents as boolean | undefined;
                 <span>{hours}</span>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Child entries grid -->
+      {childEntries.length > 0 && (
+        <div class="mt-12 pt-10 border-t border-stone/15">
+          <h2 class="font-serif text-forest text-2xl font-light mb-1.5">Sehenswürdigkeiten &amp; Ausflugstipps</h2>
+          <p class="font-sans text-forest/50 text-sm mb-6">{childEntries.length} Highlights rund um {title}</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {(childEntries as any[]).map(child => {
+              const childUrl = child.data.category === 'attraction'
+                ? `/${locale}/local-guide/attractions/${child.slug}/`
+                : child.data.category === 'activity'
+                ? `/${locale}/local-guide/activities/${child.slug}/`
+                : `/${locale}/local-guide/${child.slug}/`;
+              const label = (catLabels[locale] ?? catLabels['de'])[child.data.category] ?? child.data.category;
+              const childTitle = child.data[`title_${locale}`] || child.data.title;
+              const childDesc = child.data[`description_${locale}`] || child.data.description;
+              return (
+                <a
+                  href={childUrl}
+                  class="group bg-white rounded-xl border border-stone/15 overflow-hidden hover:border-forest/25 hover:shadow-sm transition-all duration-200 flex flex-col"
+                >
+                  {child.data.image && (
+                    <div class="h-32 overflow-hidden flex-shrink-0">
+                      <img
+                        src={child.data.image}
+                        alt={childTitle}
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <div class="p-4 flex flex-col flex-1">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-gold mb-2 font-sans">{label}</span>
+                    <h3 class="font-serif text-forest text-base font-light leading-snug mb-2">{childTitle}</h3>
+                    <p class="font-sans text-forest/55 text-xs leading-relaxed line-clamp-2 flex-1">{childDesc}</p>
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-stone/10">
+                      <span class="font-sans text-xs text-stone">{child.data.distanceFromApartment}</span>
+                      <svg class="text-stone/50 group-hover:text-forest group-hover:translate-x-0.5 transition-all duration-150" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
