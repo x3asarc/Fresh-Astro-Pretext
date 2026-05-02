@@ -8,21 +8,63 @@ interface Props {
 }
 const { locale, preview = true } = Astro.props;
 
-// Preview shows 6 images; full gallery shows all
-const totalImages = 43;
-const displayCount = preview ? 6 : totalImages;
-
-// Build image paths — user's actual gallery images
-const images = Array.from({ length: displayCount }, (_, i) => ({
-  src: `/images/gallery/img-${String(i + 1).padStart(2, '0')}.jpg`,
-  alt: `Appartement Oachkatzl — Foto ${i + 1}`,
-}));
-
-// Fallback colors for when real photos aren't yet loaded
-const fallbackColors = [
-  '#1C2B1E', '#A89070', '#B8D4E3', '#2C4030', '#C9A84C', '#3D5A42',
-  '#F0EDE8', '#1C2B1E', '#A89070', '#B8D4E3',
+const allImages = [
+  // Exterior & Views
+  { src: '/images/gallery/Eingangsbereich_1777738636577.webp', alt: 'Eingangsbereich mit Sitzecke', category: 'exterior' },
+  { src: '/images/gallery/Blick_vom_Haus_1777738623440.webp', alt: 'Blick vom Haus ins Inntal', category: 'exterior' },
+  { src: '/images/gallery/ausblick-5_1777738623434.webp', alt: 'Ausblick in die Tiroler Alpen', category: 'exterior' },
+  { src: '/images/gallery/ausblick-von-der-ferienwohnung-oachkatzl-volders-2_1777738623435.webp', alt: 'Alpenpanorama von der Ferienwohnung', category: 'exterior' },
+  { src: '/images/gallery/Blick_auf_wiese_1777738623440.webp', alt: 'Blick auf die Almwiese', category: 'exterior' },
+  { src: '/images/gallery/Blumenblick_1777738623441.webp', alt: 'Blumenpracht am Eingang', category: 'exterior' },
+  { src: '/images/gallery/Steile_Auffahrt_1777738651376.webp', alt: 'Zufahrt zur Ferienwohnung', category: 'exterior' },
+  // Terrace & Balcony
+  { src: '/images/gallery/terrasse-16_1777738651377.webp', alt: 'Sonnenterrasse mit Bergblick', category: 'terrace' },
+  { src: '/images/gallery/Balkon_1777738623438.webp', alt: 'Balkon mit Alpenpanorama', category: 'terrace' },
+  { src: '/images/gallery/grillplatz-4_1777738636579.webp', alt: 'Grillplatz mit Bergblick', category: 'terrace' },
+  { src: '/images/gallery/grillplatz-5_1777738636580.webp', alt: 'Gemütlicher Grillplatz im Grünen', category: 'terrace' },
+  { src: '/images/gallery/Eingang_mit_grillplatz_1777738623443.webp', alt: 'Eingang mit Grillbereich', category: 'terrace' },
+  // Living Room
+  { src: '/images/gallery/Kamin_Sitzecke_1777738636581.webp', alt: 'Kaminofen & gemütliche Sitzecke', category: 'living' },
+  { src: '/images/gallery/Sitzecke_1777738651375.webp', alt: 'Ledercouchgarnitur mit Kaminblick', category: 'living' },
+  { src: '/images/gallery/wohnraum-ferienwohnung-oachkatzl-2_1777738651378.webp', alt: 'Wohnküche im Tiroler Stil', category: 'living' },
+  // Kitchen
+  { src: '/images/gallery/kueche-in-der-ferienwohnung-oachkatzl-2_1777738636585.webp', alt: 'Vollausgestattete Küche', category: 'kitchen' },
+  { src: '/images/gallery/Kueche_1_1777738636581.webp', alt: 'Küche mit Ceranfeld & Backofen', category: 'kitchen' },
+  { src: '/images/gallery/Kueche_2_1777738636582.webp', alt: 'Küche mit Zirbenholztür', category: 'kitchen' },
+  { src: '/images/gallery/kueche-44_1777738636584.webp', alt: 'Backofen & Geschirrspüler', category: 'kitchen' },
+  { src: '/images/gallery/kueche-42_1777738636583.webp', alt: 'Geschirr & Porzellan', category: 'kitchen' },
+  { src: '/images/gallery/kueche-43_1777738636584.webp', alt: 'Küchenutensilien am Fensterbrett', category: 'kitchen' },
+  { src: '/images/gallery/Kafeemachine_1777738636580.webp', alt: 'Nespresso-Kapselmaschine', category: 'kitchen' },
+  // Bedrooms
+  { src: '/images/gallery/schlafzimmer-eltern-9_1777738651370.webp', alt: 'Elternschlafzimmer mit Zirbenholz-Bett', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-urlaub-in-der-ferienwohnung-oachkatzl-2_1777738651374.webp', alt: 'Doppelbett mit Hirschdecke', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-8_1777738636588.webp', alt: 'Elternschlafzimmer mit Hirschbild', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-11_1777738651372.webp', alt: 'Kleiderschrank Elternschlafzimmer', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-eltern-10_1777738651371.webp', alt: 'Einbauschrank aus Holz', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-kinder-4_1777738651372.webp', alt: 'Kinderzimmer mit Etagenbett', category: 'bedroom' },
+  { src: '/images/gallery/schlafzimmer-kinder-5_1777738651373.webp', alt: 'Oberes Bett im Etagenbett', category: 'bedroom' },
+  // Bathroom
+  { src: '/images/gallery/Badezimmer_1777738623436.webp', alt: 'Badezimmer mit Dusche', category: 'bathroom' },
+  { src: '/images/gallery/Badezimmer_2_1777738623435.webp', alt: 'Badezimmer Gesamtansicht', category: 'bathroom' },
+  { src: '/images/gallery/badezimmer-in-der-ferienwohnung-oachkatzl-2_1777738623437.webp', alt: 'Modernes Bad', category: 'bathroom' },
+  { src: '/images/gallery/badezimmer-in-der-ferienwohnung-oachkatzl-volders-2_1777738623437.webp', alt: 'Badezimmer Detail', category: 'bathroom' },
+  // Hallway & Details
+  { src: '/images/gallery/gang-4_1777738636578.webp', alt: 'Flur zur Küche', category: 'details' },
+  { src: '/images/gallery/gang-5_1777738636579.webp', alt: 'Flurblick mit Zirbentüren', category: 'details' },
+  { src: '/images/gallery/Eingagnsbereich_2_1777738623442.webp', alt: 'Eingangsbereich der Wohnung', category: 'details' },
+  { src: '/images/gallery/Eingagnsbereich_sitzbank_1777738623442.webp', alt: 'Sitzbank am Eingang', category: 'details' },
+  { src: '/images/gallery/Eingang_1777738623443.webp', alt: 'Eingang Ferienwohnung Oachkatzl', category: 'details' },
+  { src: '/images/gallery/kueche-45_1777738636585.webp', alt: 'Keramik-Details', category: 'details' },
+  { src: '/images/gallery/Besteck_1_1777738623438.webp', alt: 'Besteck & Küchenzubehör', category: 'details' },
+  { src: '/images/gallery/Besteck_1777738623439.webp', alt: 'Vollständiges Besteckset', category: 'details' },
+  { src: '/images/gallery/Besteck_2_1777738623439.webp', alt: 'Messer & Utensilien', category: 'details' },
+  // Floor Plan
+  { src: '/images/gallery/oachkatzl-apartement-ubersichtsplan-2_1777738636586.webp', alt: 'Grundriss der Ferienwohnung', category: 'floorplan' },
 ];
+
+const displayCount = preview ? 9 : allImages.length;
+const images = allImages.slice(0, displayCount);
+const totalImages = allImages.length;
 ---
 
 <section id="galerie-preview" class="section-padding bg-offwhite">
@@ -55,16 +97,15 @@ const fallbackColors = [
           class="masonry-item cursor-pointer overflow-hidden rounded-lg group"
           onclick={`openLightbox(${i})`}
         >
-          <div
-            class="w-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105"
-            style={`
-              background-color: ${fallbackColors[i % fallbackColors.length]};
-              background-image: url('${img.src}');
-              padding-top: ${i % 3 === 0 ? '75%' : i % 3 === 1 ? '110%' : '60%'};
-            `}
-            role="img"
-            aria-label={img.alt}
-          ></div>
+          <div class="w-full overflow-hidden" style={`padding-top: ${i % 3 === 0 ? '75%' : i % 3 === 1 ? '110%' : '60%'}; position: relative;`}>
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
         </div>
       ))}
     </div>
@@ -75,7 +116,7 @@ const fallbackColors = [
           href={localePath(locale, '/galerie')}
           class="inline-flex items-center gap-2 px-8 py-4 border border-forest/30 rounded-full font-sans text-sm font-medium text-forest hover:bg-forest hover:text-offwhite transition-all duration-200"
         >
-          {t(locale, 'gallery.cta')} (43 Fotos)
+          {t(locale, 'gallery.cta')} ({totalImages} Fotos)
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -100,7 +141,8 @@ const fallbackColors = [
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
     </button>
-    <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg" />
+    <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl" />
+    <p id="lightbox-caption" class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/80 text-sm font-sans text-center max-w-sm"></p>
     <button
       onclick="nextImage()"
       class="absolute right-4 text-white/70 hover:text-white p-2"
@@ -108,23 +150,29 @@ const fallbackColors = [
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </button>
-    <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-sm font-sans"></div>
+    <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 text-xs font-sans"></div>
   </div>
 </div>
 
-<script define:vars={{ images, totalImages: images.length }}>
+<script define:vars={{ images, allImages, preview }}>
   let currentIndex = 0;
+  // In preview mode the lightbox shows from the full list
+  const galleryImages = preview ? allImages : images;
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbCounter = document.getElementById('lightbox-counter');
+  const lbCaption = document.getElementById('lightbox-caption');
 
   function updateLightbox() {
     if (lbImg) {
-      lbImg.src = images[currentIndex].src;
-      lbImg.alt = images[currentIndex].alt;
+      lbImg.src = galleryImages[currentIndex].src;
+      lbImg.alt = galleryImages[currentIndex].alt;
+    }
+    if (lbCaption) {
+      lbCaption.textContent = galleryImages[currentIndex].alt;
     }
     if (lbCounter) {
-      lbCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
+      lbCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
     }
   }
 
@@ -141,21 +189,19 @@ const fallbackColors = [
   };
 
   window.prevImage = function() {
-    currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
     updateLightbox();
   };
 
   window.nextImage = function() {
-    currentIndex = (currentIndex + 1) % totalImages;
+    currentIndex = (currentIndex + 1) % galleryImages.length;
     updateLightbox();
   };
 
-  // Close on overlay click
   lb?.addEventListener('click', (e) => {
     if (e.target === lb) window.closeLightbox();
   });
 
-  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (!lb?.classList.contains('open')) return;
     if (e.key === 'Escape') window.closeLightbox();

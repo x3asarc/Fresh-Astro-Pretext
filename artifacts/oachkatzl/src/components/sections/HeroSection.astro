@@ -8,33 +8,28 @@ interface Props {
 
 const { locale } = Astro.props;
 
-// Gallery images for hero slideshow (using placeholder colors if no real images)
 const heroImages = [
-  '/images/gallery/hero-1.jpg',
-  '/images/gallery/hero-2.jpg',
-  '/images/gallery/hero-3.jpg',
+  '/images/gallery/ausblick-von-der-ferienwohnung-oachkatzl-volders-2_1777738623435.webp',
+  '/images/gallery/terrasse-16_1777738651377.webp',
+  '/images/gallery/Eingangsbereich_1777738636577.webp',
+  '/images/gallery/Balkon_1777738623438.webp',
 ];
 ---
 
 <section class="relative min-h-screen flex items-end overflow-hidden" aria-label="Hero">
-  <!-- Background image -->
+  <!-- Background image slideshow -->
   <div class="absolute inset-0 bg-forest" id="hero-bg">
-    <!-- Gradient overlay as alpine landscape representation -->
-    <div class="absolute inset-0" style="
-      background: linear-gradient(
-        160deg,
-        #1C2B1E 0%,
-        #2C4030 30%,
-        #3D5A42 55%,
-        #B8D4E3 80%,
-        #F8F5F0 100%
-      );
-    "></div>
-    <!-- Mountain silhouette -->
-    <svg class="absolute bottom-0 left-0 right-0 w-full" viewBox="0 0 1440 320" preserveAspectRatio="none" style="height: 45%;" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,320 L0,240 L120,180 L200,220 L320,120 L440,180 L520,100 L640,200 L720,80 L840,160 L960,60 L1080,140 L1200,40 L1320,120 L1440,80 L1440,320 Z" fill="rgba(28,43,30,0.9)" />
-      <path d="M0,320 L0,280 L80,260 L200,280 L360,220 L480,260 L600,200 L720,240 L860,180 L980,240 L1100,200 L1220,240 L1340,210 L1440,240 L1440,320 Z" fill="rgba(28,43,30,1)" />
-    </svg>
+    {heroImages.map((src, i) => (
+      <img
+        src={src}
+        alt="Appartement Oachkatzl — Tiroler Alpen"
+        class={`hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === 0 ? 'opacity-100' : 'opacity-0'}`}
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+      />
+    ))}
+    <!-- Dark overlay for text readability -->
+    <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(28,43,30,0.85) 0%, rgba(28,43,30,0.4) 50%, rgba(28,43,30,0.3) 100%);"></div>
     <div class="hero-overlay absolute inset-0"></div>
   </div>
 
@@ -95,3 +90,15 @@ const heroImages = [
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
   </div>
 </section>
+
+<script>
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length > 1) {
+    let current = 0;
+    setInterval(() => {
+      (slides[current] as HTMLElement).style.opacity = '0';
+      current = (current + 1) % slides.length;
+      (slides[current] as HTMLElement).style.opacity = '1';
+    }, 5000);
+  }
+</script>
