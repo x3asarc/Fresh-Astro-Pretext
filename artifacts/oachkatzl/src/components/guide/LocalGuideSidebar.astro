@@ -270,66 +270,69 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   const pillWrapper = document.getElementById('mobile-pill-wrapper');
   const pillStrip   = document.getElementById('mobile-guide-pills');
 
-  if (pillWrapper && pillStrip && window.innerWidth < 1024) {
+  if (pillWrapper && pillStrip) {
+    // Portal to <body> (no width check — lg:hidden CSS already hides it on desktop)
     document.body.appendChild(pillWrapper);
 
-    // Measure one pill BEFORE any transforms to know how much upward space we need
-    const samplePill = pillStrip.querySelector('.mobile-pill') as HTMLElement | null;
-    const pillH = samplePill ? samplePill.getBoundingClientRect().height : 28;
+    // Hardcode headroom for upward growth: ~32px pill × 0.75 growth + buffer
     const MAX_SCALE = 1.75;
-    const extra = Math.ceil(pillH * (MAX_SCALE - 1)) + 6; // px room for upward growth
+    const extra     = 26; // px headroom above pills for Mac Dock upward growth
 
     Object.assign(pillWrapper.style, {
-      position: 'fixed',
-      top: `${64 - extra}px`,   // shift bar up to make room above pills
-      left: '0',
-      right: '0',
-      zIndex: '40',
-      paddingTop: `${extra}px`, // invisible headroom — pills grow into this
+      position:   'fixed',
+      top:        `${64 - extra}px`,
+      left:       '0',
+      right:      '0',
+      zIndex:     '40',
+      paddingTop: `${extra}px`,
     });
 
-    // Keep pills bottom-aligned so they grow upward (Mac Dock style)
+    // Pills bottom-align so they grow upward from the bar (Mac Dock style)
     pillStrip.style.alignItems = 'flex-end';
 
-    // ── Dock magnification: pills spread apart like macOS Dock ────────────────
-    // Pretext.js philosophy: measure natural widths ONCE (single DOM read at init),
-    // then every animation frame is pure arithmetic — zero DOM reads during animation.
-    const RADIUS  = 100; // px influence zone (strip-local coords)
+    // ── Dock magnification ─────────────────────────────────────────────────────
+    // Measure natural geometry ONCE at init — zero DOM reads during animation
+    const RADIUS  = 100; // px influence zone
     const GAP     = 8;   // gap-2 = 0.5rem = 8px
     const pillEls = Array.from(pillStrip.querySelectorAll('[data-mobile-toc]')) as HTMLElement[];
 
-    // Measure natural geometry ONCE, before any transforms
     const naturalWidths  = pillEls.map(p => p.offsetWidth);
     const naturalLefts   = pillEls.map(p => p.offsetLeft);
     const naturalCenters = pillEls.map((_, i) => naturalLefts[i] + naturalWidths[i] / 2);
 
-    // Cache strip viewport-left at each touchstart — never mid-frame
-    let stripBoundLeft = 0;
-    pillStrip.addEventListener('touchstart', () => {
-      stripBoundLeft = pillStrip!.getBoundingClientRect().left;
+    // Re-cache strip left on enter (handles page reflows)
+    let stripLeft = pillStrip.getBoundingClientRect().left;
+    pillStrip.addEventListener('pointerenter', () => {
+      stripLeft = pillStrip!.getBoundingClientRect().left;
     }, { passive: true });
 
-    function applyMag(touchX: number) {
-      // Convert screen X → strip-local X (accounts for horizontal scroll)
-      const localX = touchX - stripBoundLeft + pillStrip!.scrollLeft;
+    function applyMag(clientX: number) {
+      const localX = clientX - stripLeft + pillStrip!.scrollLeft;
 
-      // 1. Quadratic scale falloff per pill (pure arithmetic)
-      const scales = naturalCenters.map(center => {
-        const t = Math.max(0, 1 - Math.abs(localX - center) / RADIUS);
+      // 1. Quadratic scale falloff (pure arithmetic)
+      const scales = naturalCenters.map(c => {
+        const t = Math.max(0, 1 - Math.abs(localX - c) / RADIUS);
         return 1 + (MAX_SCALE - 1) * t * t;
       });
 
-      // 2. Recompute magnified layout left-to-right:
-      //    each pill placed immediately after its scaled predecessor — neighbours spread apart
-      const magLeft: number[] = [naturalLefts[0]];
-      for (let i = 1; i < pillEls.length; i++) {
+      // 2. Bidirectional pivot layout:
+      //    pill nearest the pointer stays at its natural centre;
+      //    left neighbours spread left, right neighbours spread right
+      const pivotIdx = naturalCenters.reduce(
+        (best, c, i) => Math.abs(c - localX) < Math.abs(naturalCenters[best] - localX) ? i : best, 0
+      );
+      const magLeft: number[] = new Array(pillEls.length);
+      magLeft[pivotIdx] = naturalCenters[pivotIdx] - (naturalWidths[pivotIdx] * scales[pivotIdx]) / 2;
+      for (let i = pivotIdx + 1; i < pillEls.length; i++) {
         magLeft[i] = magLeft[i - 1] + naturalWidths[i - 1] * scales[i - 1] + GAP;
       }
+      for (let i = pivotIdx - 1; i >= 0; i--) {
+        magLeft[i] = magLeft[i + 1] - naturalWidths[i] * scales[i] - GAP;
+      }
 
-      // 3. Apply translateX (spreading) + uniform scale (growing) — no DOM reads
+      // 3. Apply translateX + scale — no DOM reads
       pillEls.forEach((pill, i) => {
-        const magCenter = magLeft[i] + (naturalWidths[i] * scales[i]) / 2;
-        const dx = magCenter - naturalCenters[i];
+        const dx = (magLeft[i] + (naturalWidths[i] * scales[i]) / 2) - naturalCenters[i];
         pill.style.transition = 'transform 60ms linear';
         pill.style.transform  = `translateX(${dx.toFixed(2)}px) scale(${scales[i].toFixed(4)})`;
       });
@@ -342,15 +345,15 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       });
     }
 
+    // Pointer Events API — fires for mouse, touch, and stylus (testable everywhere)
     let rafId = 0;
-    pillStrip.addEventListener('touchmove', (e: TouchEvent) => {
-      const x = e.touches[0].clientX;
+    pillStrip.addEventListener('pointermove', (e: PointerEvent) => {
       cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => applyMag(x));
+      rafId = requestAnimationFrame(() => applyMag(e.clientX));
     }, { passive: true });
 
-    pillStrip.addEventListener('touchend',   resetMag, { passive: true });
-    pillStrip.addEventListener('touchcancel', resetMag, { passive: true });
+    pillStrip.addEventListener('pointerleave', resetMag, { passive: true });
+    pillStrip.addEventListener('pointerup',    resetMag, { passive: true });
   }
 
   // ── Scroll spy ────────────────────────────────────────────────────────────
