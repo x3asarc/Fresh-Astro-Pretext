@@ -148,6 +148,27 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     })}
   </div>
 
+  <!-- "Auf dieser Seite" TOC: only on child pages (village pages integrate TOC into the tree above) -->
+  {tocHeadings.length > 0 && !currentIsVillage && (
+    <div class="mt-5 pt-5 border-t border-stone/20">
+      <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
+        Auf dieser Seite
+      </p>
+      <div class="space-y-0.5">
+        {tocHeadings.map((h, i) => (
+          <a
+            href={`#${h.slug}`}
+            data-toc-link={h.slug}
+            data-active={i === 0 ? '' : undefined}
+            class="toc-link block px-2.5 py-1.5 rounded-md text-[11px] leading-snug"
+          >
+            {h.text}
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+
   {standaloneEntries.length > 0 && (
     <div class="mt-5 pt-5 border-t border-stone/20">
       <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
@@ -171,27 +192,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
             </a>
           );
         })}
-      </div>
-    </div>
-  )}
-
-  <!-- "Auf dieser Seite" TOC: only on child pages (village pages integrate TOC into the tree above) -->
-  {tocHeadings.length > 0 && !currentIsVillage && (
-    <div class="mt-5 pt-5 border-t border-stone/20">
-      <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
-        Auf dieser Seite
-      </p>
-      <div class="space-y-0.5">
-        {tocHeadings.map((h, i) => (
-          <a
-            href={`#${h.slug}`}
-            data-toc-link={h.slug}
-            data-active={i === 0 ? '' : undefined}
-            class="toc-link block px-2.5 py-1.5 rounded-md text-[11px] leading-snug"
-          >
-            {h.text}
-          </a>
-        ))}
       </div>
     </div>
   )}
