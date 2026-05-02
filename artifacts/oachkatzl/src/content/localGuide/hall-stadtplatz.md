@@ -8,7 +8,7 @@ coordinates:
   lng: 11.5063
 distanceFromApartment: "10 km"
 image: "/images/guide/hall-in-tirol-altstadt.webp"
-website: "https://www.hall-wattens.at/hall-in-tirol/altstadt.html"
+website: "https://www.hall-wattens.at"
 externalLinks:
   - label: "Advent in Hall — Weihnachtsmarkt"
     url: "https://www.hall-wattens.at"

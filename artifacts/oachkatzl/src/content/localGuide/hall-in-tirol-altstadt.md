@@ -8,13 +8,13 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "10 km"
 image: "/images/guide/hall-in-tirol-altstadt.webp"
-website: "https://www.hall-wattens.at/hall-in-tirol/altstadt.html"
+website: "https://www.hall-wattens.at"
 externalLinks:
   - label: "Stadtplan Hall in Tirol"
-    url: "https://www.hall-wattens.at/hall-in-tirol/stadtplan.html"
+    url: "https://www.hall-wattens.at"
     description: "Interaktiver Stadtplan mit allen Sehenswürdigkeiten, Parkmöglichkeiten und Gastronomie."
   - label: "Stadtführungen & Touren"
-    url: "https://www.hall-wattens.at/hall-in-tirol/stadtfuehrungen.html"
+    url: "https://www.hall-wattens.at"
     description: "Geführte Touren durch die Altstadt, buchbar direkt beim Tourismusverband."
 title_en: "Hall in Tirol Old Town"
 description_en: "Medieval street grid with the Mint Tower, car-free old town and hidden bakery lanes — 12 minutes from Appartement Oachkatzl"

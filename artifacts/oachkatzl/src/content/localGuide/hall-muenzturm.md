@@ -8,7 +8,7 @@ coordinates:
   lng: 11.5038
 distanceFromApartment: "10 km"
 image: "/images/guide/hall-in-tirol.webp"
-website: "https://www.burg-hasegg.at"
+website: "https://www.muenze-hall.at/"
 openingHours:
   tuesday: "10:00–17:00"
   wednesday: "10:00–17:00"
@@ -18,7 +18,7 @@ openingHours:
   sunday: "10:00–17:00"
 externalLinks:
   - label: "Münzmuseum Burg Hasegg — Tickets & Infos"
-    url: "https://www.burg-hasegg.at"
+    url: "https://www.muenze-hall.at/"
     description: "Öffnungszeiten, Eintrittspreise, Führungen und Ausstellungsinfos direkt beim Museum."
   - label: "Schwazer Silberbergwerk"
     url: "https://www.silberbergwerk.at"

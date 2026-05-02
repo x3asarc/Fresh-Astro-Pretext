@@ -148,21 +148,17 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 
   <!-- On this page TOC (scroll spy) -->
   {tocHeadings.length > 0 && (
-    <div class="mt-5 pt-5 border-t border-stone/20" id="toc-section">
+    <div class="mt-5 pt-5 border-t border-stone/20">
       <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
         Auf dieser Seite
       </p>
-      <div class="space-y-0.5">
+      <div class="space-y-0.5" id="toc-links">
         {tocHeadings.map((h, i) => (
           <a
             href={`#${h.slug}`}
             data-toc-link={h.slug}
-            class:list={[
-              'block px-2.5 py-1.5 rounded-md transition-all duration-150 text-[11px] leading-snug',
-              i === 0
-                ? 'text-forest font-semibold bg-forest/8'
-                : 'text-forest/50 hover:text-forest hover:bg-forest/5',
-            ]}
+            data-active={i === 0 ? '' : undefined}
+            class="toc-link block px-2.5 py-1.5 rounded-md text-[11px] leading-snug"
           >
             {h.text}
           </a>
@@ -172,59 +168,62 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   )}
 </nav>
 
-<script>
-  // Scroll spy — highlight sidebar TOC link matching visible section
-  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
-  if (tocLinks.length === 0) {
-    // nothing to do
-  } else {
-    const headingEls = Array.from(
-      document.querySelectorAll<HTMLElement>('article h2[id]')
-    );
+<style is:global>
+  .toc-link {
+    color: rgba(45, 74, 62, 0.45);
+    transition: color 120ms, background-color 120ms, font-weight 120ms;
+  }
+  .toc-link:hover {
+    color: #2D4A3E;
+    background-color: rgba(45, 74, 62, 0.05);
+  }
+  .toc-link[data-active] {
+    color: #2D4A3E;
+    font-weight: 600;
+    background-color: rgba(45, 74, 62, 0.09);
+  }
+</style>
 
-    let currentActiveId = headingEls[0]?.id ?? '';
+<script is:inline>
+  (function () {
+    var links = document.querySelectorAll('[data-toc-link]');
+    if (!links.length) return;
 
-    function activate(id: string) {
-      if (id === currentActiveId) return;
-      currentActiveId = id;
-      tocLinks.forEach(link => {
-        const slug = link.getAttribute('data-toc-link') ?? '';
-        if (slug === id) {
-          link.classList.add('text-forest', 'font-semibold', 'bg-forest/8');
-          link.classList.remove('text-forest/50');
-        } else {
-          link.classList.remove('text-forest', 'font-semibold', 'bg-forest/8');
-          link.classList.add('text-forest/50');
-        }
-      });
-    }
+    var headings = Array.from(document.querySelectorAll('article h2[id]'));
+    if (!headings.length) return;
 
-    // Pick the last heading whose top edge is at or above the threshold
-    function getActiveId(): string {
-      const threshold = 160; // px from viewport top (below sticky nav)
-      let active = headingEls[0]?.id ?? '';
-      for (const h of headingEls) {
-        if (h.getBoundingClientRect().top <= threshold) {
-          active = h.id;
+    function getActiveId() {
+      var threshold = 160;
+      var active = headings[0].id;
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= threshold) {
+          active = headings[i].id;
         }
       }
       return active;
     }
 
-    // Throttle via rAF
-    let rafPending = false;
-    function onScroll() {
-      if (!rafPending) {
-        rafPending = true;
-        requestAnimationFrame(() => {
-          activate(getActiveId());
-          rafPending = false;
-        });
+    function activate(id) {
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].getAttribute('data-toc-link') === id) {
+          links[i].setAttribute('data-active', '');
+        } else {
+          links[i].removeAttribute('data-active');
+        }
       }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    // Run once on load to set initial state
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(function () {
+          activate(getActiveId());
+          pending = false;
+        });
+      }
+    }, { passive: true });
+
     activate(getActiveId());
-  }
+  })();
 </script>
