@@ -107,5 +107,11 @@
   "guide.categories.attraction": "Sehenswürdigkeiten",
   "guide.categories.activity": "Aktivitäten",
   "guide.categories.dining": "Essen & Trinken",
-  "guide.categories.transportation": "Anreise & Transport"
+  "guide.categories.transportation": "Anreise & Transport",
+  "guide.website": "Offizielle Website",
+  "impressum.title": "Impressum",
+  "privacy.title": "Datenschutzerklärung",
+  "404.title": "Seite nicht gefunden",
+  "404.subtitle": "Diese Seite existiert leider nicht.",
+  "404.cta": "Zur Startseite"
 }

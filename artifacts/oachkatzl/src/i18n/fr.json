@@ -107,5 +107,11 @@
   "guide.categories.attraction": "Attractions",
   "guide.categories.activity": "Activités",
   "guide.categories.dining": "Restaurants & Bars",
-  "guide.categories.transportation": "Accès & Transport"
+  "guide.categories.transportation": "Accès & Transport",
+  "guide.website": "Site officiel",
+  "impressum.title": "Mentions légales",
+  "privacy.title": "Politique de confidentialité",
+  "404.title": "Page introuvable",
+  "404.subtitle": "Cette page n'existe pas.",
+  "404.cta": "Aller à l'accueil"
 }

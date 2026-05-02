@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath } from '../lib/i18n';
+
+const locale = 'de';
+---
+
+<BaseLayout
+  title="Datenschutzerklärung — Appartement Oachkatzl"
+  description="Datenschutzerklärung gemäß DSGVO für Appartement Oachkatzl in Grossvolderberg, Tirol."
+  locale={locale}
+  canonicalPath="/datenschutz/"
+>
+  <div class="pt-28 pb-12 px-6" style="background: #1C2B1E;">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-white" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">{t(locale, 'privacy.title')}</h1>
+    </div>
+  </div>
+
+  <div class="section-padding bg-offwhite">
+    <div class="max-w-3xl mx-auto">
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">1. Verantwortlicher</h2>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed">
+          Appartement Oachkatzl<br>
+          Grubertalstraße 16, 6111 Grossvolderberg, Tirol, Österreich<br>
+          E-Mail: <a href="mailto:oachkatzl-volders@gmx.at" class="text-stone hover:text-forest transition-colors">oachkatzl-volders@gmx.at</a>
+        </p>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">2. Erhebung und Verarbeitung personenbezogener Daten</h2>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed mb-3">
+          Wir erheben personenbezogene Daten nur, soweit dies für die Bereitstellung unserer Leistungen erforderlich ist:
+        </p>
+        <ul class="font-sans text-forest/70 text-sm leading-relaxed list-disc list-inside space-y-2">
+          <li><strong>Kontaktformular:</strong> Name, E-Mail-Adresse und Ihre Nachricht werden zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.</li>
+          <li><strong>Server-Logs:</strong> Beim Besuch dieser Website werden automatisch technische Daten (IP-Adresse, Browsertyp, Zugriffszeitpunkt) temporär gespeichert. Diese Daten werden nicht mit personenbezogenen Daten zusammengeführt.</li>
+        </ul>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">3. Keine Tracking-Cookies</h2>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed">
+          Diese Website verwendet keine Analyse-Dienste (z. B. Google Analytics) und keine Werbe-Cookies. Es werden keine Tracking-Cookies eingesetzt.
+        </p>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">4. Externe Dienste</h2>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed mb-3">
+          Diese Website enthält Links zu externen Diensten:
+        </p>
+        <ul class="font-sans text-forest/70 text-sm leading-relaxed list-disc list-inside space-y-2">
+          <li><strong>Booking.com:</strong> Buchungen werden über Booking.com abgewickelt. Für die dort erhobenen Daten gilt die <a href="https://www.booking.com/content/privacy.html" target="_blank" rel="noopener noreferrer" class="text-stone hover:text-forest underline">Datenschutzerklärung von Booking.com</a>.</li>
+          <li><strong>Unsplash:</strong> Einige Bilder werden von Unsplash geladen. Dabei können Verbindungsdaten an Unsplash übertragen werden.</li>
+        </ul>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">5. Ihre Rechte (DSGVO)</h2>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed mb-3">
+          Sie haben das Recht auf:
+        </p>
+        <ul class="font-sans text-forest/70 text-sm leading-relaxed list-disc list-inside space-y-2">
+          <li>Auskunft über gespeicherte Daten (Art. 15 DSGVO)</li>
+          <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
+          <li>Löschung Ihrer Daten (Art. 17 DSGVO)</li>
+          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+          <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+          <li>Beschwerde bei der österreichischen Datenschutzbehörde (dsb.gv.at)</li>
+        </ul>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed mt-3">
+          Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:oachkatzl-volders@gmx.at" class="text-stone hover:text-forest transition-colors">oachkatzl-volders@gmx.at</a>
+        </p>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">6. Aktualität</h2>
+        <p class="font-sans text-forest/70 text-sm leading-relaxed">
+          Diese Datenschutzerklärung ist aktuell gültig und wurde zuletzt im Mai 2026 aktualisiert.
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <a href={localePath(locale, '/')} class="inline-flex items-center gap-2 font-sans text-sm text-stone hover:text-forest transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Zurück zur Startseite
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

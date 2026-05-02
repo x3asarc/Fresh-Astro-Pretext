@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
+import BookingCTA from '../../../components/sections/BookingCTA.astro';
+import { getCollection } from 'astro:content';
+import { localePath, t, localizedEntry, BASE_URL } from '../../../lib/i18n';
+import type { Locale } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('localGuide');
+  const locales: Locale[] = ['en', 'fr', 'cs', 'it'];
+  return locales.flatMap(locale =>
+    entries
+      .filter(e => e.data.category === 'village' || e.data.category === 'dining' || e.data.category === 'transportation')
+      .map(entry => ({
+        params: { locale, slug: entry.slug },
+        props: { entry, locale },
+      }))
+  );
+}
+
+const { entry, locale } = Astro.props as { entry: Parameters<typeof localizedEntry>[0] & { data: Record<string, unknown> }; locale: Locale };
+const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': (entry.data.category as string) === 'village' ? 'City' : 'Place',
+  name: title,
+  description: description,
+  url: `${BASE_URL}/${locale}/local-guide/${entry.slug}/`,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: (entry.data.coordinates as { lat: number }).lat,
+    longitude: (entry.data.coordinates as { lng: number }).lng,
+  },
+};
+---
+
+<BaseLayout
+  title={`${title} — ${t(locale, 'nav.guide')} Oachkatzl`}
+  description={description}
+  locale={locale}
+  canonicalPath={`/${locale}/local-guide/${entry.slug}/`}
+  schema={schema}
+>
+  <!-- Hero with image -->
+  <div class="pt-28 pb-16 px-6 relative overflow-hidden" style="min-height: 340px; background: #1C2B1E;">
+    {entry.data.image && (
+      <div class="absolute inset-0 z-0">
+        <img
+          src={entry.data.image as string}
+          alt={title}
+          class="w-full h-full object-cover"
+          style="opacity: 0.38;"
+          loading="eager"
+        />
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(28,43,30,0.92), rgba(28,43,30,0.60));"></div>
+      </div>
+    )}
+    <div class="max-w-4xl mx-auto relative z-10">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { label: t(locale, 'breadcrumb.guide'), path: '/local-guide/' },
+          { label: title },
+        ]}
+      />
+      <div class="flex items-start justify-between mt-4 gap-4">
+        <div>
+          <span class="inline-block text-xs font-sans font-medium text-stone uppercase tracking-wider mb-3" data-i18n={`guide.categories.${entry.data.category as string}`}>
+            {t(locale, `guide.categories.${entry.data.category as string}`)}
+          </span>
+          <h1 class="font-serif text-white" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.1;">
+            {title}
+          </h1>
+          <p class="text-white/65 font-sans text-base mt-3 max-w-2xl leading-relaxed">{description}</p>
+        </div>
+        <div class="flex-shrink-0 text-right">
+          <p class="text-white/40 font-sans text-xs uppercase tracking-wider" data-i18n="guide.distance">{t(locale, 'guide.distance')}</p>
+          <p class="text-white font-serif text-xl mt-1">{entry.data.distanceFromApartment as string}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-padding bg-offwhite">
+    <div class="max-w-4xl mx-auto">
+      <!-- Insider Tip -->
+      <div class="mb-10 p-6 rounded-xl" style="background: rgba(201,168,76,0.1); border-left: 3px solid #C9A84C;">
+        <p class="font-sans text-xs font-semibold text-gold uppercase tracking-wider mb-2" data-i18n="guide.insider">
+          {t(locale, 'guide.insider')}
+        </p>
+        <p class="font-sans text-forest/80 text-sm leading-relaxed">
+          {entry.data.insiderTip as string}
+        </p>
+      </div>
+
+      <!-- Practical info -->
+      <div class="grid sm:grid-cols-2 gap-6 mb-10">
+        {entry.data.website && (
+          <div class="p-5 rounded-xl border border-stone/20 bg-white">
+            <p class="font-sans text-xs uppercase tracking-wider text-stone mb-2" data-i18n="guide.website">{t(locale, 'guide.website')}</p>
+            <a
+              href={entry.data.website as string}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 font-sans text-sm text-forest hover:text-stone transition-colors font-medium"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              {(entry.data.website as string).replace(/^https?:\/\//, '')}
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-12 flex flex-col sm:flex-row gap-4 items-center">
+        <a
+          href={localePath(locale, '/local-guide/')}
+          class="font-sans text-sm text-stone hover:text-forest transition-colors flex items-center gap-2"
+          data-astro-prefetch
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <span data-i18n="guide.back">{t(locale, 'guide.back')}</span>
+        </a>
+        <a
+          href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-forest font-sans text-sm font-semibold hover:bg-gold/90 transition-colors"
+        >
+          <span data-i18n="guide.book.cta">{t(locale, 'guide.book.cta')}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <BookingCTA locale={locale} />
+</BaseLayout>

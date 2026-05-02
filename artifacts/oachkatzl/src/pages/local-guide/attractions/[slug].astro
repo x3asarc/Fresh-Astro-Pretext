@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../../components/sections/BookingCTA.astro';
-import { localePath, BASE_URL } from '../../../lib/i18n';
+import { localePath, t, BASE_URL } from '../../../lib/i18n';
 
 export async function getStaticPaths() {
   const entries = await getCollection('localGuide');
@@ -41,9 +41,21 @@ const schema = {
   canonicalPath={`/local-guide/attractions/${entry.slug}/`}
   schema={schema}
 >
-  <!-- Header -->
-  <div class="pt-28 pb-12 px-6" style="background: #1C2B1E;">
-    <div class="max-w-4xl mx-auto">
+  <!-- Hero with image -->
+  <div class="pt-28 pb-16 px-6 relative overflow-hidden" style="min-height: 340px; background: #1C2B1E;">
+    {entry.data.image && (
+      <div class="absolute inset-0 z-0">
+        <img
+          src={entry.data.image}
+          alt={entry.data.title}
+          class="w-full h-full object-cover"
+          style="opacity: 0.38;"
+          loading="eager"
+        />
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(28,43,30,0.92), rgba(28,43,30,0.60));"></div>
+      </div>
+    )}
+    <div class="max-w-4xl mx-auto relative z-10">
       <Breadcrumbs
         locale={locale}
         items={[
@@ -54,12 +66,11 @@ const schema = {
       />
       <div class="flex items-start justify-between mt-4 gap-4">
         <div>
-          <span class="inline-block text-xs font-sans font-medium text-stone uppercase tracking-wider mb-3">
-            Sehenswürdigkeit
-          </span>
+          <span class="inline-block text-xs font-sans font-medium text-stone uppercase tracking-wider mb-3">Sehenswürdigkeit</span>
           <h1 class="font-serif text-white" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.1;">
             {entry.data.title}
           </h1>
+          <p class="text-white/65 font-sans text-base mt-3 max-w-2xl leading-relaxed">{entry.data.description}</p>
         </div>
         <div class="flex-shrink-0 text-right">
           <p class="text-white/40 font-sans text-xs uppercase tracking-wider">Entfernung</p>
@@ -91,14 +102,10 @@ const schema = {
       <!-- Website link -->
       {entry.data.website && (
         <div class="mb-8">
-          <a
-            href={entry.data.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 font-sans text-sm text-stone hover:text-forest transition-colors"
-          >
+          <a href={entry.data.website} target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-sans text-sm text-stone hover:text-forest transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            Offizielle Website
+            {t(locale, 'guide.website')}
           </a>
         </div>
       )}
@@ -122,20 +129,16 @@ const schema = {
 
       <!-- Navigation -->
       <div class="mt-12 flex flex-col sm:flex-row gap-4 items-center">
-        <a
-          href={localePath(locale, '/local-guide/')}
-          class="font-sans text-sm text-stone hover:text-forest transition-colors flex items-center gap-2"
-        >
+        <a href={localePath(locale, '/local-guide/')} class="font-sans text-sm text-stone hover:text-forest transition-colors flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-          Zurück zum Lokalen Guide
+          {t(locale, 'guide.back')}
         </a>
         <a
           href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
-          target="_blank"
-          rel="noopener noreferrer"
+          target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-forest font-sans text-sm font-semibold hover:bg-gold/90 transition-colors"
         >
-          Jetzt im Appartement Oachkatzl buchen
+          {t(locale, 'guide.book.cta')}
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>

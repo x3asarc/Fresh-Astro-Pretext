@@ -8,6 +8,7 @@ coordinates:
 distanceFromApartment: "10 km"
 featured: true
 urlPath: "/local-guide/hall-in-tirol/"
+image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&q=80&auto=format&fit=crop"
 title_en: "Hall in Tirol"
 description_en: "Medieval gem with Mint Tower, old town and vibrant cultural scene — 12 minutes from Appartement Oachkatzl"
 title_fr: "Hall en Tirol"

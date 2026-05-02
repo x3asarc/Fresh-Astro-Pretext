@@ -7,6 +7,7 @@ coordinates:
   lng: 11.5500
 distanceFromApartment: "2 km"
 urlPath: "/local-guide/baumkirchen/"
+image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&auto=format&fit=crop"
 title_en: "Baumkirchen"
 description_en: "Small Inn Valley village with a Romanesque church and peaceful riverside path — directly neighbouring Appartement Oachkatzl"
 title_fr: "Baumkirchen"

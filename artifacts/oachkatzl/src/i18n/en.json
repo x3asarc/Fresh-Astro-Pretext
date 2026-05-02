@@ -107,5 +107,11 @@
   "guide.categories.attraction": "Attractions",
   "guide.categories.activity": "Activities",
   "guide.categories.dining": "Food & Drink",
-  "guide.categories.transportation": "Getting Here"
+  "guide.categories.transportation": "Getting Here",
+  "guide.website": "Official Website",
+  "impressum.title": "Legal Notice",
+  "privacy.title": "Privacy Policy",
+  "404.title": "Page Not Found",
+  "404.subtitle": "This page does not exist.",
+  "404.cta": "Go to Homepage"
 }

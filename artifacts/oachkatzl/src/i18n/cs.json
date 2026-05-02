@@ -107,5 +107,11 @@
   "guide.categories.attraction": "Atrakce",
   "guide.categories.activity": "Aktivity",
   "guide.categories.dining": "Jídlo a pití",
-  "guide.categories.transportation": "Doprava"
+  "guide.categories.transportation": "Doprava",
+  "guide.website": "Oficiální web",
+  "impressum.title": "Právní informace",
+  "privacy.title": "Ochrana osobních údajů",
+  "404.title": "Stránka nenalezena",
+  "404.subtitle": "Tato stránka neexistuje.",
+  "404.cta": "Přejít na hlavní stránku"
 }

@@ -7,6 +7,7 @@ coordinates:
   lng: 11.5667
 distanceFromApartment: "0 km"
 urlPath: "/local-guide/transportation/"
+image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=80&auto=format&fit=crop"
 title_en: "Getting Here & Transport"
 description_en: "How to reach Appartement Oachkatzl in Grossvolderberg — by plane, train, car or bus from across Europe"
 title_fr: "Comment Nous Rejoindre"

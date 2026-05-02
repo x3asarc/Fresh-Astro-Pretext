@@ -107,5 +107,11 @@
   "guide.categories.attraction": "Attrazioni",
   "guide.categories.activity": "Attività",
   "guide.categories.dining": "Cibo e Bevande",
-  "guide.categories.transportation": "Come Arrivare"
+  "guide.categories.transportation": "Come Arrivare",
+  "guide.website": "Sito ufficiale",
+  "impressum.title": "Note legali",
+  "privacy.title": "Informativa sulla privacy",
+  "404.title": "Pagina non trovata",
+  "404.subtitle": "Questa pagina non esiste.",
+  "404.cta": "Vai alla pagina iniziale"
 }

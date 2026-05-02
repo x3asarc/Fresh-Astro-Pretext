@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, localePath } from '../../lib/i18n';
+import type { Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'en' } },
+    { params: { locale: 'fr' } },
+    { params: { locale: 'cs' } },
+    { params: { locale: 'it' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<BaseLayout
+  title={`${t(locale, 'privacy.title')} — Appartement Oachkatzl`}
+  description="Privacy policy for Appartement Oachkatzl in Grossvolderberg, Tyrol, Austria."
+  locale={locale}
+  canonicalPath="/datenschutz/"
+>
+  <div class="pt-28 pb-12 px-6" style="background: #1C2B1E;">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="font-serif text-white" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">{t(locale, 'privacy.title')}</h1>
+      <p class="text-white/50 font-sans text-sm mt-2">Datenschutzerklärung / Privacy Policy (GDPR)</p>
+    </div>
+  </div>
+
+  <div class="section-padding bg-offwhite">
+    <div class="max-w-3xl mx-auto">
+      <div class="mb-6 p-4 rounded-lg border border-stone/20 bg-white/60">
+        <p class="font-sans text-stone text-sm">
+          The full privacy policy is provided in German below, as required by Austrian/EU law.
+          For questions in your language, please contact us at <a href="mailto:oachkatzl-volders@gmx.at" class="text-forest hover:text-stone transition-colors underline">oachkatzl-volders@gmx.at</a>.
+        </p>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-3">Key Points</h2>
+        <ul class="font-sans text-forest/70 text-sm leading-relaxed space-y-2">
+          <li>✓ No tracking cookies or analytics tools</li>
+          <li>✓ Contact form data used only to answer your enquiry</li>
+          <li>✓ No data sold or shared with third parties</li>
+          <li>✓ Booking handled via Booking.com (separate privacy policy)</li>
+          <li>✓ GDPR rights: access, correction, deletion upon request</li>
+        </ul>
+      </div>
+
+      <div class="mb-8 p-6 rounded-xl border border-stone/20 bg-white">
+        <h2 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-4">Vollständige Datenschutzerklärung (DE)</h2>
+        <div class="space-y-4 font-sans text-forest/70 text-sm leading-relaxed">
+          <div>
+            <p class="font-semibold text-forest mb-1">1. Verantwortlicher</p>
+            <p>Appartement Oachkatzl, Grubertalstraße 16, 6111 Grossvolderberg, Tirol, Österreich<br>
+            E-Mail: oachkatzl-volders@gmx.at</p>
+          </div>
+          <div>
+            <p class="font-semibold text-forest mb-1">2. Datenerhebung</p>
+            <p>Kontaktformular: Name, E-Mail und Nachricht werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet. Server-Logs werden temporär für technische Zwecke gespeichert.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-forest mb-1">3. Cookies & Tracking</p>
+            <p>Diese Website verwendet keine Analyse-Cookies oder Tracking-Dienste (kein Google Analytics, kein Facebook Pixel).</p>
+          </div>
+          <div>
+            <p class="font-semibold text-forest mb-1">4. Externe Dienste</p>
+            <p>Booking.com (eigene Datenschutzbedingungen), Unsplash (Bildladevorgang kann Verbindungsdaten übertragen).</p>
+          </div>
+          <div>
+            <p class="font-semibold text-forest mb-1">5. Ihre DSGVO-Rechte</p>
+            <p>Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch. Anfragen an: oachkatzl-volders@gmx.at. Beschwerde: Österreichische Datenschutzbehörde (dsb.gv.at).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <a href={localePath(locale, '/')} class="inline-flex items-center gap-2 font-sans text-sm text-stone hover:text-forest transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <span data-i18n="404.cta">{t(locale, '404.cta')}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

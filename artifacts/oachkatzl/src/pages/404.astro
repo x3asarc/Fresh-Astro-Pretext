@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, t, localePath } from '../lib/i18n';
+
+const locale = getLocaleFromUrl(Astro.url);
+---
+
+<BaseLayout
+  title={`${t(locale, '404.title')} — Appartement Oachkatzl`}
+  description="Diese Seite wurde nicht gefunden."
+  locale={locale}
+  canonicalPath="/404/"
+>
+  <div class="min-h-screen flex items-center justify-center px-6" style="background: #F5F0E8; padding-top: 6rem;">
+    <div class="max-w-xl mx-auto text-center">
+      <p class="font-serif text-gold" style="font-size: clamp(4rem, 15vw, 8rem); font-weight: 300; line-height: 1; opacity: 0.4;">404</p>
+      <h1 class="font-serif text-forest mt-4 mb-4" style="font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 300;" data-i18n="404.title">
+        {t(locale, '404.title')}
+      </h1>
+      <p class="font-sans text-stone text-base mb-10" data-i18n="404.subtitle">
+        {t(locale, '404.subtitle')}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href={localePath(locale, '/')}
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-forest text-white font-sans text-sm font-medium hover:bg-forest/90 transition-colors"
+          data-i18n="404.cta"
+        >
+          {t(locale, '404.cta')}
+        </a>
+        <a
+          href={localePath(locale, '/local-guide/')}
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-forest/30 text-forest font-sans text-sm font-medium hover:bg-forest hover:text-white transition-colors"
+          data-i18n="nav.guide"
+        >
+          {t(locale, 'nav.guide')}
+        </a>
+      </div>
+      <div class="mt-16">
+        <p class="font-serif text-forest/30 text-sm">Appartement Oachkatzl · Grossvolderberg, Tirol</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
