@@ -7,7 +7,7 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "variiert"
 urlPath: "/local-guide/dining/"
-image: "/images/guide/dining.jpg"
+image: "/images/guide/dining.webp"
 title_en: "Food & Drink in the Region"
 description_en: "The best guesthouses, restaurants and cafés around Appartement Oachkatzl in the Hall-Wattens region"
 title_fr: "Restaurants et Gastronomie"

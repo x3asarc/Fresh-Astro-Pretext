@@ -8,7 +8,7 @@ coordinates:
 distanceFromApartment: "7 km"
 featured: true
 urlPath: "/local-guide/wattens/"
-image: "/images/guide/wattens.jpg"
+image: "/images/guide/wattens.webp"
 title_en: "Wattens"
 description_en: "Home of Swarovski Crystal Worlds — Austria's most visited attraction, just 8 minutes from Appartement Oachkatzl"
 title_fr: "Wattens"

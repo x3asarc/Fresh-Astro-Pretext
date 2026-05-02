@@ -7,7 +7,7 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "10 km"
 urlPath: "/local-guide/attractions/hall-in-tirol-altstadt/"
-image: "/images/guide/hall-in-tirol-altstadt.jpg"
+image: "/images/guide/hall-in-tirol-altstadt.webp"
 title_en: "Hall in Tirol Old Town"
 description_en: "Medieval street grid with the Mint Tower, car-free old town and hidden bakery lanes — 12 minutes from Appartement Oachkatzl"
 title_fr: "Vieille Ville de Hall en Tirol"

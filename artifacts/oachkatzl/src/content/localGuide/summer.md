@@ -7,7 +7,7 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "variiert"
 urlPath: "/local-guide/activities/summer/"
-image: "/images/guide/summer.jpg"
+image: "/images/guide/summer.webp"
 title_en: "Summer Holiday in the Hall-Wattens Region"
 description_en: "Swimming, cycling, hiking, climbing — the Hall-Wattens region in summer offers countless activities for all guests of Appartement Oachkatzl"
 title_fr: "Vacances d'Été dans la Région Hall-Wattens"

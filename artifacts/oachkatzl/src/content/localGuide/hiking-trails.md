@@ -8,7 +8,7 @@ coordinates:
 distanceFromApartment: "0 km"
 featured: true
 urlPath: "/local-guide/activities/hiking-trails/"
-image: "/images/guide/hiking-trails.jpg"
+image: "/images/guide/hiking-trails.webp"
 title_en: "Hiking Trails from the Apartment"
 description_en: "Marked hiking routes starting directly at Appartement Oachkatzl — from gentle meadow walks to Karwendel alpine hikes"
 title_fr: "Randonnées depuis l'Appartement"

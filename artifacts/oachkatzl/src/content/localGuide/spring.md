@@ -7,7 +7,7 @@ coordinates:
   lng: 11.5667
 distanceFromApartment: "0 km"
 urlPath: "/local-guide/activities/spring/"
-image: "/images/guide/spring.jpg"
+image: "/images/guide/spring.webp"
 title_en: "Spring in the Hall-Wattens Region"
 description_en: "Orchard blossom, hiking and cultural experiences — spring around Appartement Oachkatzl is one of the most beautiful seasons in the Tyrolean Alps"
 title_fr: "Printemps dans la Région Hall-Wattens"
