@@ -52,11 +52,12 @@ const standaloneEntries = allEntries
 const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 ---
 
-<!-- ── Mobile: sticky horizontal pill strip ─────────────────────────── -->
+<!-- ── Mobile pill strip: rendered in DOM but JS portals it to <body> ── -->
 {tocHeadings.length > 0 && (
   <div
-    class="lg:hidden sticky z-30"
-    style="top: 64px; background: rgba(247,244,239,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184,168,144,0.18);"
+    id="mobile-pill-wrapper"
+    class="lg:hidden"
+    style="background: rgba(247,244,239,0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184,168,144,0.18);"
   >
     <div
       id="mobile-guide-pills"
@@ -77,7 +78,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   </div>
 )}
 
-<!-- ── Desktop: sidebar tree (hidden on mobile) ──────────────────────── -->
+<!-- ── Desktop: sidebar tree ─────────────────────────────────────────── -->
 <div class="hidden lg:block">
 <nav class="font-sans text-sm select-none" id="guide-sidebar-nav">
   <!-- Back to index — hidden when we ARE the index -->
@@ -261,7 +262,20 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 </style>
 
 <script>
-  // Deferred by Astro bundling — full DOM is ready when this runs
+  // ── Portal mobile pill strip to <body> so it's outside the hidden aside ──
+  const pillWrapper = document.getElementById('mobile-pill-wrapper');
+  if (pillWrapper && window.innerWidth < 1024) {
+    document.body.appendChild(pillWrapper);
+    Object.assign(pillWrapper.style, {
+      position: 'fixed',
+      top: '64px',
+      left: '0',
+      right: '0',
+      zIndex: '40',
+    });
+  }
+
+  // ── Scroll spy ────────────────────────────────────────────────────────────
   const headings = Array.from(document.querySelectorAll('article h2[id]')) as HTMLElement[];
 
   function getActiveId(): string {
