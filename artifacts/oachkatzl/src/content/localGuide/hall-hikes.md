@@ -19,7 +19,7 @@ externalLinks:
     url: "https://www.tirol.gv.at/umwelt/natur/naturschutzgebiete/"
     description: "Informationen zum Naturschutzgebiet Halltal und Zugangsregeln."
   - label: "Outdooractive — Routen Inntal"
-    url: "https://www.outdooractive.com/de/wandern/inntal/"
+    url: "https://www.outdooractive.com"
     description: "Detaillierte Routenbeschreibungen mit GPS-Daten für das Inntal."
 title_en: "Hiking around Hall in Tirol"
 description_en: "From the Inn valley floor to the high mountains — the best hikes from Hall in Tirol, directly accessible from Appartement Oachkatzl"

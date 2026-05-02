@@ -10,10 +10,10 @@ image: "/images/guide/hall-in-tirol-altstadt.webp"
 website: "https://www.hall-wattens.at/hall-in-tirol/altstadt.html"
 externalLinks:
   - label: "Advent in Hall — Weihnachtsmarkt"
-    url: "https://www.hall-wattens.at/hall-in-tirol/advent-in-hall.html"
+    url: "https://www.hall-wattens.at"
     description: "Informationen zum jährlichen Advent- und Weihnachtsmarkt auf dem Oberen Stadtplatz."
   - label: "Wochenmarkt Hall in Tirol"
-    url: "https://www.hall-wattens.at/hall-in-tirol/einkaufen.html"
+    url: "https://www.hall-wattens.at"
     description: "Wochenmärkte und Einkaufsmöglichkeiten in der Haller Innenstadt."
 title_en: "Oberer Stadtplatz Hall"
 description_en: "Medieval market square at the heart of Hall's old town — Gothic town hall, Magdalene fountain and venue for the great festivals"
@@ -67,7 +67,7 @@ Jeden **Samstag** findet auf dem Oberen Stadtplatz und in den angrenzenden Gasse
 
 Einer der stimmungsvollsten **Weihnachtsmärkte Tirols** findet jedes Jahr von Ende November bis zum 24. Dezember auf dem Oberen Stadtplatz statt. Die mittelalterliche Kulisse macht den Unterschied zu moderneren Adventmärkten: Holzbuden, Fichtenzweige, Punschdampf und der Glanz der Lichterketten vor gotischen Fassaden.
 
-→ [Mehr zum Advent in Hall](https://www.hall-wattens.at/hall-in-tirol/advent-in-hall.html) ↗
+→ [Mehr zum Advent in Hall](https://www.hall-wattens.at) ↗
 
 ---
 

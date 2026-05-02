@@ -7,16 +7,16 @@ coordinates:
   lng: 11.5063
 distanceFromApartment: "10 km"
 image: "/images/guide/hall-in-tirol.webp"
-website: "https://www.hall-wattens.at/hall-in-tirol/gastronomie.html"
+website: "https://www.hall-wattens.at"
 externalLinks:
   - label: "Gastronomie in Hall — hall-wattens.at"
-    url: "https://www.hall-wattens.at/hall-in-tirol/gastronomie.html"
+    url: "https://www.hall-wattens.at"
     description: "Vollständige Übersicht aller Restaurants, Cafés und Gasthäuser in Hall in Tirol."
   - label: "Tripadvisor — Restaurants Hall in Tirol"
-    url: "https://www.tripadvisor.at/Restaurants-g190444-Hall_in_Tirol_Innsbruck_Land_District_Tyrol.html"
+    url: "https://www.tripadvisor.at/Search?q=Hall+in+Tirol"
     description: "Aktuelle Bewertungen und Empfehlungen von Gästen auf Tripadvisor."
   - label: "Wochenmarkt Hall — Tiroler Produkte"
-    url: "https://www.hall-wattens.at/hall-in-tirol/einkaufen.html"
+    url: "https://www.hall-wattens.at"
     description: "Samstags Wochenmarkt auf dem Oberen Stadtplatz mit regionalen Produkten direkt von Bauernhöfen."
 title_en: "Eating & Drinking in Hall in Tirol"
 description_en: "Tyrolean inn culture, café atmosphere and local businesses — the honest restaurant guide for Hall in Tirol"
@@ -38,7 +38,7 @@ insiderTip_it: "Evitate i ristoranti direttamente sulla piazza principale — l�
 
 Hall ist keine Gourmetdestination — und das ist gut so. Die Stadt hat eine bodenständige Gastronomiekultur, die dem Alltag der Einheimischen dient: Wirtshäuser mit tirolerischer Küche, Cafés mit echtem Frühstück, Bäckereien ohne Aufpreis fürs Ambiente. Wer das sucht, findet in Hall mehr als anderswo.
 
-Der folgende Guide nennt Kategorien und Typen — für aktuelle Empfehlungen und Bewertungen verweisen wir auf [Tripadvisor](https://www.tripadvisor.at/Restaurants-g190444-Hall_in_Tirol_Innsbruck_Land_District_Tyrol.html) und das aktuelle Verzeichnis auf [hall-wattens.at](https://www.hall-wattens.at/hall-in-tirol/gastronomie.html).
+Der folgende Guide nennt Kategorien und Typen — für aktuelle Empfehlungen und Bewertungen verweisen wir auf [Tripadvisor](https://www.tripadvisor.at/Search?q=Hall+in+Tirol) und das aktuelle Verzeichnis auf [hall-wattens.at](https://www.hall-wattens.at).
 
 ---
 
@@ -57,7 +57,7 @@ Die Wirtshäuser rund um die Haller Altstadt folgen dem klassischen Tiroler Must
 ### Wirtshäuser in der Altstadt
 
 Die höchste Dichte an klassischen Wirtshäusern findet sich im Stiftsviertel und in der Unteren Stadt. Für aktuelle Öffnungszeiten und Saisonbetrieb:
-→ [Gastronomieübersicht auf hall-wattens.at](https://www.hall-wattens.at/hall-in-tirol/gastronomie.html) ↗
+→ [Gastronomieübersicht auf hall-wattens.at](https://www.hall-wattens.at) ↗
 
 ---
 
@@ -96,7 +96,7 @@ Was Hall hat: ruhige Abende mit Einheimischen in Wirtshäusern, die keine Laufku
 
 Jeden **Samstag** findet auf dem [Oberen Stadtplatz](/local-guide/attractions/hall-stadtplatz/) der Haller Wochenmarkt statt — mit Gemüse, Obst, Käse und Backwaren direkt von regionalen Bauernhöfen. Kein Touristenmarkt: Hier kaufen die Einheimischen. Zeit: ca. 8:00–12:00 Uhr.
 
-→ [Mehr Infos auf hall-wattens.at](https://www.hall-wattens.at/hall-in-tirol/einkaufen.html) ↗
+→ [Mehr Infos auf hall-wattens.at](https://www.hall-wattens.at) ↗
 
 ---
 
@@ -118,5 +118,5 @@ Ein idealer Tag in Hall:
 5. **14:30** — Stadtmuseum oder Altstadt-Erkundung
 6. **17:00** — Rückfahrt zum Appartement Oachkatzl
 
-→ **[Vollständige Gastronomieübersicht auf hall-wattens.at](https://www.hall-wattens.at/hall-in-tirol/gastronomie.html) ↗**
-→ **[Bewertungen auf Tripadvisor](https://www.tripadvisor.at/Restaurants-g190444-Hall_in_Tirol_Innsbruck_Land_District_Tyrol.html) ↗**
+→ **[Vollständige Gastronomieübersicht auf hall-wattens.at](https://www.hall-wattens.at) ↗**
+→ **[Bewertungen auf Tripadvisor](https://www.tripadvisor.at/Search?q=Hall+in+Tirol) ↗**

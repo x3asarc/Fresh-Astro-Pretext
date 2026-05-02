@@ -7,10 +7,10 @@ coordinates:
   lng: 11.5075
 distanceFromApartment: "10 km"
 image: "/images/guide/hall-in-tirol-altstadt.webp"
-website: "https://www.dioezese-innsbruck.at/pfarren/hall-in-tirol-stadtpfarre"
+website: "https://www.dioezese-innsbruck.at"
 externalLinks:
   - label: "Stadtpfarre Hall in Tirol"
-    url: "https://www.dioezese-innsbruck.at/pfarren/hall-in-tirol-stadtpfarre"
+    url: "https://www.dioezese-innsbruck.at"
     description: "Aktuelle Gottesdienste, Kirchenmusik und Veranstaltungen der Stadtpfarre Hall."
   - label: "Kunstführer Tirol — Kirchen"
     url: "https://www.tirol.at/reisefuehrer/kultur/kirchen"
@@ -63,7 +63,7 @@ St. Nikolaus ist keine reine Touristensehenswürdigkeit — sie ist aktive **Sta
 
 Die Kirchenmusik genießt in Hall eine lange Tradition: Die Orgel und der Kirchenchor der Stadtpfarre sind regional bekannt. Ein Besuch während einer Sonntagsmesse lohnt sich auch für Nicht-Gläubige allein wegen der Akustik und Atmosphäre.
 
-→ [Gottesdienstzeiten und Veranstaltungen der Stadtpfarre](https://www.dioezese-innsbruck.at/pfarren/hall-in-tirol-stadtpfarre) ↗
+→ [Gottesdienstzeiten und Veranstaltungen der Stadtpfarre](https://www.dioezese-innsbruck.at) ↗
 
 ---
 

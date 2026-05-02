@@ -9,11 +9,11 @@ distanceFromApartment: "10 km"
 featured: true
 urlPath: "/local-guide/hall-in-tirol/"
 image: "/images/guide/hall-in-tirol.webp"
-website: "https://www.hall-wattens.at/hall-in-tirol.html"
+website: "https://www.hall-wattens.at"
 showEvents: true
 externalLinks:
   - label: "Offizieller Stadtführer Hall in Tirol"
-    url: "https://www.hall-wattens.at/hall-in-tirol.html"
+    url: "https://www.hall-wattens.at"
     description: "Tourismusseite mit aktuellen Veranstaltungen, Stadtplänen und Öffnungszeiten."
   - label: "Münzmuseum Burg Hasegg"
     url: "https://www.burg-hasegg.at"
@@ -22,7 +22,7 @@ externalLinks:
     url: "https://www.stadtmuseum-hall.at"
     description: "Salz, Münzprägung, Stadtgeschichte und Kunst im historischen Stiftsviertel."
   - label: "Veranstaltungskalender Hall-Wattens"
-    url: "https://www.hall-wattens.at/veranstaltungen.html"
+    url: "https://www.hall-wattens.at"
     description: "Laufend aktualisierter Eventkalender der gesamten Region."
   - label: "Wanderkarte tirol.at"
     url: "https://www.tirol.at/reisefuehrer/sport/wandern/wandergebiete/hall-in-tirol"
