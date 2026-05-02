@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --color-offwhite: #F8F5F0;
+  --color-forest: #1C2B1E;
+  --color-stone: #A89070;
+  --color-glacial: #B8D4E3;
+  --color-gold: #C9A84C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-offwhite);
+  color: var(--color-forest);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif, h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.pretext-line {
+  display: block;
+}
+
+/* Glass pill styles */
+.glass-pill {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 9999px;
+}
+
+.glass-link {
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  transition: background 0.2s ease, color 0.2s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  color: var(--color-forest);
+}
+
+.glass-link:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+.glass-link.active {
+  background: rgba(255,255,255,0.7);
+}
+
+/* Scrolled header */
+.header-scrolled {
+  background: rgba(248,245,240,0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 1px 0 rgba(28,43,30,0.08);
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(28,43,30,0.2) 0%,
+    rgba(28,43,30,0.1) 40%,
+    rgba(28,43,30,0.5) 100%
+  );
+}
+
+/* Gallery masonry */
+.masonry {
+  columns: 2;
+  column-gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .masonry { columns: 3; }
+}
+
+@media (min-width: 1024px) {
+  .masonry { columns: 4; }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+}
+
+/* Lightbox */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+/* Section spacing */
+.section-padding {
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 7rem 2rem;
+  }
+}
+
+/* Fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Leaflet map */
+#map {
+  height: 420px;
+  border-radius: 0.5rem;
+  z-index: 0;
+}
+
+/* Gold underline accent */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 48px;
+  height: 2px;
+  background: var(--color-gold);
+}
+
+/* Review stars */
+.stars {
+  color: var(--color-gold);
+  letter-spacing: 2px;
+}
+
+/* Amenity item */
+.amenity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.6);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(168,144,112,0.15);
+}
+
+/* Breadcrumb */
+.breadcrumb a {
+  color: var(--color-stone);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-forest);
+}
+
+.breadcrumb-sep {
+  color: var(--color-stone);
+  margin: 0 0.4rem;
+  font-size: 0.8125rem;
+}

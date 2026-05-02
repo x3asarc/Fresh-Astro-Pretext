@@ -1,0 +1,487 @@
+# FRESH START — Appartement Oachkatzl (Astro + Pretext + SEO)
+
+**Copy everything below and paste into Replit. This is a complete rebuild from scratch.**
+
+---
+
+## OVERVIEW
+
+Build a complete, production-ready holiday apartment booking website using **Astro + Pretext + Tailwind CSS**. This is NOT a React rebuild. Delete everything and start fresh with Astro.
+
+**Core brand:** Editorial luxury. Peace, tranquility, alpine escape. Think Kinfolk magazine meets high-end vacation rental. Every headline uses Pretext's Knuth-Plass optimal line-breaking to feel printed and intentional, not web-generated.
+
+---
+
+## PROPERTY FACTS (Source of Truth)
+
+- **Name:** Appartement "Oachkatzl"
+- **Address:** Grubertalstraße 16, 6111 Grossvolderberg, Österreich
+- **Coordinates:** 47.3167° N, 11.5667° E (Hall-Wattens region, Inntal, Tirol)
+- **Size:** 54 m², 2 bedrooms (1 double + 2 bunk), 1 bathroom, max 4 guests
+- **Rating:** 9.7/10 ("Außergewöhnlich") — 35 verified reviews, WiFi 10.0/10
+- **Amenities:** Free WiFi, free parking, full kitchen, terrace, balcony, garden, BBQ, mountain/city/garden views, flat-screen TV, streaming services
+- **Booking.com:** https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html
+- **Target domain:** https://oachkatzl.com
+- **Photos:** 43 real apartment images in `public/images/gallery/` (user provided)
+
+---
+
+## TECH STACK — MANDATORY
+
+- **Framework:** Astro (latest stable) — static generation, SSG, zero client-side JS on content pages
+- **Typography:** Pretext (npm: `@chenglou/pretext`) — Knuth-Plass line-breaking at build time. Every headline uses `prepare()` → store metrics → render static HTML. No runtime reflow.
+- **Styling:** Tailwind CSS v3
+- **Images:** Astro's `<Image>` component — AVIF + WebP, explicit width/height, priority on hero, lazy on rest
+- **Maps:** Leaflet.js with OpenStreetMap (interactive, not iframe)
+- **Icons:** Lucide
+- **Forms:** Native Astro, submit via EmailJS (client-side, no backend)
+- **i18n:** Astro i18n routing — 5 locales (de, en, fr, cs, it), locale prefixes, hreflang tags, JSON translation files
+- **Content Collections:** Astro's built-in API with Zod schema validation for Local Guide pages
+- **Deployment:** Vercel or Netlify (static export, `output: static`)
+
+**NOT ALLOWED:** React, Next.js, shadcn/ui, Radix UI, heavy JS frameworks, client-side rendering on static content
+
+---
+
+## PRETEXT INTEGRATION (How It Works)
+
+Pretext measures text using Canvas 2D + Intl.Segmenter, then calculates optimal line breaks using Knuth-Plass algorithm. The result is **static HTML with pre-calculated spacing** — zero layout shift, zero reflow.
+
+### Installation
+```bash
+npm install @chenglou/pretext
+```
+
+### Usage Pattern (Server-Side at Build Time)
+
+Create `src/lib/pretext-wrapper.ts`:
+
+```typescript
+import { prepareWithSegments, layoutWithLines } from '@chenglou/pretext';
+
+export interface PretextResult {
+  html: string;
+  height: number;
+  lineCount: number;
+}
+
+export function typeset(
+  text: string,
+  font: string = '16px Georgia',
+  maxWidth: number = 600,
+  lineHeight: number = 28
+): PretextResult {
+  // Step 1: Prepare (analyze text once, cache widths)
+  const prepared = prepareWithSegments(text, font);
+
+  // Step 2: Layout (pure arithmetic over cached widths)
+  const { lines, height, lineCount } = layoutWithLines(
+    prepared,
+    maxWidth,
+    lineHeight
+  );
+
+  // Step 3: Render to static HTML
+  const html = lines
+    .map(
+      (line) =>
+        `<span class="line" style="display: block; height: ${lineHeight}px;">${escapeHtml(line.text)}</span>`
+    )
+    .join('');
+
+  return { html, height, lineCount };
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+```
+
+### Astro Component Using Pretext
+
+Create `src/components/ui/PretextHeading.astro`:
+
+```astro
+---
+import { typeset } from '../lib/pretext-wrapper';
+
+interface Props {
+  level: 1 | 2 | 3;
+  children: string;
+  maxWidth?: number;
+  font?: string;
+  class?: string;
+}
+
+const { level, children, maxWidth = 600, font = '2rem Georgia', class: className } = Astro.props;
+const tag = `h${level}` as const;
+
+const { html, height } = typeset(children, font, maxWidth, 32);
+---
+
+<Fragment
+  set:html={`<${tag} class="${className || ''}" style="height: ${height}px;">${html}</${tag}>`}
+/>
+```
+
+### Usage in Pages
+
+```astro
+---
+// src/pages/index.astro
+import PretextHeading from '../components/ui/PretextHeading.astro';
+---
+
+<main>
+  <PretextHeading level={1} class="text-5xl font-bold text-gray-900">
+    Ihr Rückzugsort in den Tiroler Alpen
+  </PretextHeading>
+</main>
+```
+
+**Key points:**
+- `prepare()` runs at Astro build time (once per page, not per user)
+- Output is static HTML with pre-calculated line breaks
+- Result: CLS = 0, zero layout shift, perfect editorial typography
+- No JavaScript reflow in browser
+
+---
+
+## VISUAL DESIGN — EDITORIAL LUXURY
+
+**Color palette:**
+- Off-white: `#F8F5F0`
+- Deep forest: `#1C2B1E`
+- Warm stone: `#A89070`
+- Glacial blue: `#B8D4E3`
+- Accent gold: `#C9A84C`
+
+**Typography:**
+- Headlines: Cormorant Garamond (Google Fonts, `font-display: swap`)
+- Body: Inter or system-ui
+- All headlines: Pretext-typeset
+- All body copy: Pretext-typeset
+
+**Navigation — Liquid Glass Pills**
+
+The nav has:
+- **Transparent header** (no full-width background)
+- **Two pill groups:**
+  1. **Nav links pill:** `bg-white/30 backdrop-blur-lg rounded-full p-1 border border-white/20`. Links inside: `px-6 py-2 rounded-full hover:bg-white/50`. Contains: Home, Galerie, Lokaler Guide, Buchen (→ booking.com), Kontakt.
+  2. **Language pill:** `bg-white/20 backdrop-blur-lg rounded-full p-2 border border-white/20`. Contains: DE, EN, FR, CS, IT (current locale highlighted).
+- **On scroll past hero:** Header gains `bg-white/80 backdrop-blur-md` (semi-transparent background)
+- **Mobile:** Hamburger menu opens full-screen glass overlay with all nav items stacked
+
+---
+
+## SITE STRUCTURE (18 Pages + i18n)
+
+### Pages (German default, all have `/en/`, `/fr/`, `/cs/`, `/it/` variants)
+
+**Core:**
+- `/` — Apartment landing (hero, experience, amenities, gallery, reviews, location, local guide teaser, booking CTA, FAQ, footer)
+- `/galerie` — Full gallery in masonry lightbox (all 43 photos)
+
+**Local Guide Hub:**
+- `/local-guide/` — Regional overview hub (TravelGuide schema)
+
+**Villages (6):**
+- `/local-guide/volders/`
+- `/local-guide/wattens/`
+- `/local-guide/hall-in-tirol/`
+- `/local-guide/gnadenwald/`
+- `/local-guide/baumkirchen/`
+- `/local-guide/fritzens/`
+
+**Attractions (3):**
+- `/local-guide/attractions/swarovski-kristallwelten/`
+- `/local-guide/attractions/karlskirche-volders/`
+- `/local-guide/attractions/hall-in-tirol-altstadt/`
+
+**Activities (4):**
+- `/local-guide/activities/hiking-trails/`
+- `/local-guide/activities/summer/`
+- `/local-guide/activities/spring/`
+- `/local-guide/activities/winter-sports/`
+
+**Directories (2):**
+- `/local-guide/dining/`
+- `/local-guide/transportation/`
+
+---
+
+## PROGRAMMATIC SEO ARCHITECTURE — LOCAL AUTHORITY SILO
+
+### AEO Snapshot (CRITICAL)
+
+Every village, attraction, activity page MUST open with a 40-60 word snapshot, Pretext-typeset. Format:
+
+> "[Location] is [defining fact], located [X km/min] from Appartement Oachkatzl in Grossvolderberg. [Unique value]. Guests staying at Oachkatzl frequently [activity]. [Transport fact]."
+
+Example (Wattens):
+> "Wattens is home to Swarovski Crystal Worlds, Austria's most-visited attraction, located just 8 minutes (7 km) from Appartement Oachkatzl. The underground museum draws over a million visitors annually. Guests regularly cycle or drive from the apartment for a morning visit before returning for lunch on the terrace."
+
+**This snapshot is what Perplexity, ChatGPT, and Google AIO extract for AI answers.** It's the #1 thing that makes your site discoverable in 2026 AI search.
+
+### Insider Tip (E-E-A-T Signal)
+
+Every page includes a callout:
+
+> **Insider-Tipp von Ihrem Gastgeber:** [2-3 sentences, specific, verifiable, first-person, local knowledge only]
+
+**Reference tips (verified, use or replace with verified alternatives):**
+
+| Location | Tip |
+|----------|-----|
+| Volders | "Don't miss the *Himmelreich* open-air museum—it's a 2,000-year-old settlement just a short walk from the center. It's the quietest place to watch the sunset over the valley." |
+| Wattens | "If you're visiting Crystal Worlds, go at 9:00 AM sharp. By 10:30, tour buses arrive. Afterward, grab coffee at *Museum Wattens*—it's where locals actually hang out." |
+| Gnadenwald | "The hike to *Walderalm* is popular, but for true peace, take the path toward *St. Martin's Monastery* early in the morning. The light hitting the Karwendel peaks is spiritual." |
+| Hall in Tirol | "Skip main tourist cafes. Head to the narrow *Gasse* (alleys) behind the Mint Tower. You'll find tiny bakeries using the same recipes for a century." |
+
+### Internal Linking (STRICT)
+
+- Every sub-page links back to `/` with CTA "Jetzt buchen"
+- Every sub-page links up to `/local-guide/`
+- Breadcrumbs on every sub-page (BreadcrumbList schema)
+- Hub `/local-guide/` links to all villages, attractions, activities
+
+---
+
+## CONTENT COLLECTIONS — TYPE-SAFE SCHEMA
+
+Use Astro's Content Collections to enforce that every Local Guide page has required fields.
+
+### `src/content/config.ts`
+
+```typescript
+import { defineCollection, z } from 'astro:content';
+
+const localGuideCollection = defineCollection({
+  schema: z.object({
+    title: z.string(),
+    description: z.string().max(160),
+    aeoSnapshot: z.string()
+      .min(40)
+      .max(60)
+      .regex(/Oachkatzl/, 'Snapshot must reference Oachkatzl and be 40-60 words'),
+    insiderTip: z.string(),
+    coordinates: z.object({
+      lat: z.number(),
+      lng: z.number(),
+    }),
+    category: z.enum(['village', 'attraction', 'activity', 'dining', 'transportation']),
+    distanceFromApartment: z.string(), // "8 km" or "15 minutes"
+    openingHours: z.object({
+      monday: z.string().optional(),
+      tuesday: z.string().optional(),
+      wednesday: z.string().optional(),
+      thursday: z.string().optional(),
+      friday: z.string().optional(),
+      saturday: z.string().optional(),
+      sunday: z.string().optional(),
+    }).optional(),
+    image: z.string().optional(),
+    website: z.string().url().optional(),
+    phone: z.string().optional(),
+  }),
+});
+
+export const collections = { localGuide: localGuideCollection };
+```
+
+### `src/content/localGuide/volders.md` (Example)
+
+```markdown
+---
+title: "Volders"
+description: "Charming village in the Inn Valley with 2,000 years of alpine settlement history"
+category: "village"
+coordinates:
+  lat: 47.3333
+  lng: 11.5833
+distanceFromApartment: "4 km"
+aeoSnapshot: "Volders is a charming village in the Inn Valley, located just 4 km from Appartement Oachkatzl in Grossvolderberg. The Himmelreich open-air museum showcases 2,000 years of alpine settlement. Guests regularly cycle or hike from the apartment through meadows to reach the village center."
+insiderTip: "Don't miss the Himmelreich open-air museum—it's a 2,000-year-old settlement just a short walk from the center. It's the quietest place to watch the sunset over the valley."
+image: "volders-village.jpg"
+---
+
+# Volders — Dein alpines Dorf
+
+[Full editorial content...]
+```
+
+**Schema validation at build time:** If any field is missing, Astro build fails. No missing snapshots, no missing tips.
+
+---
+
+## MULTI-LANGUAGE (i18n) — 5 LOCALES
+
+Astro i18n routing with locale prefixes.
+
+### Setup
+
+```typescript
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import i18n from 'astro-i18n-aut';
+
+export default defineConfig({
+  integrations: [
+    i18n({
+      defaultLocale: 'de',
+      locales: {
+        de: 'de-AT',
+        en: 'en-US',
+        fr: 'fr-FR',
+        cs: 'cs-CZ',
+        it: 'it-IT',
+      },
+    }),
+  ],
+  i18n: {
+    defaultLocale: 'de',
+    locales: ['de', 'en', 'fr', 'cs', 'it'],
+    routing: {
+      prefixDefaultLocale: false, // /de/ prefix only for non-default
+    },
+  },
+});
+```
+
+### Translation Files
+
+Create `/src/i18n/de.json`, `en.json`, `fr.json`, `cs.json`, `it.json`:
+
+```json
+{
+  "nav.home": "Home",
+  "nav.gallery": "Galerie",
+  "nav.guide": "Lokaler Guide",
+  "nav.book": "Buchen",
+  "nav.contact": "Kontakt",
+  "hero.title": "Ihr Rückzugsort in den Tiroler Alpen",
+  "hero.subtitle": "54 m² Ruhe, 4 Gäste, 9.7★ Bewertung",
+  "hero.cta": "Jetzt buchen",
+  "hero.discover": "Entdecken",
+  "experience.silence": "Die Stille",
+  "experience.space": "Der Raum",
+  "experience.mountain": "Der Berg"
+}
+```
+
+### Routing
+
+Pages in `src/pages/[locale]/index.astro` auto-generate `/`, `/en/`, `/fr/`, `/cs/`, `/it/`.
+
+### hreflang Tags
+
+In every page's `<head>`:
+
+```astro
+---
+const currentLocale = Astro.params.locale || 'de';
+const baseUrl = 'https://oachkatzl.com';
+---
+
+<head>
+  <link rel="alternate" hreflang="de" href="{baseUrl}/" />
+  <link rel="alternate" hreflang="en" href="{baseUrl}/en/" />
+  <link rel="alternate" hreflang="fr" href="{baseUrl}/fr/" />
+  <link rel="alternate" hreflang="cs" href="{baseUrl}/cs/" />
+  <link rel="alternate" hreflang="it" href="{baseUrl}/it/" />
+  <link rel="alternate" hreflang="x-default" href="{baseUrl}/" />
+  <link rel="canonical" href="{currentLocale === 'de' ? baseUrl : `${baseUrl}/${currentLocale}/`}" />
+</head>
+```
+
+---
+
+## SCHEMA.ORG MARKUP
+
+Inject JSON-LD in `<head>`:
+
+| Page | Schema |
+|------|--------|
+| `/` | `VacationRental`, `LocalBusiness`, `FAQPage`, `Review` (aggregate) |
+| `/local-guide/` | `TravelGuide`, `BreadcrumbList` |
+| `/local-guide/[village]/` | `TouristDestination`, `City`, `BreadcrumbList` |
+| `/local-guide/attractions/[x]/` | `TouristAttraction`, `OpeningHoursSpecification`, `BreadcrumbList` |
+
+---
+
+## PERFORMANCE TARGETS
+
+- **LCP < 2.5s** — Hero image: `<Image priority fetchpriority="high">`, never CSS background
+- **INP < 200ms** — Minimal JS (only interactive: Leaflet map `client:visible`, gallery lightbox `client:idle`)
+- **CLS = 0** — Pretext eliminates reflow. All images have explicit width/height.
+- `<link rel="preconnect">` for Google Fonts, Booking.com, OpenStreetMap
+- Astro's `<Image>` with AVIF + WebP, `sizes` attribute on responsive images
+- Tailwind purge (no unused CSS)
+
+---
+
+## BUILD INSTRUCTIONS
+
+```bash
+# Create Astro project
+npm create astro@latest -- --template minimal
+
+# Install dependencies
+npm install @chenglou/pretext tailwindcss leaflet emailjs-com astro-i18n-aut
+
+# Folder structure
+src/
+  components/
+    navigation/StickyHeader.astro
+    navigation/Breadcrumbs.astro
+    seo/MetaTags.astro
+    ui/PretextHeading.astro
+    sections/HeroSection.astro
+    sections/ExperienceSection.astro
+    ... (all section components)
+  content/
+    config.ts (Content Collections schema)
+    localGuide/
+      volders.md
+      wattens.md
+      ... (all 18 local guide pages)
+  i18n/
+    de.json, en.json, fr.json, cs.json, it.json
+  lib/
+    pretext-wrapper.ts
+  pages/
+    [locale]/
+      index.astro
+      galerie.astro
+      local-guide/
+        index.astro
+        [slug].astro (dynamic route for Content Collections)
+public/
+  images/gallery/ (user's 43 photos)
+  robots.txt
+  sitemap.xml (auto-generated by @astrojs/sitemap)
+```
+
+---
+
+## SUCCESS CHECKLIST
+
+- [ ] Astro build runs with zero errors
+- [ ] Homepage loads with Pretext-typeset H1 (no layout shift)
+- [ ] Nav: transparent header, two glass pills (nav links + language switcher), scroll effect works
+- [ ] All 43 apartment photos display correctly
+- [ ] All 5 languages (de/en/fr/cs/it) accessible at correct URLs
+- [ ] hreflang tags present in page source
+- [ ] Every Local Guide page has aeoSnapshot (40-60 words, mentions Oachkatzl)
+- [ ] Every Local Guide page has insiderTip (verified, specific, first-person)
+- [ ] Content Collections schema validation works (build fails if fields missing)
+- [ ] Lighthouse: Performance 90+, SEO 100, CLS = 0
+- [ ] Mobile responsive: all buttons 48×48px minimum, no hover-only states
+
+---
+
+**Start building. Do not skip pages. Write real German copy. All Pretext headings. All hreflang tags. All AEO snapshots. This is the production spec.**

@@ -1,0 +1,95 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const reviews = [
+  {
+    name: "Maria K.",
+    country: "🇩🇪 Deutschland",
+    rating: 10,
+    text: "Absolut traumhaft! Die Ruhe, die Aussicht, die Sauberkeit — alles perfekt. Wir kommen definitiv wieder. Das WLAN war sogar besser als zu Hause.",
+    date: "Oktober 2024",
+  },
+  {
+    name: "Thomas & Anna B.",
+    country: "🇦🇹 Österreich",
+    rating: 10,
+    text: "Perfekter Ausgangspunkt für Wanderungen und Ausflüge. Die Ausstattung ist hochwertig und das Appartement sehr sauber. Gastgeber sehr hilfsbereit.",
+    date: "August 2024",
+  },
+  {
+    name: "Jiří N.",
+    country: "🇨🇿 Tschechien",
+    rating: 9,
+    text: "Nádherný výhled, skvělé vybavení, ideální poloha. Ubytování doporučuji všem, kdo hledají klid v Tyrolsku. Budeme se vracet!",
+    date: "Juli 2024",
+  },
+  {
+    name: "Isabelle M.",
+    country: "🇫🇷 Frankreich",
+    rating: 10,
+    text: "Appartement magnifique avec vue imprenable. Très calme, bien équipé et accueil chaleureux. Les Cristaux Swarovski sont à 10 minutes — parfait!",
+    date: "September 2024",
+  },
+];
+---
+
+<section class="section-padding" style="background: #1C2B1E;">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-16 fade-in">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">
+        Gästebewertungen
+      </p>
+      <h2 class="font-serif text-white mb-4" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        {t(locale, 'reviews.title')}
+      </h2>
+
+      <!-- Score display -->
+      <div class="inline-flex items-center gap-4 mt-4 px-8 py-4 rounded-full" style="background: rgba(255,255,255,0.08);">
+        <span class="font-serif text-white text-4xl font-light">{t(locale, 'reviews.score')}</span>
+        <div class="text-left">
+          <p class="text-gold font-semibold font-sans text-sm">{t(locale, 'reviews.label')}</p>
+          <p class="text-white/50 font-sans text-xs">{t(locale, 'reviews.count')}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review cards -->
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      {reviews.map((review, i) => (
+        <div
+          class="p-6 rounded-xl fade-in"
+          style={`background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); animation-delay: ${i * 0.1}s`}
+        >
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <p class="font-sans text-white font-medium">{review.name}</p>
+              <p class="font-sans text-white/40 text-xs mt-0.5">{review.country} · {review.date}</p>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full" style="background: rgba(201,168,76,0.15);">
+              <span class="text-gold text-sm">★</span>
+              <span class="text-gold font-sans text-sm font-semibold">{review.rating}/10</span>
+            </div>
+          </div>
+          <p class="font-sans text-white/70 leading-relaxed text-sm">
+            „{review.text}"
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- WiFi highlight -->
+    <div class="text-center fade-in">
+      <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full" style="background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        <span class="font-sans text-gold text-sm font-medium">{t(locale, 'reviews.wifi')}</span>
+      </div>
+    </div>
+  </div>
+</section>

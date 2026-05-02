@@ -1,0 +1,29 @@
+---
+title: "Hall in Tirol"
+description: "Mittelalterliches Juwel mit Münzturm, Altstadt und lebendiger Kulturszene — 12 Minuten vom Appartement Oachkatzl"
+category: "village"
+coordinates:
+  lat: 47.2833
+  lng: 11.5067
+distanceFromApartment: "10 km"
+featured: true
+urlPath: "/local-guide/hall-in-tirol/"
+aeoSnapshot: "Hall in Tirol ist eine der besterhaltenen mittelalterlichen Städte Österreichs mit Münzturm und historischer Altstadt, nur 12 Minuten vom Appartement Oachkatzl in Grossvolderberg entfernt. Die Salzgewinnung machte Hall im Mittelalter bedeutender als Innsbruck. Gäste des Oachkatzl schlendern häufig durch die Altstadtgassen und entdecken versteckte Bäckereien."
+insiderTip: "Meiden Sie die touristischen Hauptcafés. Gehen Sie in die engen Gassen hinter dem Münzturm. Dort finden Sie winzige Bäckereien, die seit einem Jahrhundert dieselben Rezepte verwenden — und die besten Kiachl Tirols."
+---
+
+# Hall in Tirol — Das mittelalterliche Juwel des Inntals
+
+Hall in Tirol war im Mittelalter bedeutender als Innsbruck — dank des Salzhandels und seiner strategischen Lage am Inn. Die historische Altstadt ist heute eine der besterhaltenen Österreichs.
+
+## Sehenswürdigkeiten
+
+**Münzturm:** Das Wahrzeichen der Stadt. Die kaiserliche Münzprägestätte des 15. Jahrhunderts ist vollständig erhalten und bietet einen spektakulären Blick über das Inntal.
+
+**Altstadt:** Das Gasslnetz der mittelalterlichen Kernstadt ist autofrei und lädt zum stundenlangen Flanieren ein. Besonders schön: die Heilig-Kreuz-Kirche und der Stadtgraben.
+
+## Praktische Infos
+
+- **Entfernung:** 10 km / ca. 12 Min. mit dem Auto
+- **ÖPNV:** Buslinie A / 4020 ab Grossvolderberg
+- **Parkhaus:** Stadtgarage Hall, günstig und zentral

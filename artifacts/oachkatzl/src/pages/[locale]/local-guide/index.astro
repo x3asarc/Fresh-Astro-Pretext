@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
+import BookingCTA from '../../../components/sections/BookingCTA.astro';
+import { getCollection } from 'astro:content';
+import { localePath } from '../../../lib/i18n';
+import type { Locale } from '../../../lib/i18n';
+import { t } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'en' } },
+    { params: { locale: 'fr' } },
+    { params: { locale: 'cs' } },
+    { params: { locale: 'it' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+const allEntries = await getCollection('localGuide');
+---
+
+<BaseLayout
+  title={`${t(locale, 'guide.title')} — Appartement Oachkatzl`}
+  description={t(locale, 'guide.subtitle')}
+  locale={locale}
+  canonicalPath="/local-guide/"
+>
+  <div class="pt-28 pb-12 px-6" style="background: #1C2B1E;">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs locale={locale} items={[{ label: t(locale, 'breadcrumb.guide') }]} />
+      <h1 class="font-serif text-white mt-4" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300;">
+        {t(locale, 'guide.title')}
+      </h1>
+      <p class="text-white/60 font-sans text-base mt-4 max-w-2xl">
+        {t(locale, 'guide.subtitle')}
+      </p>
+    </div>
+  </div>
+
+  <section class="section-padding bg-offwhite">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {allEntries.map((entry) => {
+          const path = entry.data.urlPath || `/local-guide/${entry.slug}/`;
+          return (
+            <a
+              href={localePath(locale, path)}
+              class="group block p-6 rounded-xl border border-stone/15 hover:border-stone/40 transition-all duration-200 hover:shadow-md"
+              style="background: white;"
+            >
+              <h3 class="font-serif text-forest text-xl font-light mb-2 group-hover:text-stone transition-colors">
+                {entry.data.title}
+              </h3>
+              <p class="font-sans text-stone text-xs mb-3">{entry.data.distanceFromApartment}</p>
+              <p class="font-sans text-forest/60 text-sm leading-relaxed line-clamp-2">{entry.data.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <BookingCTA locale={locale} />
+</BaseLayout>

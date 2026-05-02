@@ -1,0 +1,194 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t, localePath, LOCALES } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  currentPath?: string;
+}
+
+const { locale, currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { key: 'nav.home', path: '/' },
+  { key: 'nav.gallery', path: '/galerie' },
+  { key: 'nav.guide', path: '/local-guide/' },
+  { key: 'nav.contact', path: '#kontakt' },
+];
+---
+
+<header
+  id="main-header"
+  class="fixed top-0 left-0 right-0 z-50 px-4 py-3 transition-all duration-300"
+  style="background: transparent;"
+>
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+
+    <!-- Logo / Brand -->
+    <a href={localePath(locale, '/')} class="flex-shrink-0 text-white drop-shadow-sm group">
+      <span class="font-serif text-lg font-semibold tracking-wide group-hover:opacity-80 transition-opacity">
+        Oachkatzl
+      </span>
+      <span class="hidden sm:inline text-xs font-sans font-light tracking-widest uppercase ml-2 opacity-70">
+        Grossvolderberg
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-3">
+      <!-- Main nav pill -->
+      <div class="glass-pill flex items-center p-1 gap-0.5">
+        {navLinks.map(link => {
+          const href = link.path.startsWith('#')
+            ? link.path
+            : localePath(locale, link.path);
+          const isActive = currentPath === link.path;
+          return (
+            <a
+              href={href}
+              class={`glass-link ${isActive ? 'active' : ''}`}
+            >
+              {t(locale, link.key)}
+            </a>
+          );
+        })}
+        <a
+          href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-1 px-5 py-2 rounded-full bg-gold/90 text-forest text-sm font-semibold hover:bg-gold transition-colors"
+        >
+          {t(locale, 'nav.book')}
+        </a>
+      </div>
+
+      <!-- Language pill -->
+      <div class="glass-pill flex items-center p-1.5 gap-0.5">
+        {LOCALES.map(l => (
+          <a
+            href={l.code === 'de' ? currentPath : `/${l.code}${currentPath}`}
+            class={`text-xs font-sans font-medium px-2.5 py-1 rounded-full transition-colors ${
+              l.code === locale
+                ? 'bg-white/70 text-forest'
+                : 'text-forest/70 hover:text-forest hover:bg-white/40'
+            }`}
+            lang={l.hreflang}
+          >
+            {l.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <!-- Mobile: Book + Hamburger -->
+    <div class="flex lg:hidden items-center gap-2">
+      <a
+        href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 rounded-full bg-gold/90 text-forest text-sm font-semibold"
+      >
+        {t(locale, 'nav.book')}
+      </a>
+      <button
+        id="mobile-menu-btn"
+        aria-label="Menü öffnen"
+        class="glass-pill p-2.5 text-forest"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[100] hidden"
+  style="background: rgba(28,43,30,0.97); backdrop-filter: blur(20px);"
+>
+  <div class="flex flex-col h-full px-6 py-6">
+    <div class="flex justify-between items-center mb-10">
+      <span class="font-serif text-white text-xl">Oachkatzl</span>
+      <button id="mobile-menu-close" aria-label="Menü schließen" class="text-white/70 hover:text-white p-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-2 flex-1">
+      {navLinks.map(link => {
+        const href = link.path.startsWith('#')
+          ? link.path
+          : localePath(locale, link.path);
+        return (
+          <a
+            href={href}
+            class="text-white font-serif text-3xl font-light py-3 border-b border-white/10 hover:text-gold transition-colors"
+          >
+            {t(locale, link.key)}
+          </a>
+        );
+      })}
+      <a
+        href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 text-center py-4 rounded-full bg-gold text-forest font-semibold text-lg"
+      >
+        {t(locale, 'nav.book')}
+      </a>
+    </nav>
+
+    <!-- Language switcher in mobile -->
+    <div class="flex gap-3 justify-center mt-8 pb-4">
+      {LOCALES.map(l => (
+        <a
+          href={l.code === 'de' ? currentPath : `/${l.code}${currentPath}`}
+          class={`text-sm font-sans px-3 py-1.5 rounded-full ${
+            l.code === locale
+              ? 'bg-white text-forest font-semibold'
+              : 'text-white/60 hover:text-white'
+          }`}
+        >
+          {l.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const closeBtn = document.getElementById('mobile-menu-close');
+
+  function openMenu() {
+    menu?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    menu?.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  btn?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+
+  // Close on nav link click
+  menu?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', closeMenu);
+  });
+
+  // Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>

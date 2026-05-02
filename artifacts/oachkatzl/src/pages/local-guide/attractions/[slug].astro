@@ -1,0 +1,146 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
+import BookingCTA from '../../../components/sections/BookingCTA.astro';
+import { localePath, BASE_URL } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('localGuide');
+  return entries
+    .filter(e => e.data.category === 'attraction')
+    .map(entry => ({
+      params: { slug: entry.slug },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const locale = 'de';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: entry.data.title,
+  description: entry.data.description,
+  url: `${BASE_URL}/local-guide/attractions/${entry.slug}/`,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: entry.data.coordinates.lat,
+    longitude: entry.data.coordinates.lng,
+  },
+  ...(entry.data.website ? { sameAs: entry.data.website } : {}),
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Sehenswürdigkeit nahe Appartement Oachkatzl`}
+  description={entry.data.description}
+  locale={locale}
+  canonicalPath={`/local-guide/attractions/${entry.slug}/`}
+  schema={schema}
+>
+  <!-- Header -->
+  <div class="pt-28 pb-12 px-6" style="background: #1C2B1E;">
+    <div class="max-w-4xl mx-auto">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { label: 'Lokaler Guide', path: '/local-guide/' },
+          { label: 'Sehenswürdigkeiten' },
+          { label: entry.data.title },
+        ]}
+      />
+      <div class="flex items-start justify-between mt-4 gap-4">
+        <div>
+          <span class="inline-block text-xs font-sans font-medium text-stone uppercase tracking-wider mb-3">
+            Sehenswürdigkeit
+          </span>
+          <h1 class="font-serif text-white" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.1;">
+            {entry.data.title}
+          </h1>
+        </div>
+        <div class="flex-shrink-0 text-right">
+          <p class="text-white/40 font-sans text-xs uppercase tracking-wider">Entfernung</p>
+          <p class="text-white font-serif text-xl mt-1">{entry.data.distanceFromApartment}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-padding bg-offwhite">
+    <div class="max-w-4xl mx-auto">
+      <!-- AEO Snapshot -->
+      <div class="mb-10 p-6 rounded-xl" style="background: rgba(184,212,227,0.2); border-left: 3px solid #B8D4E3;">
+        <p class="font-serif text-forest text-lg font-light leading-relaxed">
+          {entry.data.aeoSnapshot}
+        </p>
+      </div>
+
+      <!-- Insider Tip -->
+      <div class="mb-10 p-6 rounded-xl" style="background: rgba(201,168,76,0.1); border-left: 3px solid #C9A84C;">
+        <p class="font-sans text-xs font-semibold text-gold uppercase tracking-wider mb-2">
+          Insider-Tipp von Ihrem Gastgeber
+        </p>
+        <p class="font-sans text-forest/80 text-sm leading-relaxed">
+          {entry.data.insiderTip}
+        </p>
+      </div>
+
+      <!-- Website link -->
+      {entry.data.website && (
+        <div class="mb-8">
+          <a
+            href={entry.data.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-sans text-sm text-stone hover:text-forest transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Offizielle Website
+          </a>
+        </div>
+      )}
+
+      <!-- Main content -->
+      <article class="prose prose-lg max-w-none font-sans text-forest/80 leading-relaxed">
+        <Content />
+      </article>
+
+      <!-- Opening hours -->
+      {entry.data.openingHours && (
+        <div class="mt-8 p-6 rounded-xl border border-stone/20">
+          <h3 class="font-sans font-semibold text-forest text-sm uppercase tracking-wider mb-4">Öffnungszeiten</h3>
+          <div class="space-y-2 font-sans text-sm text-forest/70">
+            {Object.entries(entry.data.openingHours).filter(([, h]) => h).slice(0, 1).map(([, hours]) => (
+              <p>{hours as string}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Navigation -->
+      <div class="mt-12 flex flex-col sm:flex-row gap-4 items-center">
+        <a
+          href={localePath(locale, '/local-guide/')}
+          class="font-sans text-sm text-stone hover:text-forest transition-colors flex items-center gap-2"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Zurück zum Lokalen Guide
+        </a>
+        <a
+          href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-forest font-sans text-sm font-semibold hover:bg-gold/90 transition-colors"
+        >
+          Jetzt im Appartement Oachkatzl buchen
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <BookingCTA locale={locale} />
+</BaseLayout>

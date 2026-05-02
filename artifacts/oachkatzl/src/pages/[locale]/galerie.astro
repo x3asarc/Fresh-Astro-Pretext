@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GallerySection from '../../components/sections/GallerySection.astro';
+import BookingCTA from '../../components/sections/BookingCTA.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import type { Locale } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'en' } },
+    { params: { locale: 'fr' } },
+    { params: { locale: 'cs' } },
+    { params: { locale: 'it' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+const gallerySlugs: Record<string, string> = { en: 'gallery', fr: 'galerie', cs: 'galerie', it: 'galleria' };
+const titles: Record<string, string> = {
+  en: 'Gallery — All Photos of Appartement Oachkatzl',
+  fr: 'Galerie — Toutes les photos de l\'Appartement Oachkatzl',
+  cs: 'Galerie — Všechny fotografie Appartement Oachkatzl',
+  it: 'Galleria — Tutte le foto dell\'Appartement Oachkatzl',
+};
+---
+
+<BaseLayout
+  title={titles[locale]}
+  description={t(locale, 'gallery.subtitle')}
+  locale={locale}
+  canonicalPath={`/${gallerySlugs[locale]}`}
+>
+  <div class="pt-28 pb-8 px-6" style="background: #1C2B1E;">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs locale={locale} items={[{ label: t(locale, 'nav.gallery') }]} />
+      <h1 class="font-serif text-white mt-2" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">
+        {t(locale, 'gallery.title')}
+      </h1>
+    </div>
+  </div>
+  <GallerySection locale={locale} preview={false} />
+  <BookingCTA locale={locale} />
+</BaseLayout>

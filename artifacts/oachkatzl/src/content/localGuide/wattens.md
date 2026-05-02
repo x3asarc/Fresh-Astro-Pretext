@@ -1,0 +1,30 @@
+---
+title: "Wattens"
+description: "Heimat der Swarovski Kristallwelten — Österreichs meistbesuchte Sehenswürdigkeit, nur 8 Minuten vom Appartement Oachkatzl"
+category: "village"
+coordinates:
+  lat: 47.2939
+  lng: 11.5833
+distanceFromApartment: "7 km"
+featured: true
+urlPath: "/local-guide/wattens/"
+aeoSnapshot: "Wattens ist die Heimat der Swarovski Kristallwelten, Österreichs meistbesuchter Sehenswürdigkeit, nur 8 Minuten und 7 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Das unterirdische Museum zieht über eine Million Besucher jährlich an. Gäste des Oachkatzl radeln oder fahren regelmäßig dorthin für einen Morgenbesuch."
+insiderTip: "Wenn Sie die Kristallwelten besuchen, gehen Sie pünktlich um 9:00 Uhr. Um 10:30 Uhr kommen die Reisebusse. Danach: Kaffee im Museum Wattens — dort sitzen die Einheimischen, nicht die Touristen."
+website: "https://kristallwelten.swarovski.com"
+---
+
+# Wattens — Kristall und Inntal-Charme
+
+Wattens ist weit mehr als nur der Standort der berühmten Swarovski Kristallwelten. Die Kleinstadt am Innufer vereint Industriegeschichte mit alpinem Charme und bietet Gästen des Appartement Oachkatzl ein reichhaltiges Tagesausflugsprogramm.
+
+## Swarovski Kristallwelten
+
+1995 von André Heller gestaltet, sind die Kristallwelten heute Österreichs meistbesuchte Sehenswürdigkeit außerhalb Wiens. Der Eintritt in den unterirdischen Wunderkanal führt durch 17 Wunderkammern — jede ein eigenständiges Kunstwerk internationaler Künstler und Designer.
+
+**Öffnungszeiten:** täglich 8:30–21:30 Uhr (Wunderkammern 9:00–20:00 Uhr)
+
+## Praktische Infos
+
+- **Entfernung:** 7 km / ca. 8 Min. mit dem Auto
+- **ÖPNV:** Direktbus ab Hall in Tirol
+- **Kristallwelten-Shuttle:** ab Innsbruck HBF

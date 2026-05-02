@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ExperienceSection from '../components/sections/ExperienceSection.astro';
+import AmenitiesSection from '../components/sections/AmenitiesSection.astro';
+import GallerySection from '../components/sections/GallerySection.astro';
+import ReviewsSection from '../components/sections/ReviewsSection.astro';
+import LocationSection from '../components/sections/LocationSection.astro';
+import LocalGuideTeaser from '../components/sections/LocalGuideTeaser.astro';
+import BookingCTA from '../components/sections/BookingCTA.astro';
+import FAQSection from '../components/sections/FAQSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+
+const locale = 'de';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VacationRental',
+    name: 'Appartement Oachkatzl',
+    description: 'Außergewöhnliches Ferienapartment in Grossvolderberg, Tirol. 54 m², 2 Schlafzimmer, 4 Gäste, bewertung 9.7/10.',
+    url: 'https://oachkatzl.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Grubertalstraße 16',
+      addressLocality: 'Grossvolderberg',
+      postalCode: '6111',
+      addressCountry: 'AT',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 47.3167,
+      longitude: 11.5667,
+    },
+    numberOfRooms: 2,
+    floorSize: { '@type': 'QuantitativeValue', value: 54, unitCode: 'MTK' },
+    occupancy: { '@type': 'QuantitativeValue', maxValue: 4 },
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: 'Free WiFi', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Free parking', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Kitchen', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Terrace', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Garden', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'BBQ', value: true },
+    ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '9.7',
+      bestRating: '10',
+      reviewCount: '35',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Appartement Oachkatzl',
+    url: 'https://oachkatzl.com',
+    telephone: '',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Grubertalstraße 16',
+      addressLocality: 'Grossvolderberg',
+      postalCode: '6111',
+      addressCountry: 'AT',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 47.3167,
+      longitude: 11.5667,
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '9.7',
+      bestRating: '10',
+      reviewCount: '35',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Appartement Oachkatzl — Ferienwohnung in Grossvolderberg, Tirol"
+  description="Außergewöhnliches Ferienapartment in den Tiroler Alpen. 54 m², 2 Schlafzimmer, max 4 Gäste. Bewertung 9.7/10, WLAN 10/10. Swarovski Kristallwelten 8 Min., Hall in Tirol 12 Min."
+  locale={locale}
+  canonicalPath="/"
+  schema={schema}
+>
+  <HeroSection locale={locale} />
+  <ExperienceSection locale={locale} />
+  <AmenitiesSection locale={locale} />
+  <GallerySection locale={locale} preview={true} />
+  <ReviewsSection locale={locale} />
+  <LocationSection locale={locale} />
+  <LocalGuideTeaser locale={locale} />
+  <BookingCTA locale={locale} />
+  <FAQSection locale={locale} />
+  <ContactSection locale={locale} />
+</BaseLayout>

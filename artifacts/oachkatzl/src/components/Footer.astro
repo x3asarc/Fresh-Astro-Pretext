@@ -1,0 +1,88 @@
+---
+import type { Locale } from '../lib/i18n';
+import { t, localePath } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<footer style="background: #141f15; color: rgba(255,255,255,0.6);" class="py-12 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-3 gap-8 mb-10">
+      <!-- Brand -->
+      <div>
+        <p class="font-serif text-white text-xl font-light mb-2">Appartement Oachkatzl</p>
+        <p class="font-sans text-xs leading-relaxed" style="color: rgba(255,255,255,0.4);">
+          Grubertalstraße 16<br>
+          6111 Grossvolderberg<br>
+          Tirol, Österreich
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <p class="font-sans text-white text-xs uppercase tracking-wider mb-4">Navigation</p>
+        <ul class="space-y-2">
+          {[
+            { label: t(locale, 'nav.home'), path: '/' },
+            { label: t(locale, 'nav.gallery'), path: '/galerie' },
+            { label: t(locale, 'nav.guide'), path: '/local-guide/' },
+          ].map(link => (
+            <li>
+              <a
+                href={localePath(locale, link.path)}
+                class="font-sans text-sm hover:text-white transition-colors"
+                style="color: rgba(255,255,255,0.5);"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-sans text-sm text-gold hover:text-gold/80 transition-colors"
+            >
+              {t(locale, 'nav.book')} →
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="font-sans text-white text-xs uppercase tracking-wider mb-4">Kontakt</p>
+        <p class="font-sans text-sm" style="color: rgba(255,255,255,0.5);">
+          Anfragen über Booking.com<br>oder direkt per E-Mail
+        </p>
+        <div class="mt-4">
+          <span class="inline-flex items-center gap-1.5 font-sans text-xs" style="color: rgba(255,255,255,0.3);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            47.3167° N, 11.5667° E
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3" style="border-color: rgba(255,255,255,0.08);">
+      <p class="font-sans text-xs" style="color: rgba(255,255,255,0.25);">
+        © {new Date().getFullYear()} Appartement Oachkatzl · {t(locale, 'footer.rights')}
+      </p>
+      <div class="flex gap-4">
+        {[
+          { label: t(locale, 'footer.imprint'), path: '#' },
+          { label: t(locale, 'footer.privacy'), path: '#' },
+        ].map(link => (
+          <a href={link.path} class="font-sans text-xs hover:text-white transition-colors" style="color: rgba(255,255,255,0.3);">
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

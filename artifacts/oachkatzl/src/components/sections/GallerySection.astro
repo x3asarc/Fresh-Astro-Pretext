@@ -1,0 +1,165 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t, localePath } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  preview?: boolean;
+}
+const { locale, preview = true } = Astro.props;
+
+// Preview shows 6 images; full gallery shows all
+const totalImages = 43;
+const displayCount = preview ? 6 : totalImages;
+
+// Build image paths — user's actual gallery images
+const images = Array.from({ length: displayCount }, (_, i) => ({
+  src: `/images/gallery/img-${String(i + 1).padStart(2, '0')}.jpg`,
+  alt: `Appartement Oachkatzl — Foto ${i + 1}`,
+}));
+
+// Fallback colors for when real photos aren't yet loaded
+const fallbackColors = [
+  '#1C2B1E', '#A89070', '#B8D4E3', '#2C4030', '#C9A84C', '#3D5A42',
+  '#F0EDE8', '#1C2B1E', '#A89070', '#B8D4E3',
+];
+---
+
+<section id="galerie-preview" class="section-padding bg-offwhite">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-end justify-between mb-10 fade-in">
+      <div>
+        <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">Galerie</p>
+        <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+          {t(locale, 'gallery.title')}
+        </h2>
+        <div class="mt-4 w-12 h-0.5 bg-gold"></div>
+      </div>
+      {preview && (
+        <a
+          href={localePath(locale, '/galerie')}
+          class="hidden sm:inline-flex items-center gap-2 text-stone hover:text-forest font-sans text-sm font-medium transition-colors border-b border-stone/40 hover:border-forest pb-0.5"
+        >
+          {t(locale, 'gallery.cta')}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      )}
+    </div>
+
+    <p class="text-stone/70 font-sans text-sm mb-8 fade-in">{t(locale, 'gallery.subtitle')}</p>
+
+    <!-- Masonry grid -->
+    <div class="masonry fade-in">
+      {images.map((img, i) => (
+        <div
+          class="masonry-item cursor-pointer overflow-hidden rounded-lg group"
+          onclick={`openLightbox(${i})`}
+        >
+          <div
+            class="w-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105"
+            style={`
+              background-color: ${fallbackColors[i % fallbackColors.length]};
+              background-image: url('${img.src}');
+              padding-top: ${i % 3 === 0 ? '75%' : i % 3 === 1 ? '110%' : '60%'};
+            `}
+            role="img"
+            aria-label={img.alt}
+          ></div>
+        </div>
+      ))}
+    </div>
+
+    {preview && (
+      <div class="text-center mt-10 fade-in">
+        <a
+          href={localePath(locale, '/galerie')}
+          class="inline-flex items-center gap-2 px-8 py-4 border border-forest/30 rounded-full font-sans text-sm font-medium text-forest hover:bg-forest hover:text-offwhite transition-all duration-200"
+        >
+          {t(locale, 'gallery.cta')} (43 Fotos)
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvorschau">
+  <div class="relative w-full h-full flex items-center justify-center p-4">
+    <button
+      onclick="closeLightbox()"
+      class="absolute top-4 right-4 text-white/70 hover:text-white z-10 p-2"
+      aria-label="Schließen"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button
+      onclick="prevImage()"
+      class="absolute left-4 text-white/70 hover:text-white p-2"
+      aria-label="Vorheriges Bild"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg" />
+    <button
+      onclick="nextImage()"
+      class="absolute right-4 text-white/70 hover:text-white p-2"
+      aria-label="Nächstes Bild"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-sm font-sans"></div>
+  </div>
+</div>
+
+<script define:vars={{ images, totalImages: images.length }}>
+  let currentIndex = 0;
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCounter = document.getElementById('lightbox-counter');
+
+  function updateLightbox() {
+    if (lbImg) {
+      lbImg.src = images[currentIndex].src;
+      lbImg.alt = images[currentIndex].alt;
+    }
+    if (lbCounter) {
+      lbCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
+    }
+  }
+
+  window.openLightbox = function(index) {
+    currentIndex = index;
+    updateLightbox();
+    lb?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeLightbox = function() {
+    lb?.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  window.prevImage = function() {
+    currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+    updateLightbox();
+  };
+
+  window.nextImage = function() {
+    currentIndex = (currentIndex + 1) % totalImages;
+    updateLightbox();
+  };
+
+  // Close on overlay click
+  lb?.addEventListener('click', (e) => {
+    if (e.target === lb) window.closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!lb?.classList.contains('open')) return;
+    if (e.key === 'Escape') window.closeLightbox();
+    if (e.key === 'ArrowLeft') window.prevImage();
+    if (e.key === 'ArrowRight') window.nextImage();
+  });
+</script>

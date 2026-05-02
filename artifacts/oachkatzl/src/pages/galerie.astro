@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GallerySection from '../components/sections/GallerySection.astro';
+import BookingCTA from '../components/sections/BookingCTA.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+
+const locale = 'de';
+---
+
+<BaseLayout
+  title="Galerie — Alle Fotos des Appartement Oachkatzl"
+  description="43 echte Fotos des Appartement Oachkatzl in Grossvolderberg, Tirol. Schlafzimmer, Wohnbereich, Küche, Terrasse, Balkon, Garten und Bergblick."
+  locale={locale}
+  canonicalPath="/galerie"
+>
+  <!-- Hero bar -->
+  <div class="pt-28 pb-8 px-6" style="background: #1C2B1E;">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs
+        locale={locale}
+        items={[{ label: 'Galerie' }]}
+      />
+      <h1 class="font-serif text-white mt-2" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">
+        Alle 43 Fotos
+      </h1>
+      <p class="text-white/50 font-sans text-sm mt-2">Keine Stockfotos. Keine Filter. Echte Bilder.</p>
+    </div>
+  </div>
+
+  <GallerySection locale={locale} preview={false} />
+  <BookingCTA locale={locale} />
+</BaseLayout>

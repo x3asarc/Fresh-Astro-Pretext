@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  image?: string;
+  locale?: string;
+}
+
+const { title, description, canonicalUrl, image = '/images/og-image.jpg', locale = 'de' } = Astro.props;
+const fullTitle = title.includes('Oachkatzl') ? title : `${title} — Appartement Oachkatzl`;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={image} />
+<meta property="og:locale" content={locale === 'de' ? 'de_AT' : locale} />
+<meta property="og:site_name" content="Appartement Oachkatzl" />
+
+<!-- Twitter/X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<!-- Additional SEO -->
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Appartement Oachkatzl" />

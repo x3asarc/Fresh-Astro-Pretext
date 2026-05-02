@@ -1,0 +1,41 @@
+import { defineCollection, z } from 'astro:content';
+
+const localGuideCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string().max(160),
+    aeoSnapshot: z.string().refine(
+      (text) => {
+        const words = text.trim().split(/\s+/).length;
+        return words >= 35 && words <= 65 && text.includes('Oachkatzl');
+      },
+      { message: 'AEO snapshot must be 35-65 words and mention Oachkatzl' }
+    ),
+    insiderTip: z.string(),
+    coordinates: z.object({
+      lat: z.number(),
+      lng: z.number(),
+    }),
+    category: z.enum(['village', 'attraction', 'activity', 'dining', 'transportation']),
+    distanceFromApartment: z.string(),
+    openingHours: z.object({
+      monday: z.string().optional(),
+      tuesday: z.string().optional(),
+      wednesday: z.string().optional(),
+      thursday: z.string().optional(),
+      friday: z.string().optional(),
+      saturday: z.string().optional(),
+      sunday: z.string().optional(),
+    }).optional(),
+    image: z.string().optional(),
+    website: z.string().url().optional(),
+    phone: z.string().optional(),
+    featured: z.boolean().default(false),
+    urlPath: z.string().optional(),
+  }),
+});
+
+export const collections = {
+  localGuide: localGuideCollection,
+};

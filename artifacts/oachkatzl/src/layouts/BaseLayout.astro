@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import StickyHeader from '../components/navigation/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import MetaTags from '../components/seo/MetaTags.astro';
+import type { Locale } from '../lib/i18n';
+import { LOCALES, BASE_URL } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  canonicalPath?: string;
+  image?: string;
+  schema?: object | object[];
+}
+
+const {
+  title,
+  description,
+  locale = 'de',
+  canonicalPath = '/',
+  image = '/images/og-image.jpg',
+  schema,
+} = Astro.props;
+
+const canonicalUrl = locale === 'de'
+  ? `${BASE_URL}${canonicalPath}`
+  : `${BASE_URL}/${locale}${canonicalPath}`;
+
+const otherLocaleHrefs = LOCALES.map(l => ({
+  locale: l.code,
+  hreflang: l.hreflang,
+  href: l.code === 'de' ? `${BASE_URL}${canonicalPath}` : `${BASE_URL}/${l.code}${canonicalPath}`,
+}));
+---
+
+<!DOCTYPE html>
+<html lang={locale === 'de' ? 'de-AT' : locale} class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1C2B1E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.booking.com" />
+
+  <MetaTags
+    title={title}
+    description={description}
+    canonicalUrl={canonicalUrl}
+    image={image}
+    locale={locale}
+  />
+
+  {otherLocaleHrefs.map(l => (
+    <link rel="alternate" hreflang={l.hreflang} href={l.href} />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={`${BASE_URL}${canonicalPath}`} />
+
+  {schema && (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  )}
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="bg-offwhite text-forest antialiased">
+  <StickyHeader locale={locale} currentPath={canonicalPath} />
+
+  <main>
+    <slot />
+  </main>
+
+  <Footer locale={locale} />
+
+  <script>
+    // Scroll-triggered fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Header scroll effect
+    const header = document.getElementById('main-header');
+    if (header) {
+      let lastScroll = 0;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > 60) {
+          header.classList.add('header-scrolled');
+        } else {
+          header.classList.remove('header-scrolled');
+        }
+        lastScroll = y;
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>

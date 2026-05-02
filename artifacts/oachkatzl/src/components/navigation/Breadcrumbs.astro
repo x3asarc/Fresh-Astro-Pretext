@@ -1,0 +1,48 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t, localePath, BASE_URL } from '../../lib/i18n';
+
+interface BreadcrumbItem {
+  label: string;
+  path?: string;
+}
+
+interface Props {
+  locale: Locale;
+  items: BreadcrumbItem[];
+}
+
+const { locale, items } = Astro.props;
+
+const allItems = [
+  { label: t(locale, 'breadcrumb.home'), path: '/' },
+  ...items,
+];
+
+// BreadcrumbList schema
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: allItems.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    item: item.path ? `${BASE_URL}${localePath(locale, item.path)}` : undefined,
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<nav class="breadcrumb flex items-center flex-wrap gap-0.5 text-sm py-4" aria-label="Breadcrumb">
+  {allItems.map((item, i) => (
+    <span class="flex items-center">
+      {i > 0 && <span class="breadcrumb-sep" aria-hidden="true">›</span>}
+      {item.path && i < allItems.length - 1 ? (
+        <a href={localePath(locale, item.path)}>{item.label}</a>
+      ) : (
+        <span class="text-forest text-sm font-medium">{item.label}</span>
+      )}
+    </span>
+  ))}
+</nav>

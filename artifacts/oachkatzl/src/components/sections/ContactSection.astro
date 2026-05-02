@@ -1,0 +1,148 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section id="kontakt" class="section-padding" style="background: #F0EDE8;">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-10 fade-in">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">Kontakt</p>
+      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        {t(locale, 'contact.title')}
+      </h2>
+      <p class="text-stone font-sans text-sm mt-3">{t(locale, 'contact.subtitle')}</p>
+      <div class="mt-4 w-12 h-0.5 bg-gold mx-auto"></div>
+    </div>
+
+    <form id="contact-form" class="space-y-4 fade-in" novalidate>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+            {t(locale, 'contact.name')}
+          </label>
+          <input
+            type="text"
+            name="name"
+            required
+            class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest placeholder-stone/50 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
+            placeholder="Max Mustermann"
+          />
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+            {t(locale, 'contact.email')}
+          </label>
+          <input
+            type="email"
+            name="email"
+            required
+            class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest placeholder-stone/50 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
+            placeholder="max@beispiel.de"
+          />
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+            {t(locale, 'contact.arrival')}
+          </label>
+          <input
+            type="date"
+            name="arrival"
+            class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
+          />
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+            {t(locale, 'contact.departure')}
+          </label>
+          <input
+            type="date"
+            name="departure"
+            class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
+          />
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+            {t(locale, 'contact.guests')}
+          </label>
+          <select
+            name="guests"
+            class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
+          >
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-sans text-xs font-medium text-forest/70 uppercase tracking-wider mb-1.5">
+          {t(locale, 'contact.message')}
+        </label>
+        <textarea
+          name="message"
+          rows="4"
+          required
+          class="w-full px-4 py-3 rounded-lg border border-stone/30 bg-white font-sans text-sm text-forest placeholder-stone/50 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors resize-none"
+          placeholder="Ihre Nachricht…"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        id="submit-btn"
+        class="w-full py-4 px-8 rounded-full bg-forest text-offwhite font-sans font-semibold text-base hover:bg-forest/90 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+      >
+        {t(locale, 'contact.send')}
+      </button>
+
+      <div id="form-success" class="hidden text-center py-4 px-6 rounded-xl bg-gold/10 border border-gold/20 text-forest font-sans text-sm">
+        {t(locale, 'contact.success')}
+      </div>
+      <div id="form-error" class="hidden text-center py-4 px-6 rounded-xl bg-red-50 border border-red-200 text-red-700 font-sans text-sm">
+        {t(locale, 'contact.error')}
+      </div>
+    </form>
+  </div>
+</section>
+
+<script define:vars={{
+  sendingText: t(locale, 'contact.sending'),
+  sendText: t(locale, 'contact.send'),
+}}>
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('submit-btn');
+  const success = document.getElementById('form-success');
+  const error = document.getElementById('form-error');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    btn.textContent = sendingText;
+    btn.setAttribute('disabled', 'true');
+    success?.classList.add('hidden');
+    error?.classList.add('hidden');
+
+    // EmailJS integration placeholder — configure with your EmailJS service ID
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    // For now, show success (wire up EmailJS with service ID)
+    success?.classList.remove('hidden');
+    form.reset();
+    btn.textContent = sendText;
+    btn.removeAttribute('disabled');
+  });
+</script>

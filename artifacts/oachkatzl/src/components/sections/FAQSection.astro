@@ -1,0 +1,72 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const faqs = [
+  { q: 'faq.checkin.q', a: 'faq.checkin.a' },
+  { q: 'faq.guests.q', a: 'faq.guests.a' },
+  { q: 'faq.wifi.q', a: 'faq.wifi.a' },
+  { q: 'faq.parking.q', a: 'faq.parking.a' },
+  { q: 'faq.pets.q', a: 'faq.pets.a' },
+];
+
+// FAQ schema.org
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: t(locale, faq.q),
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: t(locale, faq.a),
+    },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<section id="faq" class="section-padding bg-offwhite">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 fade-in">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">FAQ</p>
+      <h2 class="font-serif text-forest" style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 300; line-height: 1.2;">
+        {t(locale, 'faq.title')}
+      </h2>
+      <div class="mt-4 w-12 h-0.5 bg-gold mx-auto"></div>
+    </div>
+
+    <div class="space-y-2 fade-in">
+      {faqs.map((faq, i) => (
+        <details class="group rounded-xl border border-stone/20 overflow-hidden" open={i === 0}>
+          <summary class="flex items-center justify-between cursor-pointer px-6 py-5 font-sans font-medium text-forest hover:bg-stone/5 transition-colors list-none">
+            <span>{t(locale, faq.q)}</span>
+            <svg
+              class="flex-shrink-0 text-stone transition-transform duration-200 group-open:rotate-180"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <div class="px-6 pb-5 pt-1 font-sans text-forest/70 text-sm leading-relaxed border-t border-stone/10">
+            {t(locale, faq.a)}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

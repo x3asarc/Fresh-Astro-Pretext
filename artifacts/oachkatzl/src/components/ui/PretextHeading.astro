@@ -1,0 +1,31 @@
+---
+import { typeset } from '../../lib/pretext-wrapper';
+
+interface Props {
+  level?: 1 | 2 | 3 | 4;
+  text: string;
+  maxWidth?: number;
+  fontSize?: number;
+  class?: string;
+}
+
+const {
+  level = 2,
+  text,
+  maxWidth = 720,
+  fontSize = 32,
+  class: className = '',
+} = Astro.props;
+
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
+const { html } = typeset(text, maxWidth, fontSize);
+---
+
+<Tag class={`font-serif pretext-heading ${className}`} set:html={html} />
+
+<style>
+  .pretext-heading :global(.pretext-line) {
+    display: block;
+    line-height: inherit;
+  }
+</style>

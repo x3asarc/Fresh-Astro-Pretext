@@ -1,0 +1,77 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const pillars = [
+  {
+    titleKey: 'experience.silence',
+    textKey: 'experience.silence.text',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+  },
+  {
+    titleKey: 'experience.space',
+    textKey: 'experience.space.text',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  },
+  {
+    titleKey: 'experience.mountain',
+    textKey: 'experience.mountain.text',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 20 21 20 12 4 3 20"/><polyline points="3 20 12 10 21 20"/></svg>`,
+  },
+];
+---
+
+<section id="erlebnis" class="section-padding bg-offwhite">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="mb-16 fade-in">
+      <p class="text-stone font-sans text-xs tracking-[0.3em] uppercase mb-3">
+        {t(locale, 'experience.title')}
+      </p>
+      <h2 class="font-serif text-forest" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15;">
+        Was Sie hier erwartet
+      </h2>
+      <div class="mt-4 w-12 h-0.5 bg-gold"></div>
+    </div>
+
+    <!-- Pillars grid -->
+    <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+      {pillars.map((pillar, i) => (
+        <div class="fade-in" style={`animation-delay: ${i * 0.12}s`}>
+          <div class="text-stone mb-5" set:html={pillar.icon} />
+          <h3 class="font-serif text-forest text-2xl font-light mb-4">
+            {t(locale, pillar.titleKey)}
+          </h3>
+          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]">
+            {t(locale, pillar.textKey)}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Property stats bar -->
+    <div class="mt-16 pt-10 border-t border-stone/20 grid grid-cols-2 sm:grid-cols-4 gap-6 fade-in">
+      <div class="text-center">
+        <p class="font-serif text-forest text-4xl font-light">54</p>
+        <p class="font-sans text-stone text-sm mt-1">m² Wohnfläche</p>
+      </div>
+      <div class="text-center">
+        <p class="font-serif text-forest text-4xl font-light">4</p>
+        <p class="font-sans text-stone text-sm mt-1">Gäste max.</p>
+      </div>
+      <div class="text-center">
+        <p class="font-serif text-forest text-4xl font-light">9.7</p>
+        <p class="font-sans text-stone text-sm mt-1">Bewertung</p>
+      </div>
+      <div class="text-center">
+        <p class="font-serif text-forest text-4xl font-light">35</p>
+        <p class="font-sans text-stone text-sm mt-1">Bewertungen</p>
+      </div>
+    </div>
+  </div>
+</section>
