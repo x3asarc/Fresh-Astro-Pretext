@@ -5,6 +5,12 @@ const localGuideCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().max(160),
+    showEvents: z.boolean().optional(),
+    externalLinks: z.array(z.object({
+      label: z.string(),
+      url: z.string().url(),
+      description: z.string().optional(),
+    })).optional(),
     aeoSnapshot: z.string().refine(
       (text) => {
         const words = text.trim().split(/\s+/).length;

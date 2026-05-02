@@ -47,9 +47,19 @@ Astro SSG vacation rental site for Appartement Oachkatzl, Grossvolderberg, Tirol
 - `localizedEntry(data, locale)` — returns localized `title`/`description` from frontmatter
 
 ### Local Guide Content
-- 15 entries in `src/content/localGuide/*.md`
+- 21 entries in `src/content/localGuide/*.md`
 - Categories: `village`, `attraction`, `activity`, `dining`, `transportation`
-- Each entry has: title, description, category, coordinates, distanceFromApartment, urlPath, **image** (Unsplash), title_en/fr/cs/it, description_en/fr/cs/it, aeoSnapshot, insiderTip, website?, openingHours?
+- Each entry has: title, description, category, coordinates, distanceFromApartment, urlPath, **image**, title_en/fr/cs/it, description_en/fr/cs/it, aeoSnapshot, insiderTip, website?, openingHours?, showEvents? (boolean), externalLinks? (array of {label, url, description})
+
+**Hall in Tirol cluster (7 entries):**
+- `hall-in-tirol.md` — village hub, full medieval history 1232→1809, showEvents:true, 5 externalLinks
+- `hall-in-tirol-altstadt.md` — attraction, Gasslnetz guide, Innenhöfe, city wall
+- `hall-muenzturm.md` — attraction, Münzmuseum, Guldiner 1486, Walzenprägemaschine history
+- `hall-stadtplatz.md` — attraction, Rathaus, Magdalenenbrunnen, Wochenmarkt, Advent
+- `hall-st-nikolaus.md` — attraction, Gothic hall church, Waldauf Reliquiar
+- `hall-stadtmuseum.md` — attraction, 7 centuries of history, salt+mint exhibits
+- `hall-hikes.md` — activity, 4 routes (Innuferweg, Halltal, Bettelwurfhütte, Heiligkreuz), GPX links
+- `hall-restaurants.md` — dining, Wirtshausküche guide, café culture, Wochenmarkt
 - **Routing by category**:
   - village/dining/transportation → `/local-guide/[slug]/`
   - attraction → `/local-guide/attractions/[slug]/`
@@ -74,7 +84,18 @@ Astro SSG vacation rental site for Appartement Oachkatzl, Grossvolderberg, Tirol
 
 ### i18n Keys (all 5 locales)
 All keys in `src/i18n/{de,en,fr,cs,it}.json`. Key namespaces:
-`nav.*`, `hero.*`, `experience.*`, `stats.*`, `amenities.*`, `gallery.*`, `reviews.*`, `location.*`, `guide.*`, `booking.*`, `faq.*`, `contact.*`, `footer.*`, `breadcrumb.*`, `impressum.*`, `privacy.*`, `404.*`
+`nav.*`, `hero.*`, `experience.*`, `stats.*`, `amenities.*`, `gallery.*`, `reviews.*`, `location.*`, `guide.*` (incl. `guide.external.title`, `guide.external.subtitle`), `booking.*`, `faq.*`, `contact.*`, `footer.*`, `breadcrumb.*`, `impressum.*`, `privacy.*`, `404.*`
+
+### Guide Page Templates (all updated with full feature set)
+All 5 route templates now render: AEO snapshot, insider tip, official website CTA button, `<Content />` prose body (with full Tailwind prose styling), EventsWidget (when `showEvents: true`), external links grid (when `externalLinks` present), opening hours.
+- `src/pages/local-guide/[slug].astro` — DE village/dining/transportation
+- `src/pages/[locale]/local-guide/[slug].astro` — locale village/dining/transportation (now has Content rendering)
+- `src/pages/local-guide/attractions/[slug].astro` — DE attraction
+- `src/pages/[locale]/local-guide/attractions/[slug].astro` — locale attraction (now has Content rendering)
+- `src/pages/local-guide/activities/[slug].astro` — DE activity
+
+### EventsWidget
+`src/components/guide/EventsWidget.astro` — 8 recurring annual Hall in Tirol events with client-side JS date highlighting (active/upcoming). Shown when entry `showEvents: true`.
 
 ### Design Tokens (Tailwind)
 - `forest` = #1C2B1E (dark green)

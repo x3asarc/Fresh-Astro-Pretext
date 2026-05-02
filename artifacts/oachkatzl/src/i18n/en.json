@@ -113,5 +113,7 @@
   "privacy.title": "Privacy Policy",
   "404.title": "Page Not Found",
   "404.subtitle": "This page does not exist.",
-  "404.cta": "Go to Homepage"
+  "404.cta": "Go to Homepage",
+  "guide.external.title": "Useful Links",
+  "guide.external.subtitle": "External resources — all open in a new tab"
 }

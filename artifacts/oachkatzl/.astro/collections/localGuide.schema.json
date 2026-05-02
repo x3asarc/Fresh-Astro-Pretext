@@ -11,6 +11,32 @@
           "type": "string",
           "maxLength": 160
         },
+        "showEvents": {
+          "type": "boolean"
+        },
+        "externalLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
         "aeoSnapshot": {
           "type": "string"
         },

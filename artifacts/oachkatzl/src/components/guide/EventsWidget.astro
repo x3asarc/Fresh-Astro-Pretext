@@ -1,0 +1,269 @@
+---
+interface Props {
+  locale?: string;
+}
+const { locale = 'de' } = Astro.props;
+
+const labels: Record<string, Record<string, string>> = {
+  de: {
+    title: 'Veranstaltungen in Hall in Tirol',
+    subtitle: 'Wiederkehrende Feste & Märkte — stets lohnenswert',
+    upcoming: 'Demnächst',
+    past: 'Vergangen',
+    months: 'Monate',
+    liveFeed: 'Alle Veranstaltungen auf hall-wattens.at',
+    typical: 'Typisch',
+  },
+  en: {
+    title: 'Events in Hall in Tirol',
+    subtitle: 'Recurring festivals & markets — always worth a visit',
+    upcoming: 'Upcoming',
+    past: 'Past',
+    months: 'months',
+    liveFeed: 'All events on hall-wattens.at',
+    typical: 'Typically',
+  },
+  fr: {
+    title: 'Événements à Hall in Tirol',
+    subtitle: 'Fêtes et marchés récurrents — toujours à ne pas manquer',
+    upcoming: 'À venir',
+    past: 'Passé',
+    months: 'mois',
+    liveFeed: 'Tous les événements sur hall-wattens.at',
+    typical: 'Typiquement',
+  },
+  cs: {
+    title: 'Akce v Hall in Tirol',
+    subtitle: 'Pravidelné festivaly a trhy — vždy stojí za návštěvu',
+    upcoming: 'Nadcházející',
+    past: 'Proběhlé',
+    months: 'měsíce',
+    liveFeed: 'Všechny akce na hall-wattens.at',
+    typical: 'Typicky',
+  },
+  it: {
+    title: 'Eventi a Hall in Tirol',
+    subtitle: 'Feste e mercati ricorrenti — sempre da non perdere',
+    upcoming: 'In arrivo',
+    past: 'Passato',
+    months: 'mesi',
+    liveFeed: 'Tutti gli eventi su hall-wattens.at',
+    typical: 'Tipicamente',
+  },
+};
+
+const l = labels[locale] ?? labels['de'];
+
+const events = [
+  {
+    id: 'fasching',
+    month: 2,
+    day: 1,
+    endMonth: 2,
+    endDay: 28,
+    title: { de: 'Haller Faschingsumzug', en: 'Hall Carnival Parade', fr: 'Carnaval de Hall', cs: 'Hallský karneval', it: 'Carnevale di Hall' },
+    desc: { de: 'Farbenfroher Faschingsumzug durch die Altstadt — einer der traditionsreichsten Tirols.', en: 'Colourful carnival procession through the old town — one of Tyrol\'s most traditional.', fr: 'Défilé de carnaval coloré à travers la vieille ville.', cs: 'Barevný masopustní průvod historickým centrem.', it: 'Colorata sfilata di carnevale nel centro storico.' },
+    icon: '🎭',
+    typical: 'Februar',
+    link: 'https://www.hall-wattens.at/veranstaltungen.html',
+  },
+  {
+    id: 'ostern',
+    month: 3,
+    day: 15,
+    endMonth: 4,
+    endDay: 25,
+    title: { de: 'Karfreitagsprozession', en: 'Good Friday Procession', fr: 'Procession du Vendredi Saint', cs: 'Velkopateční procesí', it: 'Processione del Venerdì Santo' },
+    desc: { de: 'Seit Jahrhunderten ziehen Gläubige in feierlicher Prozession durch die mittelalterliche Altstadt — beeindruckend still und würdevoll.', en: 'For centuries, believers have processed through the medieval old town in solemn silence.', fr: 'Depuis des siècles, les fidèles défilent en procession solennelle dans la vieille ville.', cs: 'Po staletí věřící procházejí historickým centrem v slavnostním průvodu.', it: 'Da secoli i fedeli percorrono la città vecchia in processione solenne.' },
+    icon: '✝️',
+    typical: 'März / April',
+    link: 'https://www.hall-wattens.at/veranstaltungen.html',
+  },
+  {
+    id: 'stiftsmarkt',
+    month: 5,
+    day: 20,
+    endMonth: 5,
+    endDay: 31,
+    title: { de: 'Haller Stiftsmarkt', en: 'Hall Collegiate Market', fr: 'Marché du Collège de Hall', cs: 'Haller Stiftsmarkt', it: 'Mercato del Collegio di Hall' },
+    desc: { de: 'Traditioneller Markt am Christi-Himmelfahrts-Wochenende im historischen Stiftsviertel — Handwerk, Lebensmittel, Kultur.', en: 'Traditional Ascension weekend market in the historic collegiate quarter — crafts, food, culture.', fr: 'Marché traditionnel du week-end de l\'Ascension dans le quartier collégial historique.', cs: 'Tradiční trh o víkendu Nanebevstoupení Páně v historické čtvrti.', it: 'Tradizionale mercato nel weekend dell\'Ascensione nel quartiere collegiale storico.' },
+    icon: '🏛️',
+    typical: 'Mai (Christi Himmelfahrt)',
+    link: 'https://www.stiftsmarkt.at',
+  },
+  {
+    id: 'stadtfest',
+    month: 7,
+    day: 1,
+    endMonth: 7,
+    endDay: 31,
+    title: { de: 'Haller Stadtfest', en: 'Hall Town Festival', fr: 'Fête de la ville de Hall', cs: 'Haller Stadtfest', it: 'Festa della città di Hall' },
+    desc: { de: 'Sommerliches Stadtfest mit Live-Musik, Kulinarik und Kunsthandwerk auf dem Oberen Stadtplatz und in den Altstadtgassen.', en: 'Summer town festival with live music, food and crafts on the main square and old town lanes.', fr: 'Fête estivale avec musique live, gastronomie et artisanat sur la grand-place.', cs: 'Letní slavnost s živou hudbou, jídlem a řemesly na náměstí a v uličkách starého města.', it: 'Festa estiva con musica dal vivo, gastronomia e artigianato sulla piazza principale.' },
+    icon: '🎶',
+    typical: 'Juli',
+    link: 'https://www.hall-wattens.at/veranstaltungen.html',
+  },
+  {
+    id: 'seenacht',
+    month: 8,
+    day: 1,
+    endMonth: 8,
+    endDay: 31,
+    title: { de: 'Inntaler Seenacht', en: 'Inn Valley Lake Night', fr: 'Nuit des lacs de l\'Inn', cs: 'Inntaler Seenacht', it: 'Notte dei laghi dell\'Inn' },
+    desc: { de: 'Spektakuläres Sommer-Abendprogramm am Innufer mit Feuerwerk, Musik und Gastronomie — eines der beliebtesten Sommer-Events der Region.', en: 'Spectacular summer evening event on the Inn riverbank with fireworks, music and food.', fr: 'Spectaculaire soirée estivale sur les rives de l\'Inn avec feux d\'artifice et musique.', cs: 'Velkolepá letní večerní akce na břehu Innu s ohňostrojem a hudbou.', it: 'Spettacolare serata estiva sulle rive dell\'Inn con fuochi d\'artificio e musica.' },
+    icon: '🎆',
+    typical: 'August',
+    link: 'https://www.hall-wattens.at/veranstaltungen.html',
+  },
+  {
+    id: 'erntedank',
+    month: 9,
+    day: 20,
+    endMonth: 10,
+    endDay: 10,
+    title: { de: 'Erntedankfest & Almabfahrt', en: 'Harvest Festival & Alpine Descent', fr: 'Fête des récoltes & descente des alpages', cs: 'Dožínky a sezení pastevců', it: 'Festa del raccolto e discesa dagli alpeggi' },
+    desc: { de: 'Die Rückkehr der Herden von den Sommerweiden — geschmückte Kühe ziehen durch das Inntal und markieren das Ende der Almsaison.', en: 'The return of herds from summer pastures — decorated cattle parade through the Inn valley.', fr: 'Le retour des troupeaux des pâturages d\'été — défilé de vaches décorées dans la vallée.', cs: 'Návrat stád z letních pastvin — ozdobení skot prochází údolím Innu.', it: 'Il ritorno delle mandrie dai pascoli estivi — sfilata di vacche decorate nella valle dell\'Inn.' },
+    icon: '🐄',
+    typical: 'Oktober',
+    link: 'https://www.hall-wattens.at/veranstaltungen.html',
+  },
+  {
+    id: 'advent',
+    month: 11,
+    day: 25,
+    endMonth: 12,
+    endDay: 24,
+    title: { de: 'Haller Weihnachtsmarkt', en: 'Hall Christmas Market', fr: 'Marché de Noël de Hall', cs: 'Vánoční trh v Hallu', it: 'Mercatino di Natale di Hall' },
+    desc: { de: 'Einer der stimmungsvollsten Adventmärkte Tirols, eingebettet in die Kulisse der mittelalterlichen Altstadt. Der Advent in Hall verbindet historische Atmosphäre mit handwerklichen Produkten aus der Region und traditioneller Tiroler Musik.', en: 'One of Tyrol\'s most atmospheric Advent markets, set against the medieval old town backdrop.', fr: 'L\'un des marchés de l\'Avent les plus atmosphériques du Tyrol, dans le cadre de la vieille ville médiévale.', cs: 'Jeden z nejkrásnějších adventních trhů Tyrolska v kulisách středověkého starého města.', it: 'Uno dei mercatini dell\'Avvento più suggestivi del Tirolo, immerso nella cornice della città vecchia medievale.' },
+    icon: '🕯️',
+    typical: 'Advent (Ende November – 24. Dezember)',
+    link: 'https://www.hall-wattens.at/hall-in-tirol/advent-in-hall.html',
+  },
+  {
+    id: 'sylvester',
+    month: 12,
+    day: 31,
+    endMonth: 12,
+    endDay: 31,
+    title: { de: 'Silvester in der Altstadt', en: 'New Year\'s Eve in the Old Town', fr: 'Saint-Sylvestre dans la vieille ville', cs: 'Silvestr ve starém městě', it: 'Capodanno nel centro storico' },
+    desc: { de: 'Silvesterfeier auf dem Oberen Stadtplatz mit Feuerwerk über Münzturm und Burg Hasegg — ein magischer Jahreswechsel in historischer Kulisse.', en: 'New Year\'s Eve celebration on the main square with fireworks over the Mint Tower.', fr: 'Fête du Nouvel An sur la grande place avec feux d\'artifice sur la tour de la Monnaie.', cs: 'Silvestrovská oslava na hlavním náměstí s ohňostrojem nad Münzturm.', it: 'Festa di Capodanno sulla piazza principale con fuochi d\'artificio sulla Torre della Zecca.' },
+    icon: '🎇',
+    typical: '31. Dezember',
+    link: 'https://www.hall-wattens.at/veranstaltungen.html',
+  },
+];
+---
+
+<section class="mt-12 mb-4">
+  <div class="flex items-start justify-between mb-6 gap-4 flex-wrap">
+    <div>
+      <h2 class="font-serif text-forest text-2xl font-light mb-1">{l.title}</h2>
+      <p class="font-sans text-forest/60 text-sm">{l.subtitle}</p>
+    </div>
+    <a
+      href="https://www.hall-wattens.at/veranstaltungen.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone/30 font-sans text-xs text-stone hover:text-forest hover:border-forest/40 transition-colors flex-shrink-0"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      {l.liveFeed}
+    </a>
+  </div>
+
+  <div class="grid gap-3" id="events-grid">
+    {events.map(ev => (
+      <div
+        class="event-card rounded-xl border border-stone/15 overflow-hidden transition-all"
+        data-month={ev.month}
+        data-end-month={ev.endMonth}
+        data-id={ev.id}
+        style="background: rgba(255,255,255,0.6);"
+      >
+        <div class="flex items-start gap-4 p-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: rgba(28,43,30,0.06);">
+            {ev.icon}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <h3 class="font-sans font-semibold text-forest text-sm">
+                {locale === 'de' ? ev.title.de :
+                 locale === 'en' ? ev.title.en :
+                 locale === 'fr' ? ev.title.fr :
+                 locale === 'cs' ? ev.title.cs :
+                 ev.title.it}
+              </h3>
+              <span class="event-badge text-xs font-sans px-2 py-0.5 rounded-full font-medium" data-id={ev.id}>
+                {l.typical}: {ev.typical}
+              </span>
+            </div>
+            <p class="font-sans text-forest/65 text-sm leading-relaxed">
+              {locale === 'de' ? ev.desc.de :
+               locale === 'en' ? ev.desc.en :
+               locale === 'fr' ? ev.desc.fr :
+               locale === 'cs' ? ev.desc.cs :
+               ev.desc.it}
+            </p>
+            <a
+              href={ev.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 mt-2 font-sans text-xs text-stone hover:text-forest transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Mehr Infos
+            </a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  (function () {
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentDay = now.getDate();
+
+    const cards = document.querySelectorAll<HTMLElement>('.event-card');
+    cards.forEach(card => {
+      const startMonth = parseInt(card.dataset.month || '1', 10);
+      const endMonth = parseInt(card.dataset.endMonth || '12', 10);
+      const id = card.dataset.id || '';
+      const badge = document.querySelector<HTMLElement>(`.event-badge[data-id="${id}"]`);
+
+      const isActive =
+        (currentMonth === startMonth && currentDay >= 1) ||
+        (currentMonth > startMonth && currentMonth <= endMonth) ||
+        (currentMonth === endMonth);
+
+      const isSoon =
+        (currentMonth === startMonth - 1) ||
+        (startMonth === 1 && currentMonth === 12);
+
+      if (isActive) {
+        card.style.borderColor = 'rgba(201,168,76,0.5)';
+        card.style.background = 'rgba(201,168,76,0.06)';
+        if (badge) {
+          badge.style.background = 'rgba(201,168,76,0.2)';
+          badge.style.color = '#8a6d1e';
+          badge.textContent = '● Aktuell / Upcoming';
+        }
+      } else if (isSoon) {
+        card.style.borderColor = 'rgba(184,212,227,0.6)';
+        card.style.background = 'rgba(184,212,227,0.06)';
+        if (badge) {
+          badge.style.background = 'rgba(184,212,227,0.3)';
+          badge.style.color = '#3a6b7d';
+          badge.textContent = '◎ ' + badge.textContent;
+        }
+      } else {
+        if (badge) {
+          badge.style.background = 'rgba(0,0,0,0.04)';
+          badge.style.color = '#888';
+        }
+      }
+    });
+  })();
+</script>

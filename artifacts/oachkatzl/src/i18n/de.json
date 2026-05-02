@@ -113,5 +113,7 @@
   "privacy.title": "Datenschutzerklärung",
   "404.title": "Seite nicht gefunden",
   "404.subtitle": "Diese Seite existiert leider nicht.",
-  "404.cta": "Zur Startseite"
+  "404.cta": "Zur Startseite",
+  "guide.external.title": "Weiterführende Links",
+  "guide.external.subtitle": "Externe Ressourcen — alle öffnen in einem neuen Tab"
 }

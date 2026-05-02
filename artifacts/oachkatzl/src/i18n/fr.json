@@ -113,5 +113,7 @@
   "privacy.title": "Politique de confidentialité",
   "404.title": "Page introuvable",
   "404.subtitle": "Cette page n'existe pas.",
-  "404.cta": "Aller à l'accueil"
+  "404.cta": "Aller à l'accueil",
+  "guide.external.title": "Liens utiles",
+  "guide.external.subtitle": "Ressources externes — toutes s'ouvrent dans un nouvel onglet"
 }

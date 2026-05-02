@@ -113,5 +113,7 @@
   "privacy.title": "Ochrana osobních údajů",
   "404.title": "Stránka nenalezena",
   "404.subtitle": "Tato stránka neexistuje.",
-  "404.cta": "Přejít na hlavní stránku"
+  "404.cta": "Přejít na hlavní stránku",
+  "guide.external.title": "Užitečné odkazy",
+  "guide.external.subtitle": "Externí zdroje — vše se otevírá na nové kartě"
 }

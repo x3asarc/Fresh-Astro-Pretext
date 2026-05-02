@@ -113,5 +113,7 @@
   "privacy.title": "Informativa sulla privacy",
   "404.title": "Pagina non trovata",
   "404.subtitle": "Questa pagina non esiste.",
-  "404.cta": "Vai alla pagina iniziale"
+  "404.cta": "Vai alla pagina iniziale",
+  "guide.external.title": "Link utili",
+  "guide.external.subtitle": "Risorse esterne — si aprono tutte in una nuova scheda"
 }

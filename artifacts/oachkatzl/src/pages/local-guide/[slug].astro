@@ -1,8 +1,9 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../components/sections/BookingCTA.astro';
+import EventsWidget from '../../components/guide/EventsWidget.astro';
 import { localePath, t, BASE_URL } from '../../lib/i18n';
 
 export async function getStaticPaths() {
@@ -33,7 +34,10 @@ const schema = {
     latitude: entry.data.coordinates.lat,
     longitude: entry.data.coordinates.lng,
   },
+  ...(entry.data.website ? { sameAs: entry.data.website } : {}),
 };
+
+const externalLinks = entry.data.externalLinks as { label: string; url: string; description?: string }[] | undefined;
 ---
 
 <BaseLayout
@@ -83,6 +87,7 @@ const schema = {
 
   <div class="section-padding bg-offwhite">
     <div class="max-w-4xl mx-auto">
+
       <!-- AEO Snapshot -->
       <div class="mb-10 p-6 rounded-xl" style="background: rgba(184,212,227,0.2); border-left: 3px solid #B8D4E3;">
         <p class="font-serif text-forest text-lg font-light leading-relaxed">
@@ -100,10 +105,70 @@ const schema = {
         </p>
       </div>
 
+      <!-- Official website CTA -->
+      {entry.data.website && (
+        <div class="mb-10">
+          <a
+            href={entry.data.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-stone/25 bg-white hover:border-forest/30 hover:bg-forest/5 transition-all font-sans text-sm text-forest font-medium"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Offizielle Website besuchen
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      )}
+
       <!-- Main content -->
-      <article class="prose prose-lg max-w-none font-sans text-forest/80 leading-relaxed">
+      <article class="prose prose-lg max-w-none font-sans text-forest/80 leading-relaxed
+        prose-headings:font-serif prose-headings:font-light prose-headings:text-forest
+        prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+        prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-2
+        prose-a:text-stone prose-a:no-underline hover:prose-a:text-forest
+        prose-strong:text-forest prose-strong:font-semibold
+        prose-table:text-sm prose-td:py-2 prose-th:py-2
+        prose-hr:border-stone/20 prose-hr:my-8
+        prose-blockquote:border-stone/30 prose-blockquote:text-forest/60
+        prose-li:my-1">
         <Content />
       </article>
+
+      <!-- Events Widget -->
+      {entry.data.showEvents && (
+        <div class="mt-10 pt-10 border-t border-stone/15">
+          <EventsWidget locale={locale} />
+        </div>
+      )}
+
+      <!-- External Links -->
+      {externalLinks && externalLinks.length > 0 && (
+        <div class="mt-10 pt-10 border-t border-stone/15">
+          <h2 class="font-serif text-forest text-2xl font-light mb-2">Weiterführende Links</h2>
+          <p class="font-sans text-forest/55 text-sm mb-6">Externe Ressourcen — alle öffnen in einem neuen Tab</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            {externalLinks.map(link => (
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-start gap-3 p-4 rounded-xl border border-stone/15 bg-white hover:border-forest/25 hover:bg-forest/3 transition-all group"
+              >
+                <div class="flex-shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-stone group-hover:text-forest transition-colors"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans text-sm font-medium text-forest group-hover:text-forest transition-colors leading-snug">{link.label}</p>
+                  {link.description && (
+                    <p class="font-sans text-xs text-forest/55 mt-1 leading-relaxed">{link.description}</p>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       <!-- Opening hours -->
       {entry.data.openingHours && (
@@ -117,17 +182,6 @@ const schema = {
               </div>
             ))}
           </div>
-        </div>
-      )}
-
-      <!-- Website -->
-      {entry.data.website && (
-        <div class="mt-6">
-          <a href={entry.data.website} target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 font-sans text-sm text-stone hover:text-forest transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            {t(locale, 'guide.website')}
-          </a>
         </div>
       )}
 

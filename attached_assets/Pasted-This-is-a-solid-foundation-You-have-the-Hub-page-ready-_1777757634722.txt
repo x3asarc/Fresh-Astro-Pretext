@@ -1,0 +1,64 @@
+This is a solid foundation. You have the "Hub" page ready; now you need to build the "Spokes"—the programmatic sub-pages that provide the deep dives for Hall, Swarovski, and the various trails.
+
+Since you are using **Replit**, the most efficient way to scale this is to move from static content to a **Content Collection** (if using Astro) or a **JSON-driven Dynamic Route**. This allows you to maintain one template while generating dozens of SEO-optimized pages.
+
+Here is the refined prompt to give the Replit Agent to build this engine.
+
+---
+
+### Replit Agent Prompt: The pSEO Guide Engine
+
+> **Task:** Convert the current "Lokaler Guide" into a programmatic SEO (pSEO) engine.
+>
+> **1. Data Architecture:**
+> *   Create a directory `/src/content/guide/` (or a `guide.json` file in `/public/data/`).
+> *   Each entry must include: `title`, `slug`, `category`, `coordinates`, `official_url`, `description`, `history_context`, and `practical_info`.
+> *   Add a field for `distance_from_oachkatzl` (numeric) so we can display it dynamically.
+>
+> **2. Dynamic Routing & Templates:**
+> *   Create a dynamic route at `/guide/[slug]` that generates a page for every entry in the data source.
+> *   **Layout Requirements:**
+>     *   **Breadcrumbs:** Implement `Home > Lokaler Guide > [Category] > [Title]`.
+>     *   **AEO Header:** Use an H2 "Quick Summary" optimized for AI Answer Engines.
+>     *   **External CTA:** A high-visibility button for "Visit Official Website" using the `official_url`.
+>     *   **Schema.org:** Inject `JSON-LD` (TouristAttraction or LocalBusiness) into the `<head>` for every page.
+>
+> **3. Multilingual Support:**
+> *   Ensure the engine respects the existing language routing (`/de/guide/hall`, `/en/guide/hall`, etc.). 
+> *   Map the data fields to the corresponding translation files.
+>
+> **4. Hall in Tirol Deep-Dive (Initial Data):**
+> *   Populate the data source with 5 sub-entities for Hall: *Münzturm & Burg Hasegg, Bergbaumuseum, Oberer Stadtplatz, St. Nikolaus, and the Advent Market.*
+> *   For each, ensure the `description` is 300+ words and includes internal links to related spots.
+
+---
+
+### Key Technical Enhancements for Your Build
+
+To make this truly "System Architect" level, consider these three logic injections for the Replit Agent:
+
+#### A. The "Distance Logic" Component
+Instead of hardcoding "12 minutes," have the template calculate it or pull it from your data.
+*   **Logic:** `If distance < 5km -> "Directly in the neighborhood"`.
+*   **Logic:** `If distance > 5km -> "A short [X] minute drive from Oachkatzl"`.
+*   *Why:* Search engines love "Local Relevance" signals.
+
+#### B. The External Link Strategy
+You mentioned wanting users to go directly to the source (restaurants, national parks). 
+*   **Implementation:** Use a "Gateway" pattern. Instead of a tiny text link, use a **Featured Action Card**.
+*   **Attributes:** Ensure all external links are `target="_blank"` and `rel="noopener noreferrer"` for security and to keep your site open in the background.
+
+#### C. The "Hall Deep-Dive" Data Structure
+For the "Hall in Tirol" section specifically, you should structure the programmatic data like this:
+
+| Field | Content Example | SEO Purpose |
+| :--- | :--- | :--- |
+| **H1 Tag** | Hall in Tirol: Medieval Salt & Mint History | Keyword Rich Title |
+| **AEO Summary** | Hall in Tirol is a medieval town 10km from Oachkatzl, famous for its Mint Tower and salt mining heritage. | Featured Snippet bait |
+| **GEO Data** | `47.2817° N, 11.5075° E` | Google Maps / Local SEO |
+| **External CTA** | `[https://www.hall-wattens.at/](https://www.hall-wattens.at/)` | User Utility & Authority |
+
+### Recommended "Wildcard" Content
+To satisfy Stage 5 (Diversity), don't just list the "Big Sights." Add one or two **"Host's Secret"** pages—small, non-commercial spots like a specific bench with a view or a hidden bakery in Hall. These often rank better for "long-tail" searches because they aren't contested by big tourism sites.
+
+**Does your current Replit setup use Astro's "Content Collections," or are you just using standard React/Vite routing?**
