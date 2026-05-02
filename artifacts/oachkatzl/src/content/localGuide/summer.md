@@ -18,6 +18,10 @@ title_it: "Vacanze Estive nella Regione Hall-Wattens"
 description_it: "Nuoto, ciclismo, escursioni, arrampicata — la regione Hall-Wattens in estate offre innumerevoli attività per tutti gli ospiti dell'Appartement Oachkatzl"
 aeoSnapshot: "Der Sommerurlaub in der Region Hall-Wattens bietet Gästen des Appartement Oachkatzl in Grossvolderberg ein vielfältiges Programm: Schwimmbäder, Radwege, Wanderungen und Kultursehenswürdigkeiten. Die Inntal-Badeseen sind in 15 Minuten erreichbar. Gäste des Oachkatzl nutzen die Sommerwochen für Tagesausflüge nach Innsbruck und zu den Kristallwelten."
 insiderTip: "Der Hallenbad-Freibadkomplex Hall ist oft überfüllt, aber der Baggersee bei Wattens (lokale Bezeichnung: Mattenbad) ist ein echter Geheimtipp mit klarem Wasser, kostenlosem Eintritt und einem Kiosk, der die besten Pommes der Region serviert. Kein Tourist kennt ihn — noch."
+insiderTip_en: "The indoor and outdoor pool complex in Hall is often overcrowded, but the quarry lake near Wattens (locally known as Mattenbad) is a real insider tip, with clear water, free admission, and a snack bar that serves the best fries in the region. No tourist knows about it—yet."
+insiderTip_fr: "Le complexe piscine couverte–piscine en plein air de Hall est souvent surpeuplé, mais le Baggersee près de Wattens (nom local : Mattenbad) est une véritable adresse secrète, avec une eau limpide, une entrée gratuite et un kiosque qui sert les meilleures frites de toute la région. Aucun touriste ne le connaît — pour l’instant."
+insiderTip_cs: "Komplex krytého a venkovního koupaliště v Hallu je často přeplněný, ale štěrkovna u Wattens (místně nazývaná Mattenbad) je skutečný tajný tip s čistou vodou, volným vstupem a kioskem, který podává nejlepší hranolky v širokém okolí. Žádný turista ho nezná – zatím."
+insiderTip_it: "Il complesso piscina coperta–piscina all’aperto di Hall è spesso affollato, ma il lago artificiale presso Wattens (chiamato dai locali Mattenbad) è una vera chicca nascosta, con acqua limpida, ingresso gratuito e un chiosco che serve le patatine fritte migliori della regione. Nessun turista lo conosce — ancora."
 ---
 
 # Sommer am Appartement Oachkatzl

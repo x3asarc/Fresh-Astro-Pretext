@@ -3,6 +3,7 @@ import '../styles/global.css';
 import StickyHeader from '../components/navigation/StickyHeader.astro';
 import Footer from '../components/Footer.astro';
 import MetaTags from '../components/seo/MetaTags.astro';
+import GrainTestPanel from '../components/dev/GrainTestPanel.astro';
 import type { Locale } from '../lib/i18n';
 import { LOCALES, BASE_URL } from '../lib/i18n';
 import de from '../i18n/de.json';
@@ -83,6 +84,8 @@ const allTranslations = { de, en, fr, cs, it };
   </main>
 
   <Footer locale={locale} />
+
+  <GrainTestPanel />
 
   <script>
     // ── Scroll-triggered fade-in ──────────────────────────────────────────────

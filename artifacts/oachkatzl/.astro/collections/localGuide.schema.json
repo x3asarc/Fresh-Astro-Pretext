@@ -118,6 +118,18 @@
           "type": "string",
           "maxLength": 200
         },
+        "insiderTip_en": {
+          "type": "string"
+        },
+        "insiderTip_fr": {
+          "type": "string"
+        },
+        "insiderTip_cs": {
+          "type": "string"
+        },
+        "insiderTip_it": {
+          "type": "string"
+        },
         "$schema": {
           "type": "string"
         }

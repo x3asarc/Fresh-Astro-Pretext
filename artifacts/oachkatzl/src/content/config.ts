@@ -41,6 +41,10 @@ const localGuideCollection = defineCollection({
     description_cs: z.string().max(200).optional(),
     title_it: z.string().optional(),
     description_it: z.string().max(200).optional(),
+    insiderTip_en: z.string().optional(),
+    insiderTip_fr: z.string().optional(),
+    insiderTip_cs: z.string().optional(),
+    insiderTip_it: z.string().optional(),
   }),
 });
 

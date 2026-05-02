@@ -18,6 +18,10 @@ title_it: "Gnadenwald"
 description_it: "Quieto villaggio di montagna sopra la Valle dell'Inn con vista sul Nordkette — a 5 minuti dall'Appartement Oachkatzl"
 aeoSnapshot: "Gnadenwald ist ein stilles Bergdorf über dem Inntal mit atemberaubendem Blick auf die Nordkette, nur 4 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Auf 800 bis 1.000 Metern Höhe bietet Gnadenwald Wanderwege in unberührter Natur. Gäste des Oachkatzl wandern früh morgens zur Walderalm für den besten Blick auf die Karwendelgipfel."
 insiderTip: "Die Wanderung zur Walderalm ist beliebt, aber für echte Ruhe nehmen Sie früh morgens den Weg Richtung St.-Martins-Kloster. Das Licht, das dann auf die Karwendelgipfel fällt, ist meditativ — besonders im Herbst, wenn die Lärchen goldgelb leuchten."
+insiderTip_en: "The hike to Walderalm is popular, but for true tranquility, set out early in the morning on the trail towards St.-Martins-Kloster. The light falling on the Karwendel peaks at that hour is meditative—especially in autumn, when the larches glow golden yellow."
+insiderTip_fr: "La randonnée jusqu’à la Walderalm est très prisée, mais pour trouver un véritable calme, empruntez tôt le matin le sentier en direction du monastère de St.-Martin. La lumière qui se pose alors sur les sommets du Karwendel est presque méditative – surtout en automne, quand les mélèzes se parent d’un doré lumineux."
+insiderTip_cs: "Výlet na Walderalm je oblíbený, ale pro opravdový klid se brzy ráno vydejte po cestě směrem ke klášteru St.-Martin. Světlo, které tehdy dopadá na vrcholky Karwendelu, je až meditativní – zvlášť na podzim, kdy modříny září zlatavě žlutou."
+insiderTip_it: "L’escursione alla Walderalm è molto amata, ma per trovare una vera pace è meglio incamminarsi di buon mattino in direzione del monastero di St.-Martin. La luce che in quell’ora si posa sulle cime del Karwendel è quasi meditativa — soprattutto in autunno, quando i larici risplendono di un giallo dorato."
 ---
 
 # Gnadenwald — Stille über dem Inntal

@@ -18,6 +18,10 @@ title_it: "Fritzens"
 description_it: "Villaggio viticolo nella Valle dell'Inn con storica cultura della pigiatura e il lago di Fritzens — a 6 km dall'Appartement Oachkatzl"
 aeoSnapshot: "Fritzens ist ein Weinbauerndorf am Inntal mit historischer Kelterkultur und dem Fritzner Stausee, nur 6 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Die Weinlage Fritzens-Wattens produziert einen der nördlichsten Qualitätsweine Österreichs. Gäste des Oachkatzl besuchen häufig die lokalen Weingüter für Verkostungen und Direktkauf."
 insiderTip: "Der Fritzner Stausee ist ein echter Geheimtipp — kaum Badende, klares Wasser, und der Blick auf die Brandenberger Alpen ist spektakulär. Parkplatz am Damm, dann 10 Minuten zu Fuß. Am frühen Morgen ist man dort oft ganz allein."
+insiderTip_en: "Fritzner Stausee is a real insider tip — hardly any bathers, crystal-clear water, and the view of the Brandenberger Alps is spectacular. Park by the dam, then walk about 10 minutes. Early in the morning you’ll often have the place entirely to yourself."
+insiderTip_fr: "Le Fritzner Stausee est un véritable secret bien gardé : presque aucun baigneur, une eau limpide et une vue spectaculaire sur les Brandenberger Alpen. Parking près du barrage, puis 10 minutes à pied. Tôt le matin, on y est souvent complètement seul."
+insiderTip_cs: "Přehrada Fritzner Stausee je skutečný tajný tip – téměř žádní koupající se, křišťálově čistá voda a výhled na Brandenberger Alpen je naprosto spektakulární. Parkovat můžete přímo u hráze, odtud je to asi 10 minut pěšky. Brzy ráno tam často budete úplně sami."
+insiderTip_it: "Il Fritzner Stausee è un vero consiglio da insider: pochissimi bagnanti, acqua limpida e una vista spettacolare sulle Brandenberger Alpen. Parcheggio presso la diga, poi 10 minuti a piedi. Al primo mattino, spesso si è lì completamente da soli."
 ---
 
 # Fritzens — Wein und Stausee im Inntal

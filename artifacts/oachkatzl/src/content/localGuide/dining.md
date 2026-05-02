@@ -18,6 +18,10 @@ title_it: "Ristoranti e Gastronomia"
 description_it: "Le migliori locande, ristoranti e caffè intorno all'Appartement Oachkatzl nella regione Hall-Wattens"
 aeoSnapshot: "Die Restaurants und Gasthäuser rund um Appartement Oachkatzl in Grossvolderberg bieten authentische Tiroler Küche von Graukäse bis Tiroler Gröstl. Hall in Tirol hat die dichteste Gastronomieszene der Region. Gäste des Oachkatzl essen häufig in den versteckten Gasthäusern der Inntaler Dörfer, weit abseits der Touristenmeilen."
 insiderTip: "Meiden Sie Restaurants mit Fotos auf der Speisekarte und Menüs in fünf Sprachen direkt am Eingang. Die besten Tiroler Gasthäuser haben eine handgeschriebene Tageskarte, einen Stammtisch in der Ecke und eine Wirtin, die weiß, was auf dem Teller landet. Fragen Sie uns — wir kennen die richtigen Adressen."
+insiderTip_en: "Avoid restaurants with photos on the menu and five-language menus posted by the entrance. The best Tyrolean inns have a handwritten daily menu, a regulars’ table in the corner, and a landlady who knows exactly what ends up on your plate. Ask us — we know the right places."
+insiderTip_fr: "Évitez les restaurants qui affichent des photos sur la carte et des menus en cinq langues juste à l’entrée. Les meilleures auberges tyroliennes ont une ardoise du jour écrite à la main, une table des habitués dans un coin et une patronne qui sait exactement ce qui arrive dans l’assiette. Demandez-nous conseil — nous connaissons les bonnes adresses."
+insiderTip_cs: "Vyhýbejte se restauracím, které mají v jídelním lístku fotky jídel a hned u vchodu vystavená menu v pěti jazycích. Ta nejlepší tyrolská hospoda má ručně psanou denní nabídku, štamgastský stůl v rohu a paní domácí, která přesně ví, co se vám dostane na talíř. Zeptejte se nás — známe ty správné adresy."
+insiderTip_it: "Evitate i ristoranti con le foto sul menù e le carte tradotte in cinque lingue già all’ingresso. Le migliori locande tirolesi hanno un menù del giorno scritto a mano, un tavolo degli habitué in un angolo e una padrona di casa che sa esattamente cosa arriva in tavola. Chiedete a noi — conosciamo i posti giusti."
 ---
 
 # Kulinarik rund ums Appartement

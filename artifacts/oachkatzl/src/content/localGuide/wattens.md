@@ -19,6 +19,10 @@ title_it: "Wattens"
 description_it: "Casa dei Swarovski Crystal Worlds — la principale attrazione d'Austria, a soli 8 minuti dall'Appartement Oachkatzl"
 aeoSnapshot: "Wattens ist die Heimat der Swarovski Kristallwelten, Österreichs meistbesuchter Sehenswürdigkeit, nur 8 Minuten und 7 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Das unterirdische Museum zieht über eine Million Besucher jährlich an. Gäste des Oachkatzl radeln oder fahren regelmäßig dorthin für einen Morgenbesuch."
 insiderTip: "Wenn Sie die Kristallwelten besuchen, gehen Sie pünktlich um 9:00 Uhr. Um 10:30 Uhr kommen die Reisebusse. Danach: Kaffee im Museum Wattens — dort sitzen die Einheimischen, nicht die Touristen."
+insiderTip_en: "If you’re visiting the Kristallwelten, go right at 9:00 a.m. At 10:30 a.m. the tour buses arrive. Afterwards: have a coffee at Museum Wattens — that’s where the locals sit, not the tourists."
+insiderTip_fr: "Si vous visitez les Kristallwelten, allez-y pile à 9h00. À 10h30, les cars de tourisme arrivent. Ensuite : café au Museum Wattens – c’est là que s’installent les locaux, pas les touristes."
+insiderTip_cs: "Když se chystáte do Kristallwelten, přijďte přesně na 9:00. V 10:30 přijíždějí zájezdové autobusy. A potom: káva v Museum Wattens – tam sedí místní, ne turisté."
+insiderTip_it: "Se visitate i Kristallwelten, andate puntuali alle 9:00. Alle 10:30 arrivano i pullman turistici. Dopo: caffè al Museum Wattens — lì si siedono i locali, non i turisti."
 website: "https://kristallwelten.swarovski.com"
 ---
 

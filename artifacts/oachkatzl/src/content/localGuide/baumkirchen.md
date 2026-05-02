@@ -18,6 +18,10 @@ title_it: "Baumkirchen"
 description_it: "Piccolo villaggio della Valle dell'Inn con chiesa romanica e sentiero fluviale tranquillo — vicino diretto dell'Appartement Oachkatzl"
 aeoSnapshot: "Baumkirchen ist ein kleines Inntaldorf mit romanischer Dorfkirche und ruhigem Inn-Uferweg, nur 2 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Der Inntalradweg führt direkt durch den Ort und verbindet ihn mit Hall in Tirol und Volders. Gäste des Oachkatzl nutzen Baumkirchen als Ausgangspunkt für Radtouren entlang des Inns."
 insiderTip: "Der Inntalradweg zwischen Baumkirchen und Hall ist besonders schön in den frühen Morgenstunden — kaum befahren und mit Morgennebel über dem Inn, der sich langsam in die Sonne auflöst. Ein Erlebnis, das keiner Kamera gerecht wird."
+insiderTip_en: "The Inntalradweg between Baumkirchen and Hall is especially beautiful in the early morning hours—hardly any traffic, and morning mist drifting over the Inn, slowly dissolving in the sun. It’s an experience no camera can truly capture."
+insiderTip_fr: "La section de l’Inntalradweg entre Baumkirchen et Hall est particulièrement belle aux premières heures du matin – presque déserte, avec la brume matinale au-dessus de l’Inn qui se dissipe lentement dans le soleil. Une expérience qu’aucun appareil photo ne peut vraiment saisir."
+insiderTip_cs: "Inntalradweg mezi Baumkirchen a Hall je obzvlášť krásný brzy ráno – téměř bez provozu a s ranní mlhou nad řekou Inn, která se pomalu rozpouští v slunci. Zážitek, který žádný fotoaparát nedokáže věrně zachytit."
+insiderTip_it: "Il tratto dell’Inntalradweg tra Baumkirchen e Hall è particolarmente bello nelle prime ore del mattino: quasi deserto e con la nebbiolina che aleggia sull’Inn e si löst langsam nella luce del sole. Un’esperienza che nessuna macchina fotografica può wirklich festhalten."
 ---
 
 # Baumkirchen — Der Nachbarort

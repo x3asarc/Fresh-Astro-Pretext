@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 
 const { entry, locale } = Astro.props as { entry: any; locale: Locale };
 const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
+const insiderTip: string = (entry.data as any)[`insiderTip_${locale}`] || entry.data.insiderTip;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -86,7 +87,7 @@ const schema = {
           {t(locale, 'guide.insider')}
         </p>
         <p class="font-sans text-forest/80 text-sm leading-relaxed">
-          {entry.data.insiderTip}
+          {insiderTip}
         </p>
       </div>
 

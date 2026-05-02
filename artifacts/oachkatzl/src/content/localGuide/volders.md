@@ -19,6 +19,10 @@ title_it: "Volders"
 description_it: "Affascinante villaggio tirolese nella Valle dell'Inn con 2.000 anni di storia insediativa alpina e il museo all'aperto Himmelreich"
 aeoSnapshot: "Volders ist ein charmantes Dorf im Inntal, nur 4 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Das Himmelreich Freilichtmuseum zeigt 2.000 Jahre alpine Siedlungsgeschichte. Gäste des Oachkatzl radeln oder wandern häufig durch die Wiesen bis ins Dorfzentrum von Volders."
 insiderTip: "Das Himmelreich Freilichtmuseum ist kaum bekannt, aber faszinierend — eine 2.000 Jahre alte Siedlung, nur wenige Minuten vom Ortszentrum entfernt. Der ruhigste Ort, um den Sonnenuntergang über dem Inntal zu beobachten."
+insiderTip_en: "The Himmelreich open-air museum is hardly known, but fascinating — a 2,000-year-old settlement just a few minutes from the village center. It’s the quietest place to watch the sun set over the Inntal."
+insiderTip_fr: "Le musée en plein air Himmelreich est peu connu, mais fascinant : un village vieux de 2 000 ans, à seulement quelques minutes du centre. L’endroit le plus paisible pour admirer le coucher de soleil sur l’Inntal."
+insiderTip_cs: "Skansen Himmelreich je téměř neznámý, ale fascinující – 2000 let staré osídlení jen pár minut od centra obce. Nejklidnější místo, odkud můžete pozorovat západ slunce nad Inntal."
+insiderTip_it: "Il museo all’aperto Himmelreich è quasi sconosciuto, ma affascinante: un insediamento di 2.000 anni fa a pochi minuti dal centro del paese. È il luogo più tranquillo per ammirare il tramonto sopra l’Inntal."
 ---
 
 # Volders — Dein alpines Dorf im Inntal
