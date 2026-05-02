@@ -7,7 +7,7 @@ coordinates:
   lng: 11.5864
 distanceFromApartment: "4 km"
 urlPath: "/local-guide/attractions/karlskirche-volders/"
-image: "https://images.unsplash.com/photo-1548767797-d8c844163c4a?w=1200&q=80&auto=format&fit=crop"
+image: "/images/guide/karlskirche-volders.jpg"
 title_en: "Karlskirche Volders"
 description_en: "Extraordinary Baroque gem in Volders — the distinctive round church is a masterpiece of Tyrolean Baroque architecture, 4 km from Oachkatzl"
 title_fr: "Karlskirche de Volders"

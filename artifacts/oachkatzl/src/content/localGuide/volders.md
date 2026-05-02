@@ -8,7 +8,7 @@ coordinates:
 distanceFromApartment: "4 km"
 featured: true
 urlPath: "/local-guide/volders/"
-image: "https://images.unsplash.com/photo-1605745341112-85968b19335b?w=1200&q=80&auto=format&fit=crop"
+image: "/images/guide/volders.jpg"
 title_en: "Volders"
 description_en: "Charming Tyrolean village in the Inn Valley with 2,000 years of alpine settlement history and the Himmelreich open-air museum"
 title_fr: "Volders"

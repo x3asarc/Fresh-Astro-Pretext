@@ -7,7 +7,7 @@ coordinates:
   lng: 11.5167
 distanceFromApartment: "4 km"
 urlPath: "/local-guide/gnadenwald/"
-image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80&auto=format&fit=crop"
+image: "/images/guide/gnadenwald.jpg"
 title_en: "Gnadenwald"
 description_en: "Quiet mountain village above the Inn Valley with views of the Nordkette — 5 minutes from Appartement Oachkatzl"
 title_fr: "Gnadenwald"

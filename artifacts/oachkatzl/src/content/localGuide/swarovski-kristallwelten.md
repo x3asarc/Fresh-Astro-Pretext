@@ -8,7 +8,7 @@ coordinates:
 distanceFromApartment: "7 km"
 featured: true
 urlPath: "/local-guide/attractions/swarovski-kristallwelten/"
-image: "https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=1200&q=80&auto=format&fit=crop"
+image: "/images/guide/swarovski-kristallwelten.jpg"
 website: "https://kristallwelten.swarovski.com"
 title_en: "Swarovski Crystal Worlds"
 description_en: "Austria's most visited attraction outside Vienna — 17 wonder chambers and an underground crystal palace, 8 minutes from Appartement Oachkatzl"

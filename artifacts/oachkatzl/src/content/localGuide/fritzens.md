@@ -7,7 +7,7 @@ coordinates:
   lng: 11.6000
 distanceFromApartment: "6 km"
 urlPath: "/local-guide/fritzens/"
-image: "https://images.unsplash.com/photo-1605745341112-85968b19335b?w=1200&q=80&auto=format&fit=crop"
+image: "/images/guide/fritzens.jpg"
 title_en: "Fritzens"
 description_en: "Wine-growing village in the Inn Valley with historic pressing culture and the Fritzens reservoir — 6 km from Appartement Oachkatzl"
 title_fr: "Fritzens"
