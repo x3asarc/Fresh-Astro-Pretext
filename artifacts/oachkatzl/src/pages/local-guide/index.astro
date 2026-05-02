@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../components/sections/BookingCTA.astro';
+import LocalGuideSidebar from '../../components/guide/LocalGuideSidebar.astro';
 import { getCollection } from 'astro:content';
 import { localePath, t, localizedEntry } from '../../lib/i18n';
 
@@ -24,14 +25,18 @@ const schema = {
   author: { '@type': 'Organization', name: 'Appartement Oachkatzl' },
 };
 
-type CategoryGroup = { labelKey: string; entries: typeof allEntries };
+type CategoryGroup = { labelKey: string; id: string; entries: typeof allEntries };
 const categories: CategoryGroup[] = [
-  { labelKey: 'guide.categories.village', entries: villages },
-  { labelKey: 'guide.categories.attraction', entries: attractions },
-  { labelKey: 'guide.categories.activity', entries: activities },
-  { labelKey: 'guide.categories.dining', entries: dining },
-  { labelKey: 'guide.categories.transportation', entries: transportation },
+  { labelKey: 'guide.categories.village',        id: 'villages',       entries: villages },
+  { labelKey: 'guide.categories.attraction',     id: 'attractions',    entries: attractions },
+  { labelKey: 'guide.categories.activity',       id: 'activities',     entries: activities },
+  { labelKey: 'guide.categories.dining',         id: 'dining',         entries: dining },
+  { labelKey: 'guide.categories.transportation', id: 'transportation', entries: transportation },
 ];
+
+const categoryHeadings = categories
+  .filter(cat => cat.entries.length > 0)
+  .map(cat => ({ depth: 2, slug: cat.id, text: t(locale, cat.labelKey) }));
 ---
 
 <BaseLayout
@@ -42,7 +47,7 @@ const categories: CategoryGroup[] = [
   schema={schema}
 >
   <div class="pt-28 pb-12 px-6" style="background: #1C2B1E;">
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <Breadcrumbs locale={locale} items={[{ label: t(locale, 'breadcrumb.guide') }]} />
       <h1 class="font-serif text-white mt-4" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; line-height: 1.1;" data-i18n="guide.title">
         {t(locale, 'guide.title')}
@@ -54,59 +59,78 @@ const categories: CategoryGroup[] = [
   </div>
 
   <section class="section-padding bg-offwhite">
-    <div class="max-w-7xl mx-auto">
-      <div class="max-w-3xl mb-16">
-        <p class="font-sans text-stone text-xs tracking-[0.3em] uppercase mb-3" data-i18n="guide.overview">
-          {t(locale, 'guide.overview')}
-        </p>
-        <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300;" data-i18n="guide.region.title">
-          {t(locale, 'guide.region.title')}
-        </h2>
-        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-4" data-i18n="guide.region.desc1">
-          {t(locale, 'guide.region.desc1')}
-        </p>
-        <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]" data-i18n="guide.region.desc2">
-          {t(locale, 'guide.region.desc2')}
-        </p>
+    <div class="max-w-6xl mx-auto lg:flex lg:gap-12 lg:items-start">
+
+      <aside class="hidden lg:block lg:w-52 xl:w-60 flex-shrink-0 lg:sticky lg:top-24">
+        <LocalGuideSidebar
+          currentSlug=""
+          locale={locale}
+          headings={categoryHeadings}
+          isIndex={true}
+        />
+      </aside>
+
+      <div class="flex-1 min-w-0">
+        <div class="max-w-3xl mb-16">
+          <p class="font-sans text-stone text-xs tracking-[0.3em] uppercase mb-3" data-i18n="guide.overview">
+            {t(locale, 'guide.overview')}
+          </p>
+          <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300;" data-i18n="guide.region.title">
+            {t(locale, 'guide.region.title')}
+          </h2>
+          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-4" data-i18n="guide.region.desc1">
+            {t(locale, 'guide.region.desc1')}
+          </p>
+          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]" data-i18n="guide.region.desc2">
+            {t(locale, 'guide.region.desc2')}
+          </p>
+        </div>
+
+        <article>
+          {categories.map((cat) => cat.entries.length > 0 && (
+            <div class="mb-16">
+              <h2
+                id={cat.id}
+                class="font-serif text-forest text-2xl font-light mb-8 pb-4 border-b border-stone/20"
+                data-i18n={cat.labelKey}
+              >
+                {t(locale, cat.labelKey)}
+              </h2>
+              <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {cat.entries.map((entry) => {
+                  const path = entry.data.urlPath || `/local-guide/${entry.slug}/`;
+                  const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
+                  return (
+                    <a
+                      href={localePath(locale, path)}
+                      class="group block p-6 rounded-xl border border-stone/15 hover:border-stone/40 transition-all duration-200 hover:shadow-md"
+                      style="background: white;"
+                      data-astro-prefetch
+                    >
+                      <div class="flex items-start justify-between gap-3 mb-3">
+                        <h3 class="font-serif text-forest text-xl font-light group-hover:text-stone transition-colors">
+                          {title}
+                        </h3>
+                        <span class="text-xs font-sans text-stone/60 flex-shrink-0 mt-1">
+                          {entry.data.distanceFromApartment}
+                        </span>
+                      </div>
+                      <p class="font-sans text-forest/60 text-sm leading-relaxed line-clamp-3 mb-4">
+                        {description}
+                      </p>
+                      <span class="inline-flex items-center gap-1 text-stone text-xs font-sans font-medium group-hover:gap-2 transition-all">
+                        <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </article>
       </div>
 
-      {categories.map((cat) => cat.entries.length > 0 && (
-        <div class="mb-16">
-          <h2 class="font-serif text-forest text-2xl font-light mb-8 pb-4 border-b border-stone/20" data-i18n={cat.labelKey}>
-            {t(locale, cat.labelKey)}
-          </h2>
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {cat.entries.map((entry) => {
-              const path = entry.data.urlPath || `/local-guide/${entry.slug}/`;
-              const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
-              return (
-                <a
-                  href={localePath(locale, path)}
-                  class="group block p-6 rounded-xl border border-stone/15 hover:border-stone/40 transition-all duration-200 hover:shadow-md"
-                  style="background: white;"
-                  data-astro-prefetch
-                >
-                  <div class="flex items-start justify-between gap-3 mb-3">
-                    <h3 class="font-serif text-forest text-xl font-light group-hover:text-stone transition-colors">
-                      {title}
-                    </h3>
-                    <span class="text-xs font-sans text-stone/60 flex-shrink-0 mt-1">
-                      {entry.data.distanceFromApartment}
-                    </span>
-                  </div>
-                  <p class="font-sans text-forest/60 text-sm leading-relaxed line-clamp-3 mb-4">
-                    {description}
-                  </p>
-                  <span class="inline-flex items-center gap-1 text-stone text-xs font-sans font-medium group-hover:gap-2 transition-all">
-                    <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      ))}
     </div>
   </section>
 
