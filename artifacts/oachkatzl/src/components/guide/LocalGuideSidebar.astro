@@ -247,6 +247,10 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     color: rgba(45, 74, 62, 0.55);
     background: transparent;
     border: 1px solid transparent;
+    transform-origin: bottom center;
+    will-change: transform;
+    display: inline-flex;
+    align-items: center;
   }
   .mobile-pill:hover {
     color: #2D4A3E;
@@ -264,15 +268,66 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 <script>
   // ── Portal mobile pill strip to <body> so it's outside the hidden aside ──
   const pillWrapper = document.getElementById('mobile-pill-wrapper');
-  if (pillWrapper && window.innerWidth < 1024) {
+  const pillStrip   = document.getElementById('mobile-guide-pills');
+
+  if (pillWrapper && pillStrip && window.innerWidth < 1024) {
     document.body.appendChild(pillWrapper);
+
+    // Measure one pill BEFORE any transforms to know how much upward space we need
+    const samplePill = pillStrip.querySelector('.mobile-pill') as HTMLElement | null;
+    const pillH = samplePill ? samplePill.getBoundingClientRect().height : 28;
+    const MAX_SCALE = 1.75;
+    const extra = Math.ceil(pillH * (MAX_SCALE - 1)) + 6; // px room for upward growth
+
     Object.assign(pillWrapper.style, {
       position: 'fixed',
-      top: '64px',
+      top: `${64 - extra}px`,   // shift bar up to make room above pills
       left: '0',
       right: '0',
       zIndex: '40',
+      paddingTop: `${extra}px`, // invisible headroom — pills grow into this
     });
+
+    // Keep pills bottom-aligned so they grow upward (Mac Dock style)
+    pillStrip.style.alignItems = 'flex-end';
+
+    // ── Dock magnification ──────────────────────────────────────────────────
+    const RADIUS    = 96;  // px — influence zone width
+    const pillEls   = Array.from(pillStrip.querySelectorAll('[data-mobile-toc]')) as HTMLElement[];
+
+    // Compute pill centres using offsetLeft (layout position, unaffected by transforms)
+    function getPillCentreX(pill: HTMLElement): number {
+      const stripLeft = pillStrip!.getBoundingClientRect().left;
+      return stripLeft - pillStrip!.scrollLeft + pill.offsetLeft + pill.offsetWidth / 2;
+    }
+
+    function applyMag(touchX: number) {
+      pillEls.forEach(pill => {
+        const centre = getPillCentreX(pill);
+        const dist   = Math.abs(touchX - centre);
+        const t      = Math.max(0, 1 - dist / RADIUS);
+        const scale  = 1 + (MAX_SCALE - 1) * t * t; // quadratic falloff
+        pill.style.transition = 'transform 60ms linear';
+        pill.style.transform  = `scale(${scale})`;
+      });
+    }
+
+    function resetMag() {
+      pillEls.forEach(pill => {
+        pill.style.transition = 'transform 320ms cubic-bezier(0.25,0.46,0.45,0.94)';
+        pill.style.transform  = 'scale(1)';
+      });
+    }
+
+    let rafId = 0;
+    pillStrip.addEventListener('touchmove', (e: TouchEvent) => {
+      const x = e.touches[0].clientX;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => applyMag(x));
+    }, { passive: true });
+
+    pillStrip.addEventListener('touchend',   resetMag, { passive: true });
+    pillStrip.addEventListener('touchcancel', resetMag, { passive: true });
   }
 
   // ── Scroll spy ────────────────────────────────────────────────────────────
@@ -299,7 +354,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 
   // Mobile pill strip
   const mobileLinks = document.querySelectorAll('[data-mobile-toc]');
-  const pillStrip = document.getElementById('mobile-guide-pills');
   function activateMobile(id: string) {
     mobileLinks.forEach(link => {
       if (link.getAttribute('data-mobile-toc') === id) {
