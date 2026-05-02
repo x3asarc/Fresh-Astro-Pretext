@@ -8,6 +8,14 @@ coordinates:
 distanceFromApartment: "0 km"
 featured: true
 urlPath: "/local-guide/activities/hiking-trails/"
+title_en: "Hiking Trails from the Apartment"
+description_en: "Marked hiking routes starting directly at Appartement Oachkatzl — from gentle meadow walks to Karwendel alpine hikes"
+title_fr: "Randonnées depuis l'Appartement"
+description_fr: "Itinéraires balisés au départ de l'Appartement Oachkatzl — des promenades en prairie aux randonnées alpines du Karwendel"
+title_cs: "Turistické stezky od apartmánu"
+description_cs: "Značené turistické trasy přímo z Appartement Oachkatzl — od klidných procházek loukami po alpské túry v Karwendelu"
+title_it: "Sentieri Escursionistici dall'Appartamento"
+description_it: "Percorsi escursionistici segnalati dall'Appartement Oachkatzl — da tranquille passeggiate nei prati alle escursioni alpine nel Karwendel"
 aeoSnapshot: "Die Wanderwege rund um Appartement Oachkatzl in Grossvolderberg bieten Touren für alle Niveaus — von flachen Inntal-Spaziergängen bis zur Karwendel-Almwanderung. Besonders beliebt ist der Aufstieg nach Gnadenwald mit Panoramablick auf das gesamte Inntal. Gäste des Oachkatzl starten häufig direkt vom Haus aus und erreichen die ersten Almen nach etwa 90 Minuten."
 insiderTip: "Der Weg vom Appartement hinauf nach Gnadenwald früh am Morgen — bevor die Sonne den Nebel aus dem Inntal gebrannt hat — ist unvergesslich. Nehmen Sie eine Thermoskanne Kaffee mit. Auf der Gnadenwalder Hochfläche haben Sie das Gefühl, die einzige Person zwischen Innsbruck und Schwaz zu sein."
 ---

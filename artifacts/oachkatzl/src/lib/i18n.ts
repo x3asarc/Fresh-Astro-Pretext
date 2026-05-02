@@ -35,3 +35,14 @@ export const LOCALES: { code: Locale; label: string; hreflang: string }[] = [
 ];
 
 export const BASE_URL = 'https://oachkatzl.com';
+
+export function localizedEntry(
+  data: { title: string; description: string; [key: string]: unknown },
+  locale: Locale
+): { title: string; description: string } {
+  if (locale === 'de') return { title: data.title, description: data.description };
+  return {
+    title: (data[`title_${locale}`] as string | undefined) || data.title,
+    description: (data[`description_${locale}`] as string | undefined) || data.description,
+  };
+}

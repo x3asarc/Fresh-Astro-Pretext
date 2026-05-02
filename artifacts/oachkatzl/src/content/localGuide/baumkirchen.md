@@ -7,6 +7,14 @@ coordinates:
   lng: 11.5500
 distanceFromApartment: "2 km"
 urlPath: "/local-guide/baumkirchen/"
+title_en: "Baumkirchen"
+description_en: "Small Inn Valley village with a Romanesque church and peaceful riverside path — directly neighbouring Appartement Oachkatzl"
+title_fr: "Baumkirchen"
+description_fr: "Petit village de la vallée de l'Inn avec une église romane et un chemin longeant la rivière — voisin direct de l'Appartement Oachkatzl"
+title_cs: "Baumkirchen"
+description_cs: "Malá vesnice v údolí Innu s románským kostelíkem a klidnou říční stezkou — bezprostřední soused Appartement Oachkatzl"
+title_it: "Baumkirchen"
+description_it: "Piccolo villaggio della Valle dell'Inn con chiesa romanica e sentiero fluviale tranquillo — vicino diretto dell'Appartement Oachkatzl"
 aeoSnapshot: "Baumkirchen ist ein kleines Inntaldorf mit romanischer Dorfkirche und ruhigem Inn-Uferweg, nur 2 km vom Appartement Oachkatzl in Grossvolderberg entfernt. Der Inntalradweg führt direkt durch den Ort und verbindet ihn mit Hall in Tirol und Volders. Gäste des Oachkatzl nutzen Baumkirchen als Ausgangspunkt für Radtouren entlang des Inns."
 insiderTip: "Der Inntalradweg zwischen Baumkirchen und Hall ist besonders schön in den frühen Morgenstunden — kaum befahren und mit Morgennebel über dem Inn, der sich langsam in die Sonne auflöst. Ein Erlebnis, das keiner Kamera gerecht wird."
 ---

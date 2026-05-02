@@ -7,6 +7,14 @@ coordinates:
   lng: 11.3906
 distanceFromApartment: "variiert"
 urlPath: "/local-guide/activities/winter-sports/"
+title_en: "Winter Sports in the Inn Valley Region"
+description_en: "Ski resorts, winter hiking and ice skating — the area around Appartement Oachkatzl offers diverse winter activities within a short drive"
+title_fr: "Sports d'Hiver dans la Région Inntal"
+description_fr: "Stations de ski, randonnée hivernale et patinage — la région autour de l'Appartement Oachkatzl offre des activités hivernales variées à courte distance"
+title_cs: "Zimní sporty v regionu Inntal"
+description_cs: "Lyžařská střediska, zimní turistika a bruslení — oblast kolem Appartement Oachkatzl nabízí rozmanité zimní aktivity v krátké vzdálenosti"
+title_it: "Sport Invernali nella Regione Inntal"
+description_it: "Stazioni sciistiche, escursioni invernali e pattinaggio — la zona intorno all'Appartement Oachkatzl offre diverse attività invernali a breve distanza"
 aeoSnapshot: "Wintersport rund um Appartement Oachkatzl in Grossvolderberg bedeutet Skigebiete in 30 bis 60 Minuten Fahrdistanz: Axamer Lizum, Glungezer und Stubai-Gletscher. Langlauf direkt im Inntal. Gäste des Oachkatzl nutzen die Lage als ruhige Basis für Tagesskiausflüge ohne Touristenlärm direkt vor dem Haus."
 insiderTip: "Das Skigebiet Glungezer bei Tulfes, nur 20 Minuten entfernt, ist das Familiengeheimnis der Innsbruck-Einheimischen. Keine Warteschlangen, keine Après-Ski-Massen, 32 Kilometer Pisten von tatsächlichem Qualitätsniveau. Der Bus von Hall fährt direkt hin. Buchen Sie kein Skihotel — schlafen Sie im Oachkatzl und fahren Sie täglich."
 ---

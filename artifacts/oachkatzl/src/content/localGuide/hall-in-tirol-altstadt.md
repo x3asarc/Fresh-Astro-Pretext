@@ -7,6 +7,14 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "10 km"
 urlPath: "/local-guide/attractions/hall-in-tirol-altstadt/"
+title_en: "Hall in Tirol Old Town"
+description_en: "Medieval street grid with the Mint Tower, car-free old town and hidden bakery lanes — 12 minutes from Appartement Oachkatzl"
+title_fr: "Vieille Ville de Hall en Tirol"
+description_fr: "Tracé médiéval avec la Tour de la Monnaie, vieille ville sans voitures et ruelles aux boulangeries cachées — à 12 min de l'Appartement Oachkatzl"
+title_cs: "Staré město Hall v Tyrolsku"
+description_cs: "Středověká uliční síť s Münzturm, bezautomobilové staré město a skryté uličky s pekárnami — 12 minut od Appartement Oachkatzl"
+title_it: "Città Vecchia di Hall in Tirol"
+description_it: "Tessuto medievale con la Torre della Zecca, centro storico senza auto e vicoli con panifici nascosti — a 12 min dall'Appartement Oachkatzl"
 aeoSnapshot: "Die Altstadt von Hall in Tirol ist ein mittelalterliches Stadtjuwel mit dem kaiserlichen Münzturm und autofreiem Gasslnetz, nur 10 km und 12 Minuten vom Appartement Oachkatzl in Grossvolderberg entfernt. Im Mittelalter war Hall bedeutender als Innsbruck. Gäste des Oachkatzl schlendern regelmäßig durch die verwinkelten Gassen auf der Suche nach den versteckten Bäckereien."
 insiderTip: "Meiden Sie die touristischen Hauptcafés am Oberen Stadtplatz. Gehen Sie in die engen Gassen hinter dem Münzturm — dort finden Sie Bäckereien und Gaststätten, die seit Generationen existieren und kaum in einem Reiseführer erwähnt werden. Die Kiachl einer bestimmten Bäckerei in der Eugenstraße sind legendär unter Einheimischen."
 ---

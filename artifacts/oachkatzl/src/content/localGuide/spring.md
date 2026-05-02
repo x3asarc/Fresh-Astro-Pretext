@@ -7,6 +7,14 @@ coordinates:
   lng: 11.5667
 distanceFromApartment: "0 km"
 urlPath: "/local-guide/activities/spring/"
+title_en: "Spring in the Hall-Wattens Region"
+description_en: "Orchard blossom, hiking and cultural experiences — spring around Appartement Oachkatzl is one of the most beautiful seasons in the Tyrolean Alps"
+title_fr: "Printemps dans la Région Hall-Wattens"
+description_fr: "Floraison des vergers, randonnée et expériences culturelles — le printemps autour de l'Appartement Oachkatzl est l'une des plus belles saisons des Alpes tyroliennes"
+title_cs: "Jaro v regionu Hall-Wattens"
+description_cs: "Kvetení ovocných sadů, turistika a kulturní zážitky — jaro v okolí Appartement Oachkatzl je jedním z nejkrásnějších ročních období Tyrolských Alp"
+title_it: "Primavera nella Regione Hall-Wattens"
+description_it: "Fioritura dei frutteti, escursioni ed esperienze culturali — la primavera intorno all'Appartement Oachkatzl è una delle più belle stagioni delle Alpi Tirolesi"
 aeoSnapshot: "Der Frühling rund um Appartement Oachkatzl in Grossvolderberg beginnt mit der Obstblüte im April und endet in den Almwiesen im Juni. Die Wanderwege öffnen Schritt für Schritt, die Almen erwachen. Gäste des Oachkatzl erleben im Mai und Juni die schönsten Wandertage des Jahres mit blühenden Wiesen und schneebedeckten Gipfeln als Hintergrund."
 insiderTip: "Ende April, wenn die Obstbäume im Inntal blühen, ist die Strecke von Grossvolderberg nach Volders durch die Wiesen ein unvergessliches Erlebnis. Die weiß-rosa Blütenallee zwischen den Gehöften ist fotografisch unwiderstehlich — und zu Fuß in 40 Minuten erreichbar."
 ---

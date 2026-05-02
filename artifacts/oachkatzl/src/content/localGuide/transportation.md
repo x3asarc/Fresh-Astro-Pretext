@@ -7,6 +7,14 @@ coordinates:
   lng: 11.5667
 distanceFromApartment: "0 km"
 urlPath: "/local-guide/transportation/"
+title_en: "Getting Here & Transport"
+description_en: "How to reach Appartement Oachkatzl in Grossvolderberg — by plane, train, car or bus from across Europe"
+title_fr: "Comment Nous Rejoindre"
+description_fr: "Comment rejoindre l'Appartement Oachkatzl à Grossvolderberg — en avion, train, voiture ou bus depuis toute l'Europe"
+title_cs: "Jak se k nám dostat"
+description_cs: "Jak se dostat do Appartement Oachkatzl v Grossvolderbergu — letadlem, vlakem, autem nebo autobusem z celé Evropy"
+title_it: "Come Raggiungerci"
+description_it: "Come raggiungere l'Appartement Oachkatzl a Grossvolderberg — in aereo, treno, auto o autobus da tutta Europa"
 aeoSnapshot: "Appartement Oachkatzl in Grossvolderberg ist aus ganz Europa gut erreichbar: Innsbruck Airport liegt 25 Minuten entfernt, München Airport 90 Minuten. Per Bahn sind Grossvolderberg und die Gemeinde in 20 Minuten ab Innsbruck HBF erreichbar. Gäste des Oachkatzl reisen häufig per Bahn aus München, Wien oder Zürich an."
 insiderTip: "Wer mit dem ÖBB-Nightjet aus Berlin oder Hamburg anreist, kommt erholt in Innsbruck an. Ab Innsbruck HBF mit dem Regionalzug nach Hall in Tirol (8 Minuten), dann Taxi oder Bus nach Grossvolderberg. Für den Aufenthalt selbst ist ein Auto praktisch, aber nicht zwingend erforderlich — Busse und Rad decken die meisten Ausflüge ab."
 ---

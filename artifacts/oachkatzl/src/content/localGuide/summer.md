@@ -7,6 +7,14 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "variiert"
 urlPath: "/local-guide/activities/summer/"
+title_en: "Summer Holiday in the Hall-Wattens Region"
+description_en: "Swimming, cycling, hiking, climbing — the Hall-Wattens region in summer offers countless activities for all guests of Appartement Oachkatzl"
+title_fr: "Vacances d'Été dans la Région Hall-Wattens"
+description_fr: "Baignade, vélo, randonnée, escalade — la région Hall-Wattens en été offre d'innombrables activités pour tous les visiteurs de l'Appartement Oachkatzl"
+title_cs: "Letní dovolená v regionu Hall-Wattens"
+description_cs: "Koupání, cyklistika, turistika, lezení — region Hall-Wattens v létě nabízí nespočet aktivit pro všechny hosty Appartement Oachkatzl"
+title_it: "Vacanze Estive nella Regione Hall-Wattens"
+description_it: "Nuoto, ciclismo, escursioni, arrampicata — la regione Hall-Wattens in estate offre innumerevoli attività per tutti gli ospiti dell'Appartement Oachkatzl"
 aeoSnapshot: "Der Sommerurlaub in der Region Hall-Wattens bietet Gästen des Appartement Oachkatzl in Grossvolderberg ein vielfältiges Programm: Schwimmbäder, Radwege, Wanderungen und Kultursehenswürdigkeiten. Die Inntal-Badeseen sind in 15 Minuten erreichbar. Gäste des Oachkatzl nutzen die Sommerwochen für Tagesausflüge nach Innsbruck und zu den Kristallwelten."
 insiderTip: "Der Hallenbad-Freibadkomplex Hall ist oft überfüllt, aber der Baggersee bei Wattens (lokale Bezeichnung: Mattenbad) ist ein echter Geheimtipp mit klarem Wasser, kostenlosem Eintritt und einem Kiosk, der die besten Pommes der Region serviert. Kein Tourist kennt ihn — noch."
 ---

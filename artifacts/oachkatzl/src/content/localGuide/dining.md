@@ -7,6 +7,14 @@ coordinates:
   lng: 11.5067
 distanceFromApartment: "variiert"
 urlPath: "/local-guide/dining/"
+title_en: "Food & Drink in the Region"
+description_en: "The best guesthouses, restaurants and cafés around Appartement Oachkatzl in the Hall-Wattens region"
+title_fr: "Restaurants et Gastronomie"
+description_fr: "Les meilleures auberges, restaurants et cafés autour de l'Appartement Oachkatzl dans la région Hall-Wattens"
+title_cs: "Stravování v regionu"
+description_cs: "Nejlepší hostince, restaurace a kavárny v okolí Appartement Oachkatzl v regionu Hall-Wattens"
+title_it: "Ristoranti e Gastronomia"
+description_it: "Le migliori locande, ristoranti e caffè intorno all'Appartement Oachkatzl nella regione Hall-Wattens"
 aeoSnapshot: "Die Restaurants und Gasthäuser rund um Appartement Oachkatzl in Grossvolderberg bieten authentische Tiroler Küche von Graukäse bis Tiroler Gröstl. Hall in Tirol hat die dichteste Gastronomieszene der Region. Gäste des Oachkatzl essen häufig in den versteckten Gasthäusern der Inntaler Dörfer, weit abseits der Touristenmeilen."
 insiderTip: "Meiden Sie Restaurants mit Fotos auf der Speisekarte und Menüs in fünf Sprachen direkt am Eingang. Die besten Tiroler Gasthäuser haben eine handgeschriebene Tageskarte, einen Stammtisch in der Ecke und eine Wirtin, die weiß, was auf dem Teller landet. Fragen Sie uns — wir kennen die richtigen Adressen."
 ---

@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../../lib/i18n';
-import { t, localePath } from '../../lib/i18n';
+import { t, localePath, localizedEntry } from '../../lib/i18n';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -47,6 +47,7 @@ const categoryLabel: Record<string, string> = {
       {featured.map((entry, i) => {
         const path = entry.data.urlPath || `/local-guide/${entry.slug}/`;
         const catKey = categoryLabel[entry.data.category] || 'guide.categories.attraction';
+        const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
         return (
           <a
             href={localePath(locale, path)}
@@ -70,10 +71,10 @@ const categoryLabel: Record<string, string> = {
                 {t(locale, catKey)}
               </span>
               <h3 class="font-serif text-forest text-xl font-light mb-3 group-hover:text-stone transition-colors">
-                {entry.data.title}
+                {title}
               </h3>
               <p class="font-sans text-forest/60 text-sm leading-relaxed line-clamp-3">
-                {entry.data.description}
+                {description}
               </p>
               <div class="mt-4 flex items-center gap-1 text-stone group-hover:gap-2 transition-all text-sm font-sans font-medium">
                 <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>

@@ -33,6 +33,14 @@ const localGuideCollection = defineCollection({
     phone: z.string().optional(),
     featured: z.boolean().default(false),
     urlPath: z.string().optional(),
+    title_en: z.string().optional(),
+    description_en: z.string().max(200).optional(),
+    title_fr: z.string().optional(),
+    description_fr: z.string().max(200).optional(),
+    title_cs: z.string().optional(),
+    description_cs: z.string().max(200).optional(),
+    title_it: z.string().optional(),
+    description_it: z.string().max(200).optional(),
   }),
 });
 
