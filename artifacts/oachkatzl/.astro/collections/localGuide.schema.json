@@ -1,0 +1,110 @@
+{
+  "$ref": "#/definitions/localGuide",
+  "definitions": {
+    "localGuide": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "aeoSnapshot": {
+          "type": "string"
+        },
+        "insiderTip": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "additionalProperties": false
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "village",
+            "attraction",
+            "activity",
+            "dining",
+            "transportation"
+          ]
+        },
+        "distanceFromApartment": {
+          "type": "string"
+        },
+        "openingHours": {
+          "type": "object",
+          "properties": {
+            "monday": {
+              "type": "string"
+            },
+            "tuesday": {
+              "type": "string"
+            },
+            "wednesday": {
+              "type": "string"
+            },
+            "thursday": {
+              "type": "string"
+            },
+            "friday": {
+              "type": "string"
+            },
+            "saturday": {
+              "type": "string"
+            },
+            "sunday": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "image": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false
+        },
+        "urlPath": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "aeoSnapshot",
+        "insiderTip",
+        "coordinates",
+        "category",
+        "distanceFromApartment"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
