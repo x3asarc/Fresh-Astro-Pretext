@@ -2,6 +2,7 @@
 title: "Stadtmuseum Hall in Tirol"
 description: "Stadtgeschichte, Salzgewinnung und Haller Kunstschätze im historischen Stiftsviertel — lebendige Geschichte zum Anfassen"
 category: "attraction"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2829
   lng: 11.5071

@@ -2,6 +2,7 @@
 title: "Wandern rund um Hall in Tirol"
 description: "Von der Inntalsohle bis ins Hochgebirge — die schönsten Wanderungen ab Hall in Tirol, direkt erreichbar vom Appartement Oachkatzl"
 category: "activity"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2833
   lng: 11.5067

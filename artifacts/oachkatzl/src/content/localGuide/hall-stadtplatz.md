@@ -2,6 +2,7 @@
 title: "Oberer Stadtplatz Hall"
 description: "Mittelalterlicher Marktplatz im Herzen der Haller Altstadt — gotisches Rathaus, Magdalenenbrunnen und Schauplatz der großen Feste"
 category: "attraction"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2831
   lng: 11.5063

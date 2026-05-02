@@ -113,6 +113,9 @@
           "type": "boolean",
           "default": false
         },
+        "parentSlug": {
+          "type": "string"
+        },
         "urlPath": {
           "type": "string"
         },

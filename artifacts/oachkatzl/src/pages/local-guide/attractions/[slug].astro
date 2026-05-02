@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../../components/sections/BookingCTA.astro';
+import LocalGuideSidebar from '../../../components/guide/LocalGuideSidebar.astro';
 import { localePath, t, BASE_URL } from '../../../lib/i18n';
 
 export async function getStaticPaths() {
@@ -83,7 +84,11 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
   </div>
 
   <div class="section-padding bg-offwhite">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto lg:flex lg:gap-12 lg:items-start">
+      <aside class="hidden lg:block lg:w-52 xl:w-60 flex-shrink-0 lg:sticky lg:top-24">
+        <LocalGuideSidebar currentSlug={entry.slug} locale={locale} />
+      </aside>
+      <div class="flex-1 min-w-0">
 
       <!-- AEO Snapshot -->
       <div class="mb-10 p-6 rounded-xl" style="background: rgba(184,212,227,0.2); border-left: 3px solid #B8D4E3;">
@@ -188,6 +193,7 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
           {t(locale, 'guide.book.cta')}
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
+      </div>
       </div>
     </div>
   </div>

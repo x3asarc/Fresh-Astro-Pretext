@@ -38,6 +38,7 @@ const localGuideCollection = defineCollection({
     website: z.string().url().optional(),
     phone: z.string().optional(),
     featured: z.boolean().default(false),
+    parentSlug: z.string().optional(),
     urlPath: z.string().optional(),
     title_en: z.string().optional(),
     description_en: z.string().max(200).optional(),

@@ -2,6 +2,7 @@
 title: "Stiftskirche St. Nikolaus Hall"
 description: "Bedeutendste spätgotische Hallenkirche Tirols mit Waldauf-Reliquiar und hochgotischen Netzgewölben — freier Eintritt"
 category: "attraction"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2835
   lng: 11.5075

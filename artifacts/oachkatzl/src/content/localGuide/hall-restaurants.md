@@ -2,6 +2,7 @@
 title: "Essen & Trinken in Hall in Tirol"
 description: "Tiroler Wirtshauskultur, Café-Atmosphäre und lokale Betriebe — der ehrliche Restaurantguide für Hall in Tirol"
 category: "dining"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2831
   lng: 11.5063

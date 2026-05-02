@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  currentSlug: string;
+  locale?: string;
+}
+
+const { currentSlug, locale = 'de' } = Astro.props;
+
+const allEntries = await getCollection('localGuide');
+
+function entryUrl(slug: string, category: string): string {
+  const base = locale === 'de' ? '' : `/${locale}`;
+  if (category === 'attraction') return `${base}/local-guide/attractions/${slug}/`;
+  if (category === 'activity') return `${base}/local-guide/activities/${slug}/`;
+  return `${base}/local-guide/${slug}/`;
+}
+
+const villages = allEntries
+  .filter(e => e.data.category === 'village')
+  .sort((a, b) => {
+    if (a.slug === 'hall-in-tirol') return -1;
+    if (b.slug === 'hall-in-tirol') return 1;
+    return a.data.title.localeCompare(b.data.title, 'de');
+  });
+
+const catOrder: Record<string, number> = { attraction: 0, activity: 1, dining: 2, transportation: 3 };
+
+function getChildren(villageSlug: string) {
+  return allEntries
+    .filter(e => e.data.parentSlug === villageSlug)
+    .sort((a, b) => (catOrder[a.data.category] ?? 9) - (catOrder[b.data.category] ?? 9));
+}
+
+const currentEntry = allEntries.find(e => e.slug === currentSlug);
+const activeParentSlug =
+  currentEntry?.data.parentSlug ??
+  (currentEntry?.data.category === 'village' ? currentSlug : undefined);
+
+const standaloneEntries = allEntries
+  .filter(e => e.data.category !== 'village' && !e.data.parentSlug)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'de'));
+
+const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
+---
+
+<nav class="font-sans text-sm select-none">
+  <!-- Back to index -->
+  <a
+    href={guideBase}
+    class="group flex items-center gap-1.5 text-xs text-stone hover:text-forest transition-colors mb-6 font-medium"
+  >
+    <svg class="group-hover:-translate-x-0.5 transition-transform flex-shrink-0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 5l-7 7 7 7"/>
+    </svg>
+    Lokaler Guide
+  </a>
+
+  <!-- Village tree -->
+  <div class="space-y-0.5">
+    {villages.map(village => {
+      const children = getChildren(village.slug);
+      const isCurrentPage = village.slug === currentSlug;
+      const isActiveParent = village.slug === activeParentSlug;
+      const url = entryUrl(village.slug, village.data.category);
+
+      return (
+        <div>
+          <a
+            href={url}
+            class:list={[
+              'group flex items-center gap-1.5 w-full px-2.5 py-2 rounded-lg transition-colors text-xs font-medium leading-snug',
+              isCurrentPage
+                ? 'bg-forest/10 text-forest'
+                : 'text-forest/65 hover:text-forest hover:bg-forest/5',
+            ]}
+          >
+            {children.length > 0 ? (
+              <svg
+                class:list={['flex-shrink-0 transition-transform duration-150', isActiveParent ? 'rotate-90' : '']}
+                xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+              >
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            ) : (
+              <span class="w-[9px] flex-shrink-0"/>
+            )}
+            {village.data.title}
+          </a>
+
+          {isActiveParent && children.length > 0 && (
+            <div class="ml-4 mt-0.5 pl-2.5 border-l border-stone/25 pb-1 space-y-0.5">
+              {children.map(child => {
+                const childUrl = entryUrl(child.slug, child.data.category);
+                const isActive = child.slug === currentSlug;
+                return (
+                  <a
+                    href={childUrl}
+                    class:list={[
+                      'block px-2.5 py-1.5 rounded-md transition-colors text-[11px] leading-snug',
+                      isActive
+                        ? 'bg-gold/20 text-forest font-semibold'
+                        : 'text-forest/55 hover:text-forest hover:bg-forest/5',
+                    ]}
+                  >
+                    {child.data.title}
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  {standaloneEntries.length > 0 && (
+    <div class="mt-5 pt-5 border-t border-stone/20">
+      <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
+        Weitere Themen
+      </p>
+      <div class="space-y-0.5">
+        {standaloneEntries.map(entry => {
+          const url = entryUrl(entry.slug, entry.data.category);
+          const isActive = entry.slug === currentSlug;
+          return (
+            <a
+              href={url}
+              class:list={[
+                'block px-2.5 py-1.5 rounded-md transition-colors text-[11px] leading-snug',
+                isActive
+                  ? 'bg-forest/10 text-forest font-semibold'
+                  : 'text-forest/55 hover:text-forest hover:bg-forest/5',
+              ]}
+            >
+              {entry.data.title}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  )}
+</nav>

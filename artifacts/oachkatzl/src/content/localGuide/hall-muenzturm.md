@@ -2,6 +2,7 @@
 title: "Münzturm & Burg Hasegg"
 description: "Kaiserliche Münzprägestätte und Wahrzeichen von Hall — Geburtsort des ersten Guldiners Europas und der ersten Münzmaschine der Geschichte"
 category: "attraction"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2822
   lng: 11.5038

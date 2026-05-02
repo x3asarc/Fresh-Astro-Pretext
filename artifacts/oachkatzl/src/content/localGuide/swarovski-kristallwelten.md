@@ -2,6 +2,7 @@
 title: "Swarovski Kristallwelten"
 description: "Österreichs meistbesuchte Sehenswürdigkeit außerhalb Wiens — 17 Wunderkammern und ein unterirdischer Kristallpalast, 8 Minuten von Oachkatzl"
 category: "attraction"
+parentSlug: "wattens"
 coordinates:
   lat: 47.2928
   lng: 11.5964

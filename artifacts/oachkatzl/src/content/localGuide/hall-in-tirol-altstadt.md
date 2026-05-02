@@ -2,6 +2,7 @@
 title: "Hall in Tirol Altstadt"
 description: "Mittelalterlicher Stadtgrundriss mit Münzturm, autofreier Altstadt und versteckten Bäckereigassen — 12 Minuten vom Appartement Oachkatzl"
 category: "attraction"
+parentSlug: "hall-in-tirol"
 coordinates:
   lat: 47.2833
   lng: 11.5067

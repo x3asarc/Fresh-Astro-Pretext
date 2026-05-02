@@ -2,6 +2,7 @@
 title: "Karlskirche Volders"
 description: "Außergewöhnliches Barockjuwel in Volders — die unverwechselbare Rundkirche gilt als Meisterwerk der Tiroler Barockarchitektur"
 category: "attraction"
+parentSlug: "volders"
 coordinates:
   lat: 47.3292
   lng: 11.5864
