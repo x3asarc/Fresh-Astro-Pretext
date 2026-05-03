@@ -97,12 +97,49 @@ const allTranslations = { de, en, fr, cs, it };
     }, { threshold: 0.12 });
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-    // ── Header scroll effect ──────────────────────────────────────────────────
-    const header = document.getElementById('main-header');
+    // ── Header scroll + adaptive wordmark ────────────────────────────────────
+    // Pretext: measure all dark-section bounds ONCE at init so the scroll
+    // handler runs pure arithmetic — zero DOM reads per frame.
+    const header   = document.getElementById('main-header');
+    const wordmark = document.getElementById('header-wordmark');
+
     if (header) {
-      window.addEventListener('scroll', () => {
-        header.classList.toggle('header-scrolled', window.scrollY > 60);
-      }, { passive: true });
+      type Band = { top: number; bottom: number };
+      const darkBands: Band[] = [];
+
+      // Collect dark-background elements: local-guide heroes, BookingCTA,
+      // and the homepage hero bg div.
+      document.querySelectorAll<HTMLElement>(
+        '[style*="#1C2B1E"], [style*="#1c2b1e"], #hero-bg'
+      ).forEach(el => {
+        // For the hero-bg inner div, measure its containing section instead
+        const root = el.id === 'hero-bg'
+          ? (el.closest('section') ?? el)
+          : el;
+        const rect = root.getBoundingClientRect();
+        darkBands.push({
+          top:    rect.top    + window.scrollY,
+          bottom: rect.bottom + window.scrollY,
+        });
+      });
+
+      function isOverDark(): boolean {
+        // Does any dark band overlap the 64px header zone?
+        const hTop    = window.scrollY;
+        const hBottom = window.scrollY + 64;
+        return darkBands.some(b => b.top < hBottom && b.bottom > hTop);
+      }
+
+      function updateHeader() {
+        const scrolled = window.scrollY > 60;
+        const overDark = isOverDark();
+        header!.classList.toggle('header-scrolled',   scrolled);
+        header!.classList.toggle('header-over-light', !overDark);
+        wordmark?.classList.toggle('wordmark-dark',   !overDark);
+      }
+
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader(); // set correct state for restored scroll positions
     }
 
     // ── Client-side language switcher ─────────────────────────────────────────

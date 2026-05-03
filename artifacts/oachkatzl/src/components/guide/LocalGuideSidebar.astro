@@ -367,13 +367,14 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     font-weight: 500;
     color: #2D4A3E;
     pointer-events: none;
-    background: rgba(248, 245, 240, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    /* Shared glass-shell tokens — same visual language as the nav pills */
+    background: rgba(248, 245, 240, 0.72);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     padding: 5px 13px 5px 11px;
     border-radius: 20px;
-    border: 1px solid rgba(184, 168, 144, 0.3);
-    box-shadow: 0 3px 16px rgba(28, 43, 30, 0.14);
+    border: 1px solid var(--glass-border-ol);
+    box-shadow: var(--glass-shadow-ol);
     z-index: 50;
     /* Hidden before JS runs (clip-path becomes the visibility control after init) */
     opacity: 0;

@@ -24,8 +24,8 @@ const navLinks = [
 >
   <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
 
-    <!-- Logo / Brand -->
-    <a href={localePath(locale, '/')} class="flex-shrink-0 text-white drop-shadow-sm group" data-astro-prefetch>
+    <!-- Logo / Brand — color driven by JS dark-band detection, CSS handles transition -->
+    <a href={localePath(locale, '/')} id="header-wordmark" class="flex-shrink-0 group" data-astro-prefetch>
       <span class="font-serif text-lg font-semibold tracking-wide group-hover:opacity-80 transition-opacity">
         Oachkatzl
       </span>
