@@ -61,7 +61,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 {tocHeadings.length > 0 && (
   <nav
     id="mobile-dock-rail"
-    class="lg:hidden flex flex-col items-center pt-6 pb-4"
+    class="lg:hidden flex flex-col items-center"
     style="gap: 8px;"
     aria-label="Seitenabschnitte"
   >
@@ -240,6 +240,17 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   #mobile-dock-rail {
     position: relative;
   }
+  /* Fixed + vertically centred to the viewport on mobile */
+  @media (max-width: 1023px) {
+    #mobile-dock-rail {
+      position: fixed;
+      top: 50vh;
+      left: 0;
+      width: 40px;
+      transform: translateY(-50%);
+      z-index: 40;
+    }
+  }
   /* Thin line connecting the dots — shows the rail is intentional navigation */
   #mobile-dock-rail::before {
     content: '';
@@ -310,6 +321,12 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     opacity: 0;
     clip-path: inset(0 100% 0 0 round 20px);
   }
+  /* Respect system reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .dock-item, .dock-dot, .dock-label {
+      transition-duration: 0ms !important;
+    }
+  }
 </style>
 
 <script>
@@ -338,9 +355,14 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     const naturalCenters = items.map(el => el.offsetTop + el.offsetHeight / 2);
     let railTop = dockRail.getBoundingClientRect().top;
 
+    // With position:fixed the rail doesn't move on scroll, but re-cache on enter for safety
     dockRail.addEventListener('pointerenter', () => {
-      railTop = dockRail.getBoundingClientRect().top;  // re-cache after sticky shift
+      railTop = dockRail.getBoundingClientRect().top;
     }, { passive: true });
+
+    // ── Haptic state ───────────────────────────────────────────────────────────
+    let lastPivotIdx = -1;
+    const vibrate = (ms: number) => { try { navigator.vibrate?.(ms); } catch (_) {} };
 
     // ── Animation: pure arithmetic — zero DOM reads ───────────────────────────
     function applyDock(clientY: number) {
@@ -358,6 +380,11 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       const pivotIdx = naturalCenters.reduce(
         (best, c, i) => Math.abs(c - localY) < Math.abs(naturalCenters[best] - localY) ? i : best, 0
       );
+
+      // Haptic bump each time the finger crosses into a new item's zone
+      if (pivotIdx !== lastPivotIdx && lastPivotIdx !== -1) vibrate(6);
+      lastPivotIdx = pivotIdx;
+
       const magCenters: number[] = new Array(n);
       magCenters[pivotIdx] = naturalCenters[pivotIdx];
       for (let i = pivotIdx + 1; i < n; i++) {
@@ -390,6 +417,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     }
 
     function resetDock() {
+      lastPivotIdx = -1;
       items.forEach((item, i) => {
         item.style.transition = 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)';
         item.style.transform  = 'translateY(0)';
@@ -435,7 +463,13 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   }
 
   const dockLinks = document.querySelectorAll('[data-dock-item]');
+  let lastDockId = '';
   function activateDock(id: string) {
+    // Subtle haptic when scroll-spy flips the active section (Android only)
+    if (id !== lastDockId && lastDockId !== '') {
+      try { navigator.vibrate?.(4); } catch (_) {}
+    }
+    lastDockId = id;
     dockLinks.forEach(l => {
       l.getAttribute('data-dock-item') === id
         ? l.setAttribute('data-active', '')
