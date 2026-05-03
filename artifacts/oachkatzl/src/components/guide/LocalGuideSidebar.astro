@@ -14,8 +14,14 @@ const tocHeadings = headings.filter(h => h.depth === 2);
 
 const allEntries = await getCollection('localGuide');
 
-function entryUrl(slug: string, category: string): string {
+function entryUrl(slug: string, category: string, urlPath?: string): string {
   const base = locale === 'de' ? '' : `/${locale}`;
+  // urlPath in frontmatter is the authoritative source — no code change needed when adding content
+  if (urlPath) {
+    const path = urlPath.endsWith('/') ? urlPath : `${urlPath}/`;
+    return `${base}${path}`;
+  }
+  // Fallback: derive from category (for entries that predate the urlPath field)
   if (category === 'attraction') return `${base}/local-guide/attractions/${slug}/`;
   if (category === 'activity') return `${base}/local-guide/activities/${slug}/`;
   return `${base}/local-guide/${slug}/`;
@@ -93,7 +99,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       const children = getChildren(village.slug);
       const isCurrentPage = village.slug === currentSlug;
       const isActiveParent = village.slug === activeParentSlug;
-      const url = entryUrl(village.slug, village.data.category);
+      const url = entryUrl(village.slug, village.data.category, village.data.urlPath);
 
       const showTocInTree = isCurrentPage && tocHeadings.length > 0;
       const showChildrenInTree = isActiveParent && !showTocInTree && children.length > 0;
@@ -142,7 +148,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
           {showChildrenInTree && (
             <div class="ml-4 mt-0.5 pl-2.5 border-l border-stone/25 pb-1 space-y-0.5">
               {children.map(child => {
-                const childUrl = entryUrl(child.slug, child.data.category);
+                const childUrl = entryUrl(child.slug, child.data.category, child.data.urlPath);
                 const isActive = child.slug === currentSlug;
                 return (
                   <a
@@ -192,7 +198,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       </p>
       <div class="space-y-0.5">
         {standaloneEntries.map(entry => {
-          const url = entryUrl(entry.slug, entry.data.category);
+          const url = entryUrl(entry.slug, entry.data.category, entry.data.urlPath);
           const isActive = entry.slug === currentSlug;
           return (
             <a
