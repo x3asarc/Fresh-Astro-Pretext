@@ -120,32 +120,58 @@ body {
  * Defaults to white (over dark hero image).  JS adds .wordmark-dark when the
  * header drifts over a light section — no DOM read on each scroll frame.
  *
- * The wordmark gets its own soft frosted-glass cloud so page text scrolling
- * behind the transparent header never bleeds through the brand mark.
- * overflow:hidden clips the backdrop-filter to the capsule border-radius.
+ * Cloud glow: a ::before pseudo-element carries the backdrop-filter + a
+ * radial-gradient mask that dissolves to nothing before reaching the element
+ * boundary — same soft-dissolve technique as #dock-backdrop.  No border, no
+ * hard pill edge, no overflow:hidden required.  The "cloud" extends ~10px
+ * beyond the text and then fades out entirely.
  * ─────────────────────────────────────────────────────────────────────────── */
 #header-wordmark {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.9rem;
-  border-radius: 50px;
-  overflow: hidden;
-  backdrop-filter:         blur(20px) saturate(1.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  background: rgba(255, 255, 255, 0.07);
+  padding: 4px 6px;
   color: white;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   text-decoration: none;
-  transition:
-    color       400ms ease,
-    background  350ms ease,
-    text-shadow 400ms ease;
+  transition: color 400ms ease, text-shadow 400ms ease;
+}
+
+#header-wordmark::before {
+  content: '';
+  position: absolute;
+  /* ~10 px breathing room above/below, ~14 px left/right so the glow can
+     fade to zero before it hits the element edge */
+  inset: -10px -14px;
+  backdrop-filter:         blur(20px) saturate(1.45);
+  -webkit-backdrop-filter: blur(20px) saturate(1.45);
+  background: rgba(255, 255, 255, 0.09);
+  /* Radial mask: fully opaque at the core (behind the text), then dissolves.
+     No rectangle is ever visible — identical strategy to #dock-backdrop. */
+  mask-image: radial-gradient(
+    ellipse at 50% 50%,
+    black            0%,
+    rgba(0,0,0,0.80) 36%,
+    rgba(0,0,0,0.28) 60%,
+    transparent      80%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 50%,
+    black            0%,
+    rgba(0,0,0,0.80) 36%,
+    rgba(0,0,0,0.28) 60%,
+    transparent      80%
+  );
+  pointer-events: none;
 }
 
 #header-wordmark.wordmark-dark {
   color: var(--color-forest);
   text-shadow: none;
-  background: rgba(248, 245, 240, 0.18);
+}
+
+#header-wordmark.wordmark-dark::before {
+  background: rgba(248, 245, 240, 0.16);
 }
 
 /* Hero overlay */

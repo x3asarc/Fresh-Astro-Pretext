@@ -564,30 +564,31 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   }
 
   // ── Dock scroll-in visibility ───────────────────────────────────────────────
-  // Hidden by default (CSS opacity:0). Fades in once the white content section
-  // reaches the dock's vertical position (50vh). Precompute the threshold once
-  // so the scroll handler makes zero DOM reads.
+  // Hidden by default (CSS opacity:0). Fades in only after the dark hero
+  // section has fully scrolled off screen — guarantees the rail never appears
+  // while any of the dark/image hero area is still visible.
   if (dockRail) {
-    const contentSection = document.querySelector<HTMLElement>('.bg-offwhite');
-    if (contentSection) {
-      // Absolute Y of the content section's top edge (= hero height essentially)
-      const sectionAbsTop = contentSection.getBoundingClientRect().top + window.scrollY;
-      // Show when ~70% of the hero has scrolled away, so the dock is clearly
-      // sitting over the white content zone — not over the dark hero image.
-      // Using a fraction of sectionAbsTop keeps the rule proportional regardless
-      // of how tall the hero happens to be on a given page.
-      const showThreshold = sectionAbsTop * 0.70;
+    // Use the same dark-hero selector as the header dark-band detection so both
+    // systems stay in sync. The dock waits until scrollY >= the hero's bottom
+    // absolute Y, meaning the entire hero has gone above the viewport.
+    const darkHero = document.querySelector<HTMLElement>(
+      '[style*="#1C2B1E"], [style*="#1c2b1e"]'
+    );
 
-      function updateDockVisibility() {
-        dockRail!.classList.toggle('dock-visible', window.scrollY >= showThreshold);
-      }
-
-      window.addEventListener('scroll', updateDockVisibility, { passive: true });
-      updateDockVisibility(); // respect restored scroll position on load
-    } else {
-      // No distinct hero section — show immediately
-      dockRail.classList.add('dock-visible');
+    let showThreshold = 0;
+    if (darkHero) {
+      // Absolute Y of the hero's bottom edge measured at load (scroll=0).
+      const heroRect = darkHero.getBoundingClientRect();
+      showThreshold = heroRect.bottom + window.scrollY;
     }
+    // If no dark hero found, showThreshold stays 0 → dock appears immediately.
+
+    function updateDockVisibility() {
+      dockRail!.classList.toggle('dock-visible', window.scrollY >= showThreshold);
+    }
+
+    window.addEventListener('scroll', updateDockVisibility, { passive: true });
+    updateDockVisibility(); // respect restored scroll position on load
   }
 
   // ── Scroll spy ─────────────────────────────────────────────────────────────
