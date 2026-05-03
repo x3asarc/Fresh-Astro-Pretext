@@ -1,0 +1,135 @@
+alright, thats better., an issue though, whenever i touchz the slider, it spawns the titles of the section, but they stay, and only move if i touch a different part of the slider, and dont go away. they should go away when not touched., myust be super dynamic
+
+You’re seeing that because the labels only ever get updated on pointermove inside the rail, and you never fully reset them on “interaction end” (pointer leaves or finger lifts). On touch, you also don’t get a natural pointerleave while still inside the element, so the last state “sticks.”
+
+Here’s how to make it truly dynamic: labels appear only while interacting, and disappear as soon as you stop touching/hovering.
+
+1. Core fix: track “active interaction”
+Add a simple isActive flag and reset everything on pointerup/pointercancel and pointerleave of the rail.
+
+js
+const dock = document.querySelector('.dock');
+const items = Array.from(document.querySelectorAll('.dock-item'));
+const labelWidths = [];
+let isActive = false;
+
+// Pre-measure pattern
+items.forEach(item => {
+  const label = item.querySelector('.label');
+  label.style.clipPath = 'inset(0 0 0 0 round 20px)';
+  labelWidths.push(label.getBoundingClientRect().width);
+  label.style.clipPath = 'inset(0 100% 0 0 round 20px)';
+});
+
+const INFLUENCE_RADIUS = 110;
+const MAX_SCALE = 3;
+
+function resetDock() {
+  items.forEach(item => {
+    item.querySelector('.dot').style.transform = 'scale(1)';
+    item.querySelector('.label').style.clipPath = 'inset(0 100% 0 0 round 20px)';
+    item.style.transform = 'translateY(0)';
+  });
+}
+
+// Start interaction (mouse or touch)
+dock.addEventListener('pointerdown', (e) => {
+  isActive = true;
+  dock.setPointerCapture(e.pointerId);
+});
+
+dock.addEventListener('pointermove', (e) => {
+  if (!isActive) return;
+
+  const dockRect = dock.getBoundingClientRect();
+  const mouseY = e.clientY;
+
+  // Optional: if pointer drifts far away horizontally, treat as inactive
+  if (e.clientX > dockRect.right + 40 || e.clientX < dockRect.left - 40) {
+    resetDock();
+    return;
+  }
+
+  let closestIdx = 0;
+  let minDist = Infinity;
+
+  items.forEach((item, i) => {
+    const rect = item.getBoundingClientRect();
+    const centerY = rect.top + rect.height / 2;
+    const dist = Math.abs(mouseY - centerY);
+    if (dist < minDist) {
+      minDist = dist;
+      closestIdx = i;
+    }
+  });
+
+  items.forEach((item, i) => {
+    const rect = item.getBoundingClientRect();
+    const centerY = rect.top + rect.height / 2;
+    const dist = Math.abs(mouseY - centerY);
+    const influence = Math.max(0, 1 - dist / INFLUENCE_RADIUS);
+    const scale = 1 + (MAX_SCALE - 1) * influence;
+
+    const label = item.querySelector('.label');
+    const dot = item.querySelector('.dot');
+
+    // Only show labels while there's some influence AND we're active
+    if (influence > 0.01) {
+      const fullWidth = labelWidths[i] + 16; // padding
+      const revealWidth = fullWidth * influence;
+      label.style.clipPath = `inset(0 calc(100% - ${revealWidth}px) 0 0 round 20px)`;
+    } else {
+      label.style.clipPath = 'inset(0 100% 0 0 round 20px)';
+    }
+
+    dot.style.transform = `scale(${scale})`;
+
+    const dir = i < closestIdx ? -1 : (i > closestIdx ? 1 : 0);
+    const pushY = dir * (scale - 1) * 8 * influence;
+    item.style.transform = `translateY(${pushY}px)`;
+  });
+});
+
+// End interaction: finger up, cancel, or leaving the dock
+dock.addEventListener('pointerup', (e) => {
+  isActive = false;
+  dock.releasePointerCapture(e.pointerId);
+  resetDock();
+});
+
+dock.addEventListener('pointercancel', (e) => {
+  isActive = false;
+  dock.releasePointerCapture(e.pointerId);
+  resetDock();
+});
+
+dock.addEventListener('pointerleave', () => {
+  isActive = false;
+  resetDock();
+});
+Key changes vs. your current behavior:
+
+isActive is only true while finger is down / mouse pressed over the rail.
+
+pointerup and pointercancel explicitly reset scale, translate, and clip-path for all items.
+
+pointerleave is a fallback if the pointer exits the rail with no pointerup (desktop hover scenario).
+
+2. Make dots transparent to pointer if needed
+On some setups, the dot or pill might “steal” the pointer from the rail so the pointerup hits the child, not the .dock. If that happens, force events to be captured by the dock:
+
+css
+.dot,
+.label {
+  pointer-events: none;
+}
+Now the .dock always receives pointerdown/move/up, so your reset logic is reliable across devices.
+
+3. Behavior you’ll get
+Touch and drag on the rail: labels appear and animate as you move.
+
+Lift your finger anywhere: everything snaps back to resting state, labels gone.
+
+Hover with mouse: labels show while the pointer is over; leaving the rail hides them automatically.
+
+If you paste this into your existing Replit dock and it still “sticks,” send me the current HTML structure for .dock and .dock-item, and I’ll wire it exactly to your markup.

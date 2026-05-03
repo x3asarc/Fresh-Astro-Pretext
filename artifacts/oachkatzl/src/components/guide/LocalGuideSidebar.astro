@@ -432,13 +432,48 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       });
     }
 
-    let rafId = 0;
+    // ── Pointer event wiring ──────────────────────────────────────────────────
+    // The core problem on touch: pointerleave doesn't fire when a finger lifts.
+    // Fix: setPointerCapture on pointerdown so pointerup/pointercancel always
+    // reach the rail, even if the finger moved outside it.
+    let rafId  = 0;
+    let active = false;
+
+    dockRail.addEventListener('pointerdown', (e: PointerEvent) => {
+      active = true;
+      dockRail.setPointerCapture(e.pointerId);
+    }, { passive: true });
+
     dockRail.addEventListener('pointermove', (e: PointerEvent) => {
+      // Touch: only animate while finger is actually pressed
+      if (e.pointerType === 'touch' && !active) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => applyDock(e.clientY));
     }, { passive: true });
-    dockRail.addEventListener('pointerleave', resetDock, { passive: true });
-    dockRail.addEventListener('pointerup',    resetDock, { passive: true });
+
+    // Finger lifts — guaranteed via pointer capture
+    dockRail.addEventListener('pointerup', (e: PointerEvent) => {
+      active = false;
+      dockRail.releasePointerCapture(e.pointerId);
+      cancelAnimationFrame(rafId);
+      resetDock();
+    }, { passive: true });
+
+    // Finger cancelled (scroll gesture takeover, incoming call overlay, etc.)
+    dockRail.addEventListener('pointercancel', (e: PointerEvent) => {
+      active = false;
+      dockRail.releasePointerCapture(e.pointerId);
+      cancelAnimationFrame(rafId);
+      resetDock();
+    }, { passive: true });
+
+    // Mouse leaves the rail without pressing — desktop hover exit
+    dockRail.addEventListener('pointerleave', (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') {
+        cancelAnimationFrame(rafId);
+        resetDock();
+      }
+    }, { passive: true });
   }
 
   // ── Scroll spy ─────────────────────────────────────────────────────────────
