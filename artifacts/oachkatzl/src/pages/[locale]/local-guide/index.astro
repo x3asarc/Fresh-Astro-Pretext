@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../../components/sections/BookingCTA.astro';
 import LocalGuideSidebar from '../../../components/guide/LocalGuideSidebar.astro';
+import LocalGuideMap from '../../../components/guide/LocalGuideMap.astro';
 import { getCollection } from 'astro:content';
 import { localePath, t, localizedEntry } from '../../../lib/i18n';
 import type { Locale } from '../../../lib/i18n';
@@ -25,6 +26,7 @@ const attractions = allEntries.filter(e => e.data.category === 'attraction');
 const activities = allEntries.filter(e => e.data.category === 'activity');
 const dining = allEntries.filter(e => e.data.category === 'dining');
 const transportation = allEntries.filter(e => e.data.category === 'transportation');
+const events = allEntries.filter(e => e.data.category === 'event');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -42,11 +44,34 @@ const categories: CategoryGroup[] = [
   { labelKey: 'guide.categories.activity',       id: 'activities',     entries: activities },
   { labelKey: 'guide.categories.dining',         id: 'dining',         entries: dining },
   { labelKey: 'guide.categories.transportation', id: 'transportation', entries: transportation },
+  { labelKey: 'guide.categories.event',          id: 'events',         entries: events },
 ];
 
 const categoryHeadings = categories
   .filter(cat => cat.entries.length > 0)
   .map(cat => ({ depth: 2, slug: cat.id, text: t(locale, cat.labelKey) }));
+
+// Build location pins for the map
+const locationPins = allEntries
+  .filter(e => e.data.coordinates)
+  .map(e => {
+    const url = e.data.urlPath
+      ? localePath(locale, e.data.urlPath)
+      : e.data.category === 'attraction'
+        ? localePath(locale, `/local-guide/attractions/${e.slug}/`)
+        : e.data.category === 'activity'
+          ? localePath(locale, `/local-guide/activities/${e.slug}/`)
+          : localePath(locale, `/local-guide/${e.slug}/`);
+    return {
+      title: localizedEntry(e.data as any, locale).title,
+      description: localizedEntry(e.data as any, locale).description,
+      lat: e.data.coordinates.lat,
+      lng: e.data.coordinates.lng,
+      category: e.data.category,
+      distance: e.data.distanceFromApartment,
+      url,
+    };
+  });
 ---
 
 <BaseLayout
@@ -65,6 +90,28 @@ const categoryHeadings = categories
       <p class="text-white/60 font-sans text-base mt-4 max-w-2xl" data-i18n="guide.subtitle">
         {t(locale, 'guide.subtitle')}
       </p>
+
+      <!-- View toggle -->
+      <div class="mt-6 flex gap-2">
+        <button
+          id="view-list-btn"
+          class="guide-view-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all"
+          style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.25);"
+          aria-pressed="true"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          List View
+        </button>
+        <button
+          id="view-map-btn"
+          class="guide-view-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all"
+          style="background: transparent; color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.15);"
+          aria-pressed="false"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          Map View
+        </button>
+      </div>
     </div>
   </div>
 
@@ -81,68 +128,132 @@ const categoryHeadings = categories
       </aside>
 
       <div class="flex-1 min-w-0">
-        <div class="max-w-3xl mb-16">
-          <p class="font-sans text-stone text-xs tracking-[0.3em] uppercase mb-3" data-i18n="guide.overview">
-            {t(locale, 'guide.overview')}
-          </p>
-          <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300;" data-i18n="guide.region.title">
-            {t(locale, 'guide.region.title')}
-          </h2>
-          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-4" data-i18n="guide.region.desc1">
-            {t(locale, 'guide.region.desc1')}
-          </p>
-          <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]" data-i18n="guide.region.desc2">
-            {t(locale, 'guide.region.desc2')}
-          </p>
+
+        <!-- List view -->
+        <div id="guide-list-view">
+          <div class="max-w-3xl mb-16">
+            <p class="font-sans text-stone text-xs tracking-[0.3em] uppercase mb-3" data-i18n="guide.overview">
+              {t(locale, 'guide.overview')}
+            </p>
+            <h2 class="font-serif text-forest mb-6" style="font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300;" data-i18n="guide.region.title">
+              {t(locale, 'guide.region.title')}
+            </h2>
+            <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem] mb-4" data-i18n="guide.region.desc1">
+              {t(locale, 'guide.region.desc1')}
+            </p>
+            <p class="font-sans text-forest/70 leading-relaxed text-[0.9375rem]" data-i18n="guide.region.desc2">
+              {t(locale, 'guide.region.desc2')}
+            </p>
+          </div>
+
+          <article>
+            {categories.map((cat) => cat.entries.length > 0 && (
+              <div class="mb-16">
+                <h2
+                  id={cat.id}
+                  class="font-serif text-forest text-2xl font-light mb-8 pb-4 border-b border-stone/20"
+                  data-i18n={cat.labelKey}
+                >
+                  {t(locale, cat.labelKey)}
+                </h2>
+                <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {cat.entries.map((entry) => {
+                    const path = entry.data.urlPath
+                      ? entry.data.urlPath
+                      : entry.data.category === 'attraction'
+                        ? `/local-guide/attractions/${entry.slug}/`
+                        : entry.data.category === 'activity'
+                          ? `/local-guide/activities/${entry.slug}/`
+                          : `/local-guide/${entry.slug}/`;
+                    const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
+                    return (
+                      <a
+                        href={localePath(locale, path)}
+                        class="group block p-6 rounded-xl border border-stone/15 hover:border-stone/40 transition-all duration-200 hover:shadow-md"
+                        style="background: white;"
+                        data-astro-prefetch
+                      >
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                          <h3 class="font-serif text-forest text-xl font-light group-hover:text-stone transition-colors">
+                            {title}
+                          </h3>
+                          <span class="text-xs font-sans text-stone/60 flex-shrink-0 mt-1">
+                            {entry.data.distanceFromApartment}
+                          </span>
+                        </div>
+                        <p class="font-sans text-forest/60 text-sm leading-relaxed line-clamp-3 mb-4">
+                          {description}
+                        </p>
+                        <span class="inline-flex items-center gap-1 text-stone text-xs font-sans font-medium group-hover:gap-2 transition-all">
+                          <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </article>
         </div>
 
-        <article>
-          {categories.map((cat) => cat.entries.length > 0 && (
-            <div class="mb-16">
-              <h2
-                id={cat.id}
-                class="font-serif text-forest text-2xl font-light mb-8 pb-4 border-b border-stone/20"
-                data-i18n={cat.labelKey}
-              >
-                {t(locale, cat.labelKey)}
-              </h2>
-              <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {cat.entries.map((entry) => {
-                  const path = entry.data.urlPath || `/local-guide/${entry.slug}/`;
-                  const { title, description } = localizedEntry(entry.data as { title: string; description: string; [key: string]: unknown }, locale);
-                  return (
-                    <a
-                      href={localePath(locale, path)}
-                      class="group block p-6 rounded-xl border border-stone/15 hover:border-stone/40 transition-all duration-200 hover:shadow-md"
-                      style="background: white;"
-                      data-astro-prefetch
-                    >
-                      <div class="flex items-start justify-between gap-3 mb-3">
-                        <h3 class="font-serif text-forest text-xl font-light group-hover:text-stone transition-colors">
-                          {title}
-                        </h3>
-                        <span class="text-xs font-sans text-stone/60 flex-shrink-0 mt-1">
-                          {entry.data.distanceFromApartment}
-                        </span>
-                      </div>
-                      <p class="font-sans text-forest/60 text-sm leading-relaxed line-clamp-3 mb-4">
-                        {description}
-                      </p>
-                      <span class="inline-flex items-center gap-1 text-stone text-xs font-sans font-medium group-hover:gap-2 transition-all">
-                        <span data-i18n="guide.read_more">{t(locale, 'guide.read_more')}</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </article>
-      </div>
+        <!-- Map view -->
+        <div id="guide-map-view" class="hidden">
+          <p class="font-sans text-forest/60 text-sm mb-6">
+            <strong class="font-semibold text-forest">{locationPins.length} locations</strong> around Appartement Oachkatzl — click a marker for details.
+          </p>
+          <LocalGuideMap locations={locationPins} />
+        </div>
 
+      </div>
     </div>
   </section>
 
   <BookingCTA locale={locale} />
 </BaseLayout>
+
+<script>
+  const listBtn = document.getElementById('view-list-btn') as HTMLButtonElement;
+  const mapBtn = document.getElementById('view-map-btn') as HTMLButtonElement;
+  const listView = document.getElementById('guide-list-view');
+  const mapView = document.getElementById('guide-map-view');
+
+  const ACTIVE_STYLE = { bg: 'rgba(255,255,255,0.15)', color: 'white', border: '1px solid rgba(255,255,255,0.25)' };
+  const INACTIVE_STYLE = { bg: 'transparent', color: 'rgba(255,255,255,0.65)', border: '1px solid rgba(255,255,255,0.15)' };
+
+  function setListView() {
+    listView?.classList.remove('hidden');
+    mapView?.classList.add('hidden');
+    applyStyle(listBtn, ACTIVE_STYLE);
+    applyStyle(mapBtn, INACTIVE_STYLE);
+    listBtn.setAttribute('aria-pressed', 'true');
+    mapBtn.setAttribute('aria-pressed', 'false');
+    sessionStorage.setItem('guide-view', 'list');
+  }
+
+  function setMapView() {
+    listView?.classList.add('hidden');
+    mapView?.classList.remove('hidden');
+    applyStyle(mapBtn, ACTIVE_STYLE);
+    applyStyle(listBtn, INACTIVE_STYLE);
+    mapBtn.setAttribute('aria-pressed', 'true');
+    listBtn.setAttribute('aria-pressed', 'false');
+    sessionStorage.setItem('guide-view', 'map');
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 100);
+  }
+
+  function applyStyle(btn: HTMLButtonElement, style: { bg: string; color: string; border: string }) {
+    btn.style.background = style.bg;
+    btn.style.color = style.color;
+    btn.style.border = style.border;
+  }
+
+  listBtn?.addEventListener('click', setListView);
+  mapBtn?.addEventListener('click', setMapView);
+
+  const saved = sessionStorage.getItem('guide-view');
+  const preferMap = !saved && window.innerWidth >= 768;
+  if (saved === 'map' || preferMap) {
+    setMapView();
+  }
+</script>

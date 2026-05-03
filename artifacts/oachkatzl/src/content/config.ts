@@ -1,5 +1,10 @@
 import { defineCollection, z } from 'astro:content';
 
+const faqItem = z.object({
+  question: z.string(),
+  answer: z.string(),
+});
+
 const localGuideCollection = defineCollection({
   type: 'content',
   schema: z.object({
@@ -23,7 +28,7 @@ const localGuideCollection = defineCollection({
       lat: z.number(),
       lng: z.number(),
     }),
-    category: z.enum(['village', 'attraction', 'activity', 'dining', 'transportation']),
+    category: z.enum(['village', 'attraction', 'activity', 'dining', 'transportation', 'event']),
     distanceFromApartment: z.string(),
     openingHours: z.object({
       monday: z.string().optional(),
@@ -40,6 +45,8 @@ const localGuideCollection = defineCollection({
     featured: z.boolean().default(false),
     parentSlug: z.string().optional(),
     urlPath: z.string().optional(),
+    pubDate: z.string().optional(),
+    faq: z.array(faqItem).optional(),
     title_en: z.string().optional(),
     description_en: z.string().max(200).optional(),
     title_fr: z.string().optional(),

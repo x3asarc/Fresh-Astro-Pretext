@@ -6,6 +6,7 @@ import LocalGuideSidebar from '../../../../components/guide/LocalGuideSidebar.as
 import { getCollection } from 'astro:content';
 import { localePath, t, localizedEntry, BASE_URL } from '../../../../lib/i18n';
 import type { Locale } from '../../../../lib/i18n';
+import FAQSection from '../../../../components/guide/FAQSection.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('localGuide');
@@ -144,6 +145,11 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
         prose-li:my-1">
         <Content />
       </article>
+
+      <!-- FAQ Section -->
+      {(entry.data as any).faq && (entry.data as any).faq.length > 0 && (
+        <FAQSection items={(entry.data as any).faq} />
+      )}
 
       <!-- External Links -->
       {externalLinks && externalLinks.length > 0 && (

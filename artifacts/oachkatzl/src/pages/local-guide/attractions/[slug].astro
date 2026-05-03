@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
 import BookingCTA from '../../../components/sections/BookingCTA.astro';
 import LocalGuideSidebar from '../../../components/guide/LocalGuideSidebar.astro';
+import FAQSection from '../../../components/guide/FAQSection.astro';
 import { localePath, t, BASE_URL } from '../../../lib/i18n';
 
 export async function getStaticPaths() {
@@ -22,8 +23,7 @@ const locale = 'de';
 const allEntries = await getCollection('localGuide');
 const parentEntry = entry.data.parentSlug ? allEntries.find((e: any) => e.slug === entry.data.parentSlug) : null;
 
-const schema = {
-  '@context': 'https://schema.org',
+const placeSchema = {
   '@type': 'TouristAttraction',
   name: entry.data.title,
   description: entry.data.description,
@@ -36,6 +36,44 @@ const schema = {
   ...(entry.data.website ? { sameAs: entry.data.website } : {}),
 };
 
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, item: { '@id': BASE_URL + '/', name: 'Oachkatzl' } },
+    { '@type': 'ListItem', position: 2, item: { '@id': BASE_URL + '/local-guide/', name: 'Lokaler Guide' } },
+    ...(parentEntry ? [{ '@type': 'ListItem', position: 3, item: { '@id': `${BASE_URL}/local-guide/${entry.data.parentSlug}/`, name: parentEntry.data.title } }] : []),
+    { '@type': 'ListItem', position: parentEntry ? 4 : 3, item: { '@id': `${BASE_URL}/local-guide/attractions/${entry.slug}/`, name: entry.data.title } },
+  ],
+};
+
+const articleSchema = {
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  url: `${BASE_URL}/local-guide/attractions/${entry.slug}/`,
+  author: { '@type': 'Person', name: 'Familie Gschwentner' },
+  publisher: { '@type': 'Organization', name: 'Appartement Oachkatzl' },
+  ...(entry.data.pubDate ? { datePublished: entry.data.pubDate, dateModified: entry.data.pubDate } : {}),
+};
+
+const schemas: object[] = [
+  { '@context': 'https://schema.org', ...placeSchema },
+  { '@context': 'https://schema.org', ...breadcrumbSchema },
+  { '@context': 'https://schema.org', ...articleSchema },
+];
+
+if (entry.data.faq && entry.data.faq.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faq.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
+
 const externalLinks = entry.data.externalLinks as { label: string; url: string; description?: string }[] | undefined;
 ---
 
@@ -44,7 +82,7 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
   description={entry.data.description}
   locale={locale}
   canonicalPath={`/local-guide/attractions/${entry.slug}/`}
-  schema={schema}
+  schema={schemas}
 >
   <!-- Hero with image -->
   <div class="pt-28 pb-16 px-6 relative overflow-hidden" style="min-height: 340px; background: #1C2B1E;">
@@ -138,6 +176,11 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
         <Content />
       </article>
 
+      <!-- FAQ Section -->
+      {entry.data.faq && entry.data.faq.length > 0 && (
+        <FAQSection items={entry.data.faq} />
+      )}
+
       <!-- External Links -->
       {externalLinks && externalLinks.length > 0 && (
         <div class="mt-10 pt-10 border-t border-stone/15">
@@ -181,19 +224,27 @@ const externalLinks = entry.data.externalLinks as { label: string; url: string; 
         </div>
       )}
 
-      <!-- Navigation -->
-      <div class="mt-12 flex flex-col sm:flex-row gap-4 items-center">
-        <a href={localePath(locale, '/local-guide/')} class="font-sans text-sm text-stone hover:text-forest transition-colors flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-          {t(locale, 'guide.back')}
-        </a>
+      <!-- Booking CTA inline -->
+      <div class="mt-12 p-6 rounded-xl" style="background: #1C2B1E;">
+        <p class="font-sans text-white/60 text-xs uppercase tracking-wider mb-2">In der Nähe übernachten</p>
+        <p class="font-serif text-white text-lg font-light mb-4">
+          Das Appartement Oachkatzl liegt nur {entry.data.distanceFromApartment} entfernt — jetzt direkt buchen und Booking.com-Gebühren sparen.
+        </p>
         <a
           href="https://www.booking.com/hotel/at/appartement-39-oachkatzl-39.de.html"
           target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-forest font-sans text-sm font-semibold hover:bg-gold/90 transition-colors"
         >
-          {t(locale, 'guide.book.cta')}
+          Jetzt direkt buchen
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center">
+        <a href={localePath(locale, '/local-guide/')} class="font-sans text-sm text-stone hover:text-forest transition-colors flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          {t(locale, 'guide.back')}
         </a>
       </div>
       </div>

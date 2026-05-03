@@ -5,6 +5,7 @@ import BookingCTA from '../../../../components/sections/BookingCTA.astro';
 import { getCollection } from 'astro:content';
 import { localePath, t, localizedEntry, BASE_URL } from '../../../../lib/i18n';
 import type { Locale } from '../../../../lib/i18n';
+import FAQSection from '../../../../components/guide/FAQSection.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('localGuide');
@@ -100,6 +101,11 @@ const schema = {
             <span data-i18n="guide.website">{t(locale, 'guide.website')}</span>
           </a>
         </div>
+      )}
+
+      <!-- FAQ Section -->
+      {(entry.data as any).faq && (entry.data as any).faq.length > 0 && (
+        <FAQSection items={(entry.data as any).faq} />
       )}
 
       <!-- Navigation -->

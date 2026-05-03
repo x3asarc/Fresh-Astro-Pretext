@@ -13,7 +13,7 @@ export async function getStaticPaths() {
   const locales: Locale[] = ['en', 'fr', 'cs', 'it'];
   return locales.flatMap(locale =>
     entries
-      .filter(e => e.data.category === 'village' || e.data.category === 'dining' || e.data.category === 'transportation')
+      .filter(e => e.data.category === 'village' || e.data.category === 'dining' || e.data.category === 'transportation' || e.data.category === 'event')
       .map(entry => ({
         params: { locale, slug: entry.slug },
         props: { entry, locale },
@@ -157,6 +157,11 @@ const childEntries = (entry.data as any).category === 'village'
         prose-li:my-1">
         <Content />
       </article>
+
+      <!-- FAQ Section -->
+      {(entry.data as any).faq && (entry.data as any).faq.length > 0 && (
+        <FAQSection items={(entry.data as any).faq} />
+      )}
 
       <!-- Events Widget -->
       {showEvents && (
