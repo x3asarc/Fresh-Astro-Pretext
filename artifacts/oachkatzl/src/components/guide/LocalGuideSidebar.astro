@@ -243,31 +243,51 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     position: relative;
   }
 
-  /* Frosted scrim — covers the label zone (rail + label overhang) while active */
+  /* Frosted scrim — soft oval bubble, no visible rectangle edges */
   #dock-backdrop {
     position: fixed;
     left: 0;
-    top: calc(50vh - 210px);
-    width: 240px;
-    height: 420px;
-    /* Blur the article text that labels slide over */
-    backdrop-filter: blur(5px) saturate(0.85);
-    -webkit-backdrop-filter: blur(5px) saturate(0.85);
-    /* Subtle left-to-right fade so the blur dissolves into the content */
-    background: linear-gradient(
-      to right,
-      rgba(248, 245, 240, 0.18) 0px,
-      rgba(248, 245, 240, 0.10) 80px,
-      rgba(248, 245, 240, 0.03) 180px,
-      transparent 240px
+    /* Taller + wider than the dock so the mask can fade before the element edge */
+    top: calc(50vh - 310px);
+    width: 270px;
+    height: 620px;
+    backdrop-filter: blur(6px) saturate(0.80);
+    -webkit-backdrop-filter: blur(6px) saturate(0.80);
+    /* Very subtle warm fill that also fades as an oval */
+    background: radial-gradient(
+      ellipse 72% 72% at 10% 50%,
+      rgba(248, 245, 240, 0.14) 0%,
+      transparent 72%
+    );
+    /*
+      Radial mask: fully opaque near the rail + label zone, dissolves to
+      transparent in all directions before reaching the element boundary.
+      No rectangle is ever visible.
+    */
+    mask-image: radial-gradient(
+      ellipse 76% 76% at 10% 50%,
+      black            0%,
+      rgba(0,0,0,0.80) 42%,
+      transparent      76%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 76% 76% at 10% 50%,
+      black            0%,
+      rgba(0,0,0,0.80) 42%,
+      transparent      76%
     );
     pointer-events: none;
     z-index: 38;
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: opacity 220ms ease;
   }
   #dock-backdrop.dock-active {
     opacity: 1;
+  }
+
+  /* Headings must clear the fixed navbar when scrolled-to via anchors */
+  :global(article h2[id]) {
+    scroll-margin-top: 88px;
   }
   /* Fixed + vertically centred to the viewport on mobile */
   @media (max-width: 1023px) {
@@ -521,6 +541,25 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
         resetDock();
       }
     }, { passive: true });
+
+    // ── Dot-tap navigation ────────────────────────────────────────────────────
+    // Intercept clicks on anchor links so we never trigger a hash-navigation
+    // (which causes "leave app?" dialogs in PWA/iframe contexts).
+    // Instead we smooth-scroll manually with an offset that puts the heading
+    // below the fixed navbar (64px) with comfortable breathing room.
+    const SCROLL_OFFSET = 88; // matches scroll-margin-top on article h2[id]
+
+    items.forEach(item => {
+      item.addEventListener('click', (e: MouseEvent) => {
+        const slug = item.getAttribute('data-dock-item');
+        if (!slug) return;
+        const target = document.getElementById(slug);
+        if (!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      });
+    });
   }
 
   // ── Dock scroll-in visibility ───────────────────────────────────────────────
