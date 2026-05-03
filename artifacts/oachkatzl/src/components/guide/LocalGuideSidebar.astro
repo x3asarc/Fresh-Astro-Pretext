@@ -62,7 +62,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
   <nav
     id="mobile-dock-rail"
     class="lg:hidden flex flex-col items-center pt-6 pb-4"
-    style="gap: 10px;"
+    style="gap: 8px;"
     aria-label="Seitenabschnitte"
   >
     {tocHeadings.map((h, i) => (
@@ -236,98 +236,170 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     background-color: rgba(45, 74, 62, 0.09);
   }
 
-  /* Mobile vertical dot-dock */
+  /* ── Mobile vertical dot-dock ──────────────────────────────────────────── */
+  #mobile-dock-rail {
+    position: relative;
+  }
+  /* Thin line connecting the dots — shows the rail is intentional navigation */
+  #mobile-dock-rail::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    bottom: 18px;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(45, 74, 62, 0.14) 18%,
+      rgba(45, 74, 62, 0.14) 82%,
+      transparent
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
   .dock-item {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 40px;
-    height: 22px;
+    height: 32px;      /* 32px — better touch target than 22px */
     text-decoration: none;
     flex-shrink: 0;
+    will-change: transform;
   }
   .dock-dot {
-    width: 5px;
-    height: 5px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: rgba(45, 74, 62, 0.22);
+    background: rgba(45, 74, 62, 0.20);
     flex-shrink: 0;
     transform-origin: center;
     will-change: transform;
     display: block;
+    position: relative;
+    z-index: 1;
+    transition: background 300ms;
   }
   .dock-item[data-active] .dock-dot {
-    background: rgba(45, 74, 62, 0.65);
+    background: rgba(45, 74, 62, 0.72);
+    box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.12);
   }
   .dock-label {
     position: absolute;
-    left: 28px;
+    left: 26px;
     top: 50%;
     transform: translateY(-50%);
     white-space: nowrap;
-    font-size: 11px;
+    font-size: 11.5px;
     font-family: 'Inter', system-ui, sans-serif;
     font-weight: 500;
     color: #2D4A3E;
-    opacity: 0;
     pointer-events: none;
     background: rgba(248, 245, 240, 0.97);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    padding: 3px 10px 3px 8px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 4px 12px 4px 10px;
     border-radius: 20px;
     border: 1px solid rgba(184, 168, 144, 0.25);
-    box-shadow: 0 2px 8px rgba(28, 43, 30, 0.1);
+    box-shadow: 0 2px 12px rgba(28, 43, 30, 0.12);
     z-index: 50;
+    /* Hidden before JS runs (clip-path becomes the visibility control after init) */
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 20px);
   }
 </style>
 
 <script>
   // ── Mobile vertical dot-dock ────────────────────────────────────────────────
-  // Measure item centres once at init (zero DOM reads during animation)
   const dockRail = document.getElementById('mobile-dock-rail');
   if (dockRail) {
-    const items     = Array.from(dockRail.querySelectorAll('.dock-item')) as HTMLElement[];
-    const MAX_SCALE = 2.4;  // max dot scale at pointer
-    const RADIUS    = 70;   // px influence zone (Y axis)
+    const items  = Array.from(dockRail.querySelectorAll('.dock-item'))  as HTMLElement[];
+    const dots   = items.map(el => el.querySelector('.dock-dot')   as HTMLElement | null);
+    const labels = items.map(el => el.querySelector('.dock-label') as HTMLElement | null);
 
-    const centers = items.map(el => el.offsetTop + el.offsetHeight / 2);
-    let railTop   = dockRail.getBoundingClientRect().top;
+    const MAX_SCALE = 3.0;  // max dot magnification at pointer
+    const RADIUS    = 110;  // px vertical influence zone
+    const DOT_H     = 7;    // natural dot diameter — must match CSS
+    const PITCH     = 40;   // natural centre-to-centre (32px item + 8px gap)
+
+    // ── Pretext pattern: measure ONCE before any animation ────────────────────
+    // Step 1: briefly remove clip so getBoundingClientRect gives real widths
+    labels.forEach(l => { if (l) l.style.clipPath = 'none'; });
+    const labelW = labels.map(l => (l ? l.getBoundingClientRect().width : 0));
+    // Step 2: restore clip, hand visibility control to clip-path from here on
+    labels.forEach(l => {
+      if (l) { l.style.opacity = '1'; l.style.clipPath = 'inset(0 100% 0 0 round 20px)'; }
+    });
+
+    // Step 3: measure item vertical centres relative to rail top (layout read — only here)
+    const naturalCenters = items.map(el => el.offsetTop + el.offsetHeight / 2);
+    let railTop = dockRail.getBoundingClientRect().top;
 
     dockRail.addEventListener('pointerenter', () => {
-      railTop = dockRail.getBoundingClientRect().top;
+      railTop = dockRail.getBoundingClientRect().top;  // re-cache after sticky shift
     }, { passive: true });
 
+    // ── Animation: pure arithmetic — zero DOM reads ───────────────────────────
     function applyDock(clientY: number) {
       const localY = clientY - railTop;
+      const n = items.length;
+
+      // Quadratic scale falloff per item
+      const scales = naturalCenters.map(c => {
+        const t = Math.max(0, 1 - Math.abs(localY - c) / RADIUS);
+        return 1 + (MAX_SCALE - 1) * t * t;
+      });
+
+      // Bidirectional pivot layout: pivot item stays, neighbours spread apart.
+      // Centre-to-centre grows by half the dot growth of each adjacent pair.
+      const pivotIdx = naturalCenters.reduce(
+        (best, c, i) => Math.abs(c - localY) < Math.abs(naturalCenters[best] - localY) ? i : best, 0
+      );
+      const magCenters: number[] = new Array(n);
+      magCenters[pivotIdx] = naturalCenters[pivotIdx];
+      for (let i = pivotIdx + 1; i < n; i++) {
+        const extra = (DOT_H / 2) * (scales[i - 1] - 1 + scales[i] - 1);
+        magCenters[i] = magCenters[i - 1] + PITCH + extra;
+      }
+      for (let i = pivotIdx - 1; i >= 0; i--) {
+        const extra = (DOT_H / 2) * (scales[i] - 1 + scales[i + 1] - 1);
+        magCenters[i] = magCenters[i + 1] - PITCH - extra;
+      }
+
       items.forEach((item, i) => {
-        const t = Math.max(0, 1 - Math.abs(localY - centers[i]) / RADIUS);
-        const s = 1 + (MAX_SCALE - 1) * t * t;
-        const dot   = item.querySelector('.dock-dot')   as HTMLElement | null;
-        const label = item.querySelector('.dock-label') as HTMLElement | null;
-        if (dot) {
-          dot.style.transition = 'transform 55ms linear';
-          dot.style.transform  = `scale(${s.toFixed(3)})`;
+        const dy    = magCenters[i] - naturalCenters[i];
+        const s     = scales[i];
+        const ratio = (s - 1) / (MAX_SCALE - 1);           // 0→1 as scale goes 1→MAX
+        const rClip = (labelW[i] || 0) * Math.max(0, 1 - ratio * 1.7); // label reveals early
+
+        item.style.transition = 'transform 55ms linear';
+        item.style.transform  = `translateY(${dy.toFixed(2)}px)`;
+
+        if (dots[i]) {
+          dots[i]!.style.transition = 'transform 55ms linear';
+          dots[i]!.style.transform  = `scale(${s.toFixed(3)})`;
         }
-        if (label) {
-          label.style.transition = 'opacity 55ms linear';
-          label.style.opacity    = Math.min(1, ((s - 1) / (MAX_SCALE - 1)) * 1.5).toFixed(3);
+        if (labels[i] && labelW[i]) {
+          labels[i]!.style.transition = 'clip-path 55ms linear';
+          labels[i]!.style.clipPath   = `inset(0 ${rClip.toFixed(1)}px 0 0 round 20px)`;
         }
       });
     }
 
     function resetDock() {
-      items.forEach(item => {
-        const dot   = item.querySelector('.dock-dot')   as HTMLElement | null;
-        const label = item.querySelector('.dock-label') as HTMLElement | null;
-        if (dot) {
-          dot.style.transition = 'transform 320ms cubic-bezier(0.25,0.46,0.45,0.94)';
-          dot.style.transform  = 'scale(1)';
+      items.forEach((item, i) => {
+        item.style.transition = 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)';
+        item.style.transform  = 'translateY(0)';
+        if (dots[i]) {
+          dots[i]!.style.transition = 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)';
+          dots[i]!.style.transform  = 'scale(1)';
         }
-        if (label) {
-          label.style.transition = 'opacity 280ms ease-out';
-          label.style.opacity    = '0';
+        if (labels[i]) {
+          labels[i]!.style.transition = 'clip-path 300ms ease-out';
+          labels[i]!.style.clipPath   = 'inset(0 100% 0 0 round 20px)';
         }
       });
     }

@@ -1,0 +1,56 @@
+Pretext enables a smooth, performant Mac Dock-style magnifying sidebar for mobile scroll by precomputing text label heights instantly, preventing layout jank during rapid touch-scroll magnification. [page:0 from previous] Without it, DOM-based text measurement causes reflow thrashing on every frame, but Pretext's arithmetic layout (~0.001ms) keeps 60fps even with 50+ labels scaling in real-time. [github](https://github.com/chenglou/pretext)
+
+## Core Challenge Solved
+Mobile sidebars often have scrollable icon+label lists (e.g., navigation drawer). Mac Dock magnification enlarges the nearest item under the scroll finger, nudging others away—requiring per-frame height recalculation for variable-width labels (e.g., "Settings", "Profile").  Pretext prepares text once (`prepare(label, '16px SF Pro')`), then `layout(handle, newIconWidth, lineHeight)` returns exact height without DOM, syncing icon containers perfectly. [buildui](https://buildui.com/recipes/magnified-dock)
+
+## Implementation Steps
+1. Prepare all sidebar labels once on mount: `const handles = labels.map(l => prepare(l.text, font))`. [github](https://github.com/chenglou/pretext)
+2. Use touch-scroll (or mouse for desktop) to track finger position; compute distances to each item's center. [reddit](https://www.reddit.com/r/react/comments/1cel6w8/macos_magnification_effect_in_react/)
+3. For each item, derive scale (e.g., max 1.5x at 0 distance, 1x at 100px) and new width via springs (Framer Motion or CSS `transform`). [buildui](https://buildui.com/recipes/magnified-dock)
+4. Fetch new height: `const {height} = layout(handles[i], baseWidth * scale, lineHeight)`; apply to flex container—no reflow. [github](https://github.com/chenglou/pretext)
+5. Nudge x-position: `(distance / maxDist) * nudgePx * scale`; stack with `gap` for ripple effect. [buildui](https://buildui.com/recipes/magnified-dock)
+
+## Example Code Snippet (React + Framer Motion)
+```tsx
+import { prepare, layout } from '@chenglou/pretext';
+import { motion, useSpring, useTransform } from 'framer-motion';
+import { useMemo } from 'react';
+
+const labels = [{id: 1, text: 'Home'}, {id: 2, text: 'Settings'} /* ... */];
+const font = '16px -apple-system';
+
+function Sidebar() {
+  const handles = useMemo(() => labels.map(l => prepare(l.text, font)), []);
+  const mouseX = useMotionValue(0); // or touch position
+
+  return (
+    <motion.div
+      className="fixed left-0 top-0 h-full w-20 bg-gray-900 flex flex-col overflow-y-auto scrollbar-none py-4 gap-2"
+      onMouseMove={e => mouseX.set(e.nativeEvent.clientY)} // adapt for touch
+    >
+      {labels.map((l, i) => {
+        const distance = useTransform(mouseX, latest => Math.abs(latest - itemRef.current?.offsetTop ?? 0));
+        const scale = useSpring(useTransform(distance, [0, 80], [1.4, 1]));
+        const width = useTransform(scale, s => 64 * s.get());
+        const height = useTransform(width, w => {
+          const {height: h} = layout(handles[i], w.get(), 1.2); // lineHeight=1.2em
+          return 20 + h; // icon + text
+        });
+
+        return (
+          <motion.div key={l.id} className="flex items-center px-2 rounded-xl bg-white/10" style={{scale, height}}>
+            <div className="w-10 h-10 bg-blue-500 rounded-lg mr-2" />
+            <motion.span style={{width}} className="text-white text-sm font-medium whitespace-nowrap">
+              {l.text}
+            </motion.span>
+          </motion.div>
+        );
+      })}
+    </motion.div>
+  );
+}
+```
+This runs buttery on mobile: prep ~1ms total, each scroll frame <1ms total layouts. [buildui](https://buildui.com/recipes/magnified-dock)
+
+## Why Pretext Shines Here
+Standard `clientHeight` or `getBoundingClientRect` on text spans triggers layout, killing perf on touch-drag (30+ updates/sec). Pretext offloads to math post-prep, enabling complex stacks like multilingual labels or dynamic icons without hacks (e.g., no Canvas overlays).  Test in [Pretext demo](https://pretextjs.dev/pretext-demo); adapt Framer for touch via `onTouchMove`. [ from previous] [reddit](https://www.reddit.com/r/react/comments/1cel6w8/macos_magnification_effect_in_react/)
