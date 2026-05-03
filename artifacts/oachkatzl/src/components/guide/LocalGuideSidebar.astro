@@ -42,7 +42,6 @@ const activeParentSlug =
   currentEntry?.data.parentSlug ??
   (currentEntry?.data.category === 'village' ? currentSlug : undefined);
 
-// True when we're on the village page itself (not a child page)
 const currentIsVillage = currentEntry?.data.category === 'village';
 
 const standaloneEntries = allEntries
@@ -52,36 +51,31 @@ const standaloneEntries = allEntries
 const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 ---
 
-<!-- ── Mobile pill strip: rendered in DOM but JS portals it to <body> ── -->
+<!-- ── Mobile: vertical dot-dock (left rail, same position as desktop sidebar) ── -->
 {tocHeadings.length > 0 && (
-  <div
-    id="mobile-pill-wrapper"
-    class="lg:hidden"
-    style="background: rgba(247,244,239,0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184,168,144,0.18);"
+  <nav
+    id="mobile-dock-rail"
+    class="lg:hidden flex flex-col items-center pt-6 pb-4"
+    style="gap: 10px;"
+    aria-label="Seitenabschnitte"
   >
-    <div
-      id="mobile-guide-pills"
-      class="flex gap-2 overflow-x-auto px-4 py-2.5"
-      style="scrollbar-width: none; -ms-overflow-style: none;"
-    >
-      {tocHeadings.map((h, i) => (
-        <a
-          href={`#${h.slug}`}
-          data-mobile-toc={h.slug}
-          data-active={i === 0 ? '' : undefined}
-          class="mobile-pill flex-shrink-0 px-3.5 py-1 rounded-full text-xs font-sans font-medium transition-all whitespace-nowrap"
-        >
-          {h.text}
-        </a>
-      ))}
-    </div>
-  </div>
+    {tocHeadings.map((h, i) => (
+      <a
+        href={`#${h.slug}`}
+        data-dock-item={h.slug}
+        data-active={i === 0 ? '' : undefined}
+        class="dock-item"
+      >
+        <span class="dock-dot"></span>
+        <span class="dock-label">{h.text}</span>
+      </a>
+    ))}
+  </nav>
 )}
 
-<!-- ── Desktop: sidebar tree ─────────────────────────────────────────── -->
+<!-- ── Desktop: full sidebar tree ─────────────────────────────────────────── -->
 <div class="hidden lg:block">
 <nav class="font-sans text-sm select-none" id="guide-sidebar-nav">
-  <!-- Back to index — hidden when we ARE the index -->
   {!isIndex && (
     <a
       href={guideBase}
@@ -94,7 +88,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     </a>
   )}
 
-  <!-- Village tree -->
   <div class="space-y-0.5">
     {villages.map(village => {
       const children = getChildren(village.slug);
@@ -102,8 +95,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       const isActiveParent = village.slug === activeParentSlug;
       const url = entryUrl(village.slug, village.data.category);
 
-      // On the village page itself: show TOC headings in the tree (if any)
-      // On a child page: show sibling children in the tree
       const showTocInTree = isCurrentPage && tocHeadings.length > 0;
       const showChildrenInTree = isActiveParent && !showTocInTree && children.length > 0;
       const isExpanded = showTocInTree || showChildrenInTree;
@@ -133,7 +124,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
             {village.data.title}
           </a>
 
-          {/* Village page: TOC headings become the in-tree navigation */}
           {showTocInTree && (
             <div class="ml-4 mt-0.5 pl-2.5 border-l border-stone/25 pb-1 space-y-0.5">
               {tocHeadings.map((h, i) => (
@@ -149,7 +139,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
             </div>
           )}
 
-          {/* Child page: show sibling entries */}
           {showChildrenInTree && (
             <div class="ml-4 mt-0.5 pl-2.5 border-l border-stone/25 pb-1 space-y-0.5">
               {children.map(child => {
@@ -176,7 +165,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     })}
   </div>
 
-  <!-- "Auf dieser Seite" TOC: only on child pages (village pages integrate TOC into the tree above) -->
   {tocHeadings.length > 0 && !currentIsVillage && (
     <div class="mt-5 pt-5 border-t border-stone/20">
       <p class="text-[10px] text-stone/60 uppercase tracking-widest font-semibold px-2.5 mb-2">
@@ -242,121 +230,112 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     background-color: rgba(45, 74, 62, 0.09);
   }
 
-  /* Mobile pill strip */
-  .mobile-pill {
-    color: rgba(45, 74, 62, 0.55);
-    background: transparent;
-    border: 1px solid transparent;
-    transform-origin: bottom center;
-    will-change: transform;
-    display: inline-flex;
+  /* Mobile vertical dot-dock */
+  .dock-item {
+    position: relative;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 22px;
+    text-decoration: none;
+    flex-shrink: 0;
   }
-  .mobile-pill:hover {
+  .dock-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(45, 74, 62, 0.22);
+    flex-shrink: 0;
+    transform-origin: center;
+    will-change: transform;
+    display: block;
+  }
+  .dock-item[data-active] .dock-dot {
+    background: rgba(45, 74, 62, 0.65);
+  }
+  .dock-label {
+    position: absolute;
+    left: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
     color: #2D4A3E;
-    background: rgba(45, 74, 62, 0.07);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(248, 245, 240, 0.97);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 3px 10px 3px 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(184, 168, 144, 0.25);
+    box-shadow: 0 2px 8px rgba(28, 43, 30, 0.1);
+    z-index: 50;
   }
-  .mobile-pill[data-active] {
-    color: #2D4A3E;
-    font-weight: 600;
-    background: rgba(45, 74, 62, 0.1);
-    border-color: rgba(45, 74, 62, 0.2);
-  }
-  #mobile-guide-pills::-webkit-scrollbar { display: none; }
 </style>
 
 <script>
-  // ── Portal mobile pill strip to <body> so it's outside the hidden aside ──
-  const pillWrapper = document.getElementById('mobile-pill-wrapper');
-  const pillStrip   = document.getElementById('mobile-guide-pills');
+  // ── Mobile vertical dot-dock ────────────────────────────────────────────────
+  // Measure item centres once at init (zero DOM reads during animation)
+  const dockRail = document.getElementById('mobile-dock-rail');
+  if (dockRail) {
+    const items     = Array.from(dockRail.querySelectorAll('.dock-item')) as HTMLElement[];
+    const MAX_SCALE = 2.4;  // max dot scale at pointer
+    const RADIUS    = 70;   // px influence zone (Y axis)
 
-  if (pillWrapper && pillStrip) {
-    // Portal to <body> (no width check — lg:hidden CSS already hides it on desktop)
-    document.body.appendChild(pillWrapper);
+    const centers = items.map(el => el.offsetTop + el.offsetHeight / 2);
+    let railTop   = dockRail.getBoundingClientRect().top;
 
-    // Hardcode headroom for upward growth: ~32px pill × 0.75 growth + buffer
-    const MAX_SCALE = 1.75;
-    const extra     = 26; // px headroom above pills for Mac Dock upward growth
-
-    Object.assign(pillWrapper.style, {
-      position:   'fixed',
-      top:        `${64 - extra}px`,
-      left:       '0',
-      right:      '0',
-      zIndex:     '40',
-      paddingTop: `${extra}px`,
-    });
-
-    // Pills bottom-align so they grow upward from the bar (Mac Dock style)
-    pillStrip.style.alignItems = 'flex-end';
-
-    // ── Dock magnification ─────────────────────────────────────────────────────
-    // Measure natural geometry ONCE at init — zero DOM reads during animation
-    const RADIUS  = 100; // px influence zone
-    const GAP     = 8;   // gap-2 = 0.5rem = 8px
-    const pillEls = Array.from(pillStrip.querySelectorAll('[data-mobile-toc]')) as HTMLElement[];
-
-    const naturalWidths  = pillEls.map(p => p.offsetWidth);
-    const naturalLefts   = pillEls.map(p => p.offsetLeft);
-    const naturalCenters = pillEls.map((_, i) => naturalLefts[i] + naturalWidths[i] / 2);
-
-    // Re-cache strip left on enter (handles page reflows)
-    let stripLeft = pillStrip.getBoundingClientRect().left;
-    pillStrip.addEventListener('pointerenter', () => {
-      stripLeft = pillStrip!.getBoundingClientRect().left;
+    dockRail.addEventListener('pointerenter', () => {
+      railTop = dockRail.getBoundingClientRect().top;
     }, { passive: true });
 
-    function applyMag(clientX: number) {
-      const localX = clientX - stripLeft + pillStrip!.scrollLeft;
-
-      // 1. Quadratic scale falloff (pure arithmetic)
-      const scales = naturalCenters.map(c => {
-        const t = Math.max(0, 1 - Math.abs(localX - c) / RADIUS);
-        return 1 + (MAX_SCALE - 1) * t * t;
-      });
-
-      // 2. Bidirectional pivot layout:
-      //    pill nearest the pointer stays at its natural centre;
-      //    left neighbours spread left, right neighbours spread right
-      const pivotIdx = naturalCenters.reduce(
-        (best, c, i) => Math.abs(c - localX) < Math.abs(naturalCenters[best] - localX) ? i : best, 0
-      );
-      const magLeft: number[] = new Array(pillEls.length);
-      magLeft[pivotIdx] = naturalCenters[pivotIdx] - (naturalWidths[pivotIdx] * scales[pivotIdx]) / 2;
-      for (let i = pivotIdx + 1; i < pillEls.length; i++) {
-        magLeft[i] = magLeft[i - 1] + naturalWidths[i - 1] * scales[i - 1] + GAP;
-      }
-      for (let i = pivotIdx - 1; i >= 0; i--) {
-        magLeft[i] = magLeft[i + 1] - naturalWidths[i] * scales[i] - GAP;
-      }
-
-      // 3. Apply translateX + scale — no DOM reads
-      pillEls.forEach((pill, i) => {
-        const dx = (magLeft[i] + (naturalWidths[i] * scales[i]) / 2) - naturalCenters[i];
-        pill.style.transition = 'transform 60ms linear';
-        pill.style.transform  = `translateX(${dx.toFixed(2)}px) scale(${scales[i].toFixed(4)})`;
+    function applyDock(clientY: number) {
+      const localY = clientY - railTop;
+      items.forEach((item, i) => {
+        const t = Math.max(0, 1 - Math.abs(localY - centers[i]) / RADIUS);
+        const s = 1 + (MAX_SCALE - 1) * t * t;
+        const dot   = item.querySelector('.dock-dot')   as HTMLElement | null;
+        const label = item.querySelector('.dock-label') as HTMLElement | null;
+        if (dot) {
+          dot.style.transition = 'transform 55ms linear';
+          dot.style.transform  = `scale(${s.toFixed(3)})`;
+        }
+        if (label) {
+          label.style.transition = 'opacity 55ms linear';
+          label.style.opacity    = Math.min(1, ((s - 1) / (MAX_SCALE - 1)) * 1.5).toFixed(3);
+        }
       });
     }
 
-    function resetMag() {
-      pillEls.forEach(pill => {
-        pill.style.transition = 'transform 320ms cubic-bezier(0.25,0.46,0.45,0.94)';
-        pill.style.transform  = 'translateX(0) scale(1)';
+    function resetDock() {
+      items.forEach(item => {
+        const dot   = item.querySelector('.dock-dot')   as HTMLElement | null;
+        const label = item.querySelector('.dock-label') as HTMLElement | null;
+        if (dot) {
+          dot.style.transition = 'transform 320ms cubic-bezier(0.25,0.46,0.45,0.94)';
+          dot.style.transform  = 'scale(1)';
+        }
+        if (label) {
+          label.style.transition = 'opacity 280ms ease-out';
+          label.style.opacity    = '0';
+        }
       });
     }
 
-    // Pointer Events API — fires for mouse, touch, and stylus (testable everywhere)
     let rafId = 0;
-    pillStrip.addEventListener('pointermove', (e: PointerEvent) => {
+    dockRail.addEventListener('pointermove', (e: PointerEvent) => {
       cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => applyMag(e.clientX));
+      rafId = requestAnimationFrame(() => applyDock(e.clientY));
     }, { passive: true });
-
-    pillStrip.addEventListener('pointerleave', resetMag, { passive: true });
-    pillStrip.addEventListener('pointerup',    resetMag, { passive: true });
+    dockRail.addEventListener('pointerleave', resetDock, { passive: true });
+    dockRail.addEventListener('pointerup',    resetDock, { passive: true });
   }
 
-  // ── Scroll spy ────────────────────────────────────────────────────────────
+  // ── Scroll spy ─────────────────────────────────────────────────────────────
   const headings = Array.from(document.querySelectorAll('article h2[id]')) as HTMLElement[];
 
   function getActiveId(): string {
@@ -368,37 +347,25 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     return active;
   }
 
-  // Desktop sidebar TOC
   const desktopLinks = document.querySelectorAll('[data-toc-link]');
   function activateDesktop(id: string) {
-    desktopLinks.forEach(link => {
-      link.getAttribute('data-toc-link') === id
-        ? link.setAttribute('data-active', '')
-        : link.removeAttribute('data-active');
+    desktopLinks.forEach(l => {
+      l.getAttribute('data-toc-link') === id
+        ? l.setAttribute('data-active', '')
+        : l.removeAttribute('data-active');
     });
   }
 
-  // Mobile pill strip
-  const mobileLinks = document.querySelectorAll('[data-mobile-toc]');
-  function activateMobile(id: string) {
-    mobileLinks.forEach(link => {
-      if (link.getAttribute('data-mobile-toc') === id) {
-        link.setAttribute('data-active', '');
-        if (pillStrip) {
-          const el = link as HTMLElement;
-          const sr = pillStrip.getBoundingClientRect();
-          const pr = el.getBoundingClientRect();
-          if (pr.left < sr.left + 12 || pr.right > sr.right - 12) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-          }
-        }
-      } else {
-        link.removeAttribute('data-active');
-      }
+  const dockLinks = document.querySelectorAll('[data-dock-item]');
+  function activateDock(id: string) {
+    dockLinks.forEach(l => {
+      l.getAttribute('data-dock-item') === id
+        ? l.setAttribute('data-active', '')
+        : l.removeAttribute('data-active');
     });
   }
 
-  if (headings.length > 0 && (desktopLinks.length > 0 || mobileLinks.length > 0)) {
+  if (headings.length > 0 && (desktopLinks.length > 0 || dockLinks.length > 0)) {
     let pending = false;
     window.addEventListener('scroll', () => {
       if (!pending) {
@@ -406,7 +373,7 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
         requestAnimationFrame(() => {
           const id = getActiveId();
           if (desktopLinks.length > 0) activateDesktop(id);
-          if (mobileLinks.length > 0) activateMobile(id);
+          if (dockLinks.length > 0)    activateDock(id);
           pending = false;
         });
       }
@@ -414,6 +381,6 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 
     const initial = getActiveId();
     if (desktopLinks.length > 0) activateDesktop(initial);
-    if (mobileLinks.length > 0) activateMobile(initial);
+    if (dockLinks.length > 0)    activateDock(initial);
   }
 </script>
