@@ -278,8 +278,15 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       width: 40px;
       transform: translateY(-50%);
       z-index: 40;
-      /* Prevent browser from stealing the touch into a scroll gesture */
       touch-action: none;
+      /* Hidden until the white content section scrolls into view */
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 700ms ease;
+    }
+    #mobile-dock-rail.dock-visible {
+      opacity: 1;
+      pointer-events: auto;
     }
   }
   /* Thin line connecting the dots — shows the rail is intentional navigation */
@@ -514,6 +521,33 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
         resetDock();
       }
     }, { passive: true });
+  }
+
+  // ── Dock scroll-in visibility ───────────────────────────────────────────────
+  // Hidden by default (CSS opacity:0). Fades in once the white content section
+  // reaches the dock's vertical position (50vh). Precompute the threshold once
+  // so the scroll handler makes zero DOM reads.
+  if (dockRail) {
+    const contentSection = document.querySelector<HTMLElement>('.bg-offwhite');
+    if (contentSection) {
+      // Absolute Y of the content section's top edge (= hero height essentially)
+      const sectionAbsTop = contentSection.getBoundingClientRect().top + window.scrollY;
+      // Show when ~70% of the hero has scrolled away, so the dock is clearly
+      // sitting over the white content zone — not over the dark hero image.
+      // Using a fraction of sectionAbsTop keeps the rule proportional regardless
+      // of how tall the hero happens to be on a given page.
+      const showThreshold = sectionAbsTop * 0.70;
+
+      function updateDockVisibility() {
+        dockRail!.classList.toggle('dock-visible', window.scrollY >= showThreshold);
+      }
+
+      window.addEventListener('scroll', updateDockVisibility, { passive: true });
+      updateDockVisibility(); // respect restored scroll position on load
+    } else {
+      // No distinct hero section — show immediately
+      dockRail.classList.add('dock-visible');
+    }
   }
 
   // ── Scroll spy ─────────────────────────────────────────────────────────────
