@@ -51,29 +51,48 @@ body {
   display: block;
 }
 
-/* ── Glass pill ──────────────────────────────────────────────────────────────
- * The base frosted-glass chip used throughout the nav shell.
- * DO NOT add backdrop-filter to the header itself — the pill does the blurring
- * so there is no stacking-context double-blur.
+/* ── Header glass layer ──────────────────────────────────────────────────────
+ * The header IS the frosted-glass panel. backdrop-filter lives here so the
+ * full-width bar blurs content behind it continuously — pills inside only
+ * add a chip tint, not a second blur layer.
  * ─────────────────────────────────────────────────────────────────────────── */
-.glass-pill {
-  background:            var(--glass-tint);
-  backdrop-filter:       var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border:       1px solid var(--glass-border);
-  border-radius: 9999px;
-  box-shadow:   var(--glass-shadow);
-  transition:
-    background    350ms ease,
-    border-color  350ms ease,
-    box-shadow    350ms ease;
+#main-header {
+  backdrop-filter:          var(--glass-blur);
+  -webkit-backdrop-filter:  var(--glass-blur);
+  background:               rgba(255, 255, 255, 0.07);
+  transition: background 350ms ease;
 }
 
-/* When the header is floating over a light section, boost glass visibility */
+/* Slightly more opaque once scrolled — still clearly glassy, never solid */
+.header-scrolled {
+  background: rgba(255, 255, 255, 0.13) !important;
+}
+
+.header-scrolled.header-over-light {
+  background: rgba(248, 245, 240, 0.20) !important;
+}
+
+/* ── Glass pill ──────────────────────────────────────────────────────────────
+ * The header provides the blur; pills are chip-shaped tint patches on top of
+ * the already-frosted header surface. No second backdrop-filter here.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.glass-pill {
+  background:    var(--glass-tint);
+  border:        1px solid var(--glass-border);
+  border-radius: 9999px;
+  /* Inset-only shadow: pressed-glass highlight rim, no outer drop shadow */
+  box-shadow:
+    inset 0  1.5px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px   0 rgba(0,   0,   0,   0.04);
+  transition:
+    background   350ms ease,
+    border-color 350ms ease;
+}
+
+/* Over light backgrounds: chips need more contrast against the brighter page */
 .header-over-light .glass-pill {
   background:   var(--glass-tint-ol);
   border-color: var(--glass-border-ol);
-  box-shadow:   var(--glass-shadow-ol);
 }
 
 .glass-link {
@@ -93,20 +112,6 @@ body {
 
 .glass-link.active {
   background: rgba(255, 255, 255, 0.64);
-}
-
-/* ── Scrolled header shell ────────────────────────────────────────────────────
- * Only a hair of warm tint so the pills still visually float above the page.
- * No backdrop-filter here — pills do their own blurring.
- * ─────────────────────────────────────────────────────────────────────────── */
-.header-scrolled {
-  background:  rgba(248, 245, 240, 0.06) !important;
-  box-shadow:  0 1px 0 rgba(28, 43, 30, 0.07);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.header-scrolled.header-over-light {
-  background:  rgba(248, 245, 240, 0.12) !important;
 }
 
 /* ── Header wordmark ─────────────────────────────────────────────────────────
