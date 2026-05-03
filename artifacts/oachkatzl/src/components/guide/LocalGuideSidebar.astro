@@ -249,6 +249,8 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       width: 40px;
       transform: translateY(-50%);
       z-index: 40;
+      /* Prevent browser from stealing the touch into a scroll gesture */
+      touch-action: none;
     }
   }
   /* Thin line connecting the dots — shows the rail is intentional navigation */
@@ -295,27 +297,27 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     transition: background 300ms;
   }
   .dock-item[data-active] .dock-dot {
-    background: rgba(45, 74, 62, 0.72);
-    box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.12);
+    background: rgba(45, 74, 62, 0.82);
+    box-shadow: 0 0 0 3px rgba(45, 74, 62, 0.16), 0 0 10px rgba(45, 74, 62, 0.18);
   }
   .dock-label {
     position: absolute;
-    left: 26px;
+    left: 30px;
     top: 50%;
     transform: translateY(-50%);
     white-space: nowrap;
-    font-size: 11.5px;
+    font-size: 12px;
     font-family: 'Inter', system-ui, sans-serif;
     font-weight: 500;
     color: #2D4A3E;
     pointer-events: none;
-    background: rgba(248, 245, 240, 0.97);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 4px 12px 4px 10px;
+    background: rgba(248, 245, 240, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 5px 13px 5px 11px;
     border-radius: 20px;
-    border: 1px solid rgba(184, 168, 144, 0.25);
-    box-shadow: 0 2px 12px rgba(28, 43, 30, 0.12);
+    border: 1px solid rgba(184, 168, 144, 0.3);
+    box-shadow: 0 3px 16px rgba(28, 43, 30, 0.14);
     z-index: 50;
     /* Hidden before JS runs (clip-path becomes the visibility control after init) */
     opacity: 0;
@@ -337,8 +339,8 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
     const dots   = items.map(el => el.querySelector('.dock-dot')   as HTMLElement | null);
     const labels = items.map(el => el.querySelector('.dock-label') as HTMLElement | null);
 
-    const MAX_SCALE = 3.0;  // max dot magnification at pointer
-    const RADIUS    = 110;  // px vertical influence zone
+    const MAX_SCALE = 3.6;  // max dot magnification at pointer
+    const RADIUS    = 140;  // px vertical influence zone
     const DOT_H     = 7;    // natural dot diameter — must match CSS
     const PITCH     = 40;   // natural centre-to-centre (32px item + 8px gap)
 
@@ -399,18 +401,21 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
       items.forEach((item, i) => {
         const dy    = magCenters[i] - naturalCenters[i];
         const s     = scales[i];
-        const ratio = (s - 1) / (MAX_SCALE - 1);           // 0→1 as scale goes 1→MAX
-        const rClip = (labelW[i] || 0) * Math.max(0, 1 - ratio * 1.7); // label reveals early
+        const ratio = (s - 1) / (MAX_SCALE - 1);  // 0→1 as scale goes 1→MAX
 
-        item.style.transition = 'transform 55ms linear';
+        // No CSS transition during active interaction — RAF already runs at 16ms,
+        // adding a 55ms transition just means you're always chasing a ghost.
+        item.style.transition = 'none';
         item.style.transform  = `translateY(${dy.toFixed(2)}px)`;
 
         if (dots[i]) {
-          dots[i]!.style.transition = 'transform 55ms linear';
+          dots[i]!.style.transition = 'none';
           dots[i]!.style.transform  = `scale(${s.toFixed(3)})`;
         }
         if (labels[i] && labelW[i]) {
-          labels[i]!.style.transition = 'clip-path 55ms linear';
+          // Reveal label early — fully open by ratio 0.35 (scale ≈ 1.9×)
+          const rClip = (labelW[i] || 0) * Math.max(0, 1 - ratio * 2.8);
+          labels[i]!.style.transition = 'none';
           labels[i]!.style.clipPath   = `inset(0 ${rClip.toFixed(1)}px 0 0 round 20px)`;
         }
       });
@@ -418,15 +423,18 @@ const guideBase = locale === 'de' ? '/local-guide/' : `/${locale}/local-guide/`;
 
     function resetDock() {
       lastPivotIdx = -1;
+      // Spring easing: cubic-bezier(0.34,1.56,0.64,1) has a tiny overshoot
+      // that makes the snap-back feel physical rather than mechanical.
+      const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
       items.forEach((item, i) => {
-        item.style.transition = 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)';
+        item.style.transition = `transform 420ms ${SPRING}`;
         item.style.transform  = 'translateY(0)';
         if (dots[i]) {
-          dots[i]!.style.transition = 'transform 360ms cubic-bezier(0.25,0.46,0.45,0.94)';
+          dots[i]!.style.transition = `transform 420ms ${SPRING}`;
           dots[i]!.style.transform  = 'scale(1)';
         }
         if (labels[i]) {
-          labels[i]!.style.transition = 'clip-path 300ms ease-out';
+          labels[i]!.style.transition = 'clip-path 260ms cubic-bezier(0.4, 0, 0.2, 1)';
           labels[i]!.style.clipPath   = 'inset(0 100% 0 0 round 20px)';
         }
       });
