@@ -1,0 +1,106 @@
+# Replit Brief: Hyper-Local Content Expansion — Appartement Oachkatzl
+
+## Context
+
+The site at `/local-guide/` already has a strong foundation:
+- Village pages: Hall in Tirol, Gnadenwald, Volders, Wattens
+- Activity pages: hiking, seasonal content
+- Sights: Swarovski, Münzturm, Karlskirche, etc.
+- Every entry tied back to "X minutes from Appartement Oachkatzl"
+
+The existing pages cover the **well-known layer** of the region. What's missing is the **hyper-local layer** — specific, niche content that no TripAdvisor or tourism board has bothered to write about. This is where a new site with low domain authority can actually rank, and where AI answer engines (ChatGPT, Perplexity, Google AI Overviews) will cite us instead of generic aggregators.
+
+## What needs to be added (content strategy)
+
+### Tier 1 — Hyper-local pages (highest SEO/AEO priority)
+
+These target queries nobody else owns. Each page covers ONE specific thing with depth.
+
+**Target page types:**
+
+1. **Specific Hütten / Gasthöfe** (not generic "restaurants in Tirol" — specific named places)
+   - The Hütte reachable on foot from Grossvolderberg
+   - Local Gasthof serving traditional Tiroler Gröstl / Brettljause
+   - Format: name, how to get there from the apartment, what to order, when to go, practical info
+
+2. **Specific walking trails from the apartment door**
+   - Not "hiking near Hall in Tirol" (already exists) — the exact trail that starts 5 min walk from Grubertalstraße 16
+   - Format: starting point, duration, elevation, what you see, best season, difficulty
+
+3. **Hyper-local village content** (sub-village level)
+   - Grossvolderberg itself — what is it, what's there, what's the feel
+   - Gnadenwald details beyond the stub: specific viewpoints, the Forstweg, what locals actually do there
+   - Format: atmosphere, what to do, hidden spots, practical tips
+
+4. **Local food specialties**
+   - Specific regional dishes and where to find them near the apartment
+   - Seasonal food events (Almkäse, Speck, etc.)
+   - Format: what it is, why it's local, where to get it
+
+5. **Niche seasonal events**
+   - Almabfahrt: the specific local version (which village, which date, what to expect as a visitor)
+   - Local farmers markets beyond the big ones
+   - Format: when, where, what to expect, how to get there from the apartment
+
+6. **Swimming / outdoor leisure spots**
+   - Specific Badestellen in the Inntal between Hall and Schwaz
+   - Less-known spots vs. the tourist ones
+   - Format: location, how to get there, what it's like, parking
+
+### Tier 2 — Deepen existing pages (medium priority)
+
+The existing village pages (Hall in Tirol, Volders, Wattens, Gnadenwald) are good but could be stronger for AEO:
+
+- Add a **FAQ section** to each page with 4-6 questions in proper FAQ schema markup
+  Examples: "How far is Hall in Tirol from the apartment?", "Is Hall in Tirol worth visiting in winter?", "What is Hall in Tirol known for?"
+- Add **structured data (JSON-LD)** for TouristAttraction or LocalBusiness schema where appropriate
+- Add a **"From the apartment" section** to each page: exact distance, drive time, public transport option, parking
+
+### Tier 3 — AEO/SEO infrastructure (do once, applies to all pages)
+
+- **FAQ schema (JSON-LD)** on every local guide page
+- **Breadcrumb schema** on all pages
+- **Article schema** with `author` set to a named person (the host), `datePublished`, `dateModified`
+- **hreflang tags** if the site is bilingual (German + English)
+- **Sitemap** includes all local guide pages
+- **Internal linking**: every Tier 1 page links to the apartment booking page with a contextual CTA like "Staying nearby? Book Appartement Oachkatzl directly."
+
+## Page template for new Tier 1 pages (Astro)
+
+Every new hyper-local page should follow this structure:
+
+```
+---
+title: [Specific place/thing name] — Lokaler Guide Oachkatzl
+description: [1-2 sentence description optimised for the specific search query]
+pubDate: [date]
+category: [huetten | wandern | dorf | essen | events | schwimmen]
+distanceFromApartment: "[X Minuten zu Fuß / X Minuten mit dem Auto]"
+latitude: [decimal]
+longitude: [decimal]
+---
+
+H1: [Place/thing name]
+Subheading: [One-line hook — what makes this worth knowing about]
+
+[Opening paragraph: why this specific place/thing matters, written from local perspective — "as someone who lives here..."]
+
+## [Main content section]
+[800-1000 words of specific, useful content]
+
+## Praktische Infos
+- Adresse / Standort:
+- Entfernung vom Appartement:
+- Beste Jahreszeit:
+- Öffnungszeiten (if applicable):
+- Parkplatz:
+- [Any other practical details]
+
+## Häufig gestellte Fragen
+[4-6 FAQ items as proper FAQ schema — questions a holiday maker would actually ask]
+
+## In der Nähe übernachten
+[CTA: "Das Appartement Oachkatzl liegt nur X Minuten entfernt — jetzt direkt buchen und Booking.com-Gebühren sparen." + booking link]
+```
+
+Note: Every page includes `latitude` and `longitude` in frontmatter for map integration.

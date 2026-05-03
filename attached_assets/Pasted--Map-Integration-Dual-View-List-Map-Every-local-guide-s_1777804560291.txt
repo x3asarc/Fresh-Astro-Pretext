@@ -1,0 +1,43 @@
+## Map Integration: Dual View (List / Map)
+
+Every local guide section should have a **toggle between List View and Map View** — matching the UX of Airbnb, real estate sites, and travel platforms.
+
+### List View
+- Clean text-only display (default on mobile < 768px)
+- Minimal visual clutter, easy to scroll
+- Each entry shows: name, summary, distance from apartment
+- "View on Map" button/link for each entry
+
+### Map View
+- Interactive map as primary interface (default on desktop > 768px)
+- All local guide locations pinned
+- Click a pin → slides out/reveals card with entry content
+- Filter by category: [Hütten] [Wandern] [Dorf] [Essen] [Events] [Schwimmen]
+- Apartment (Grubertalstraße 16) always pinned for reference
+- Zoom/pan to explore
+- Responsive: touch-friendly on mobile, mouse/keyboard on desktop
+
+### Technical Implementation
+- Use **Mapbox** or **Google Maps API** (embedded)
+- Pull coordinates from frontmatter (`latitude`, `longitude`) on each page
+- Add **GeoJSON data layer** with all locations
+- Schema: **LocalBusiness** or **TouristAttraction** with geo coordinates (for Google Maps ranking + local pack visibility)
+- Toggle button at top of local guide section: **[List View] [Map View]**
+- State persistence: remember user's last chosen view
+- Mobile-first: List is default on small screens, Map loads on demand
+
+### SEO/Trust Benefits
+- **Maps with structured location data** = Google Maps ranking
+- **"Here's exactly where everything is"** = kills scam anxiety (addresses "Is this legit?" concern from booking research)
+- **Interactive engagement** = guests spend more time, lower bounce rate
+- **Practical planning** = guests can route from apartment to each location
+
+## Priority order for implementation
+
+1. Create the page template/component for Tier 1 pages with lat/long coordinates (if not already standardised)
+2. Build the dual-view toggle component (List/Map)
+3. Implement map integration with Mapbox/Google Maps API across all local guide pages
+4. Add FAQ schema + "From the apartment" section to existing village pages
+5. Build first 5 Tier 1 pages (owner to provide topic list first)
+6. Add JSON-LD structured data infrastructure across all local guide pages
+7. Scale to additional Tier 1 pages as owner provides more topics
