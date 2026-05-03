@@ -51,48 +51,47 @@ body {
   display: block;
 }
 
-/* ── Header glass layer ──────────────────────────────────────────────────────
- * The header IS the frosted-glass panel. backdrop-filter lives here so the
- * full-width bar blurs content behind it continuously — pills inside only
- * add a chip tint, not a second blur layer.
+/* ── Header shell ────────────────────────────────────────────────────────────
+ * The header is a transparent carrier — no blur of its own.
+ * A bare whisper of tint on scroll acknowledges the sticky state without
+ * fogging the hero behind it. All glass blur is concentrated on the pills.
  * ─────────────────────────────────────────────────────────────────────────── */
 #main-header {
-  backdrop-filter:          var(--glass-blur);
-  -webkit-backdrop-filter:  var(--glass-blur);
-  background:               rgba(255, 255, 255, 0.07);
+  background: transparent;
   transition: background 350ms ease;
 }
 
-/* Slightly more opaque once scrolled — still clearly glassy, never solid */
 .header-scrolled {
-  background: rgba(255, 255, 255, 0.13) !important;
+  background: rgba(248, 245, 240, 0.06) !important;
 }
 
 .header-scrolled.header-over-light {
-  background: rgba(248, 245, 240, 0.20) !important;
+  background: rgba(248, 245, 240, 0.12) !important;
 }
 
 /* ── Glass pill ──────────────────────────────────────────────────────────────
- * The header provides the blur; pills are chip-shaped tint patches on top of
- * the already-frosted header surface. No second backdrop-filter here.
+ * The pill strip IS the frosted-glass element. backdrop-filter is clipped
+ * to the pill's border-radius so the blur concentrates exactly on the strip
+ * of content directly behind it — wordmark, links, language selector.
  * ─────────────────────────────────────────────────────────────────────────── */
 .glass-pill {
-  background:    var(--glass-tint);
-  border:        1px solid var(--glass-border);
+  background:               var(--glass-tint);
+  backdrop-filter:          var(--glass-blur);
+  -webkit-backdrop-filter:  var(--glass-blur);
+  border:        1px solid  var(--glass-border);
   border-radius: 9999px;
-  /* Inset-only shadow: pressed-glass highlight rim, no outer drop shadow */
-  box-shadow:
-    inset 0  1.5px 0 rgba(255, 255, 255, 0.36),
-    inset 0 -1px   0 rgba(0,   0,   0,   0.04);
+  box-shadow:    var(--glass-shadow);
   transition:
     background   350ms ease,
-    border-color 350ms ease;
+    border-color 350ms ease,
+    box-shadow   350ms ease;
 }
 
-/* Over light backgrounds: chips need more contrast against the brighter page */
+/* Over light backgrounds: boost pill visibility */
 .header-over-light .glass-pill {
   background:   var(--glass-tint-ol);
   border-color: var(--glass-border-ol);
+  box-shadow:   var(--glass-shadow-ol);
 }
 
 .glass-link {
